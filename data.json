@@ -1,10 +1,10 @@
 {
-  "attempt": "2026-12-16T21:51:29.626164+00:00",
+  "attempt": "2026-12-16T22:00:31.323302+00:00",
   "sources": {
     "Bransjenyheter": {
       "url": "https://news.google.com/rss/search?q=automotive+supplier+steer+by+wire&hl=en&gl=GB&ceid=GB:en",
       "status": "ok",
-      "updated": "2026-12-16T21:51:29.626164+00:00",
+      "updated": "2026-12-16T22:00:31.323302+00:00",
       "articles": [
         {
           "title": "Automakers' L4, \"Early Access\" Begins With the Seats - Gasgoo",
@@ -211,7 +211,7 @@
     "Garantier og rettstvister": {
       "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22+(warranty+OR+lawsuit+OR+litigation)&hl=en&gl=GB&ceid=GB:en",
       "status": "ok",
-      "updated": "2026-12-16T21:51:29.626164+00:00",
+      "updated": "2026-12-16T22:00:31.323302+00:00",
       "articles": [
         {
           "title": "Earnings call transcript: Kongsberg Automotive Q3 2025 reports steady EBIT growth - Investing.com",
@@ -234,9 +234,9 @@
           "date": "Thu, 20 Feb 2025 08:00:00 GMT"
         },
         {
-          "title": "Kongsberg Automotive (OB:KOA) Stock Forecast & Analyst Predictions - Simply Wall St",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMFdlaGJWUUg4Uk9idUF1YnZvSTVaUEp0SXoxbnY3ZzJBbTQxbHo0M1JnUEEtVTBEZkE2dWg3bC1qSUNXMjNFTThadkNIb2RPVEc3VlU0SmpMVFFROVgzQXUzSUV0RnhhR0lUek1zRTVlMTN1N3pqUVB1c21uQ1RDSGd0alAwNGxIUGtnMW5R?oc=5",
-          "date": "Mon, 26 Oct 2026 07:00:00 GMT"
+          "title": "Kongsberg Automotive (OB:KOA) Q3 Earnings Sharpen Focus On Margin Durability - Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeWtEYl90cXpmNTNfUjJ3M0Y1RUFRUDI2cDZUSHJqX2dvWDNESVdpcDlfdVFmeWpqeWUyWGtLWGtlVmxIZlFYSXNxWXBVQll2ZXF0OFoxb0ctdW01ejJVZXd6YkNPNUpRM2RGVWRYWnVxSnAwQTEzalVieW1XUGVmRXJnLVVvbEhtQXREQjJSeE5RajhKcWFIUDhRcDg2WERfenhaMmZKdkE3RV9GZFpsc3BrZXMtUkRVdU1BbURzZkNPa3N4LVkzTUliczd3OFE1N2d3dkZ4bGx4cnVB0gHiAUFVX3lxTE1JcFcwelA1cVNGamxPMi1aUzhHbHlUdGU3X0Q1bXFham5WVzh1Y0pzYUthWW02VWtjcnJGSlZmZk93RUl5eHcxNEJYOTV3VjhqSUdraWhGU2hiQ3hYY1huN0lfSzdXTjFLUkJMNHdxVnFYRHdFd3R6QU1sc2YxUHNtNU5tRW5VWHlKMmdRZkg5c1E2OVFVOXBTbkswMVFGMDNNc1Jpa3QxUW1JQUxnS2FscUZfSk9pV25QYzVqaDNnSDJKLUJuTDZmLTVsUGFyMzdBajFud0xrZldId0J5cEpLMFE?oc=5",
+          "date": "Fri, 23 Oct 2026 07:00:00 GMT"
         },
         {
           "title": "KOAO.ST,0P0000EP9I,0 (KOAO.ST) Q2 FY2025 earnings call transcript - Yahoo Finance",
@@ -244,21 +244,21 @@
           "date": "Tue, 12 Aug 2025 07:00:00 GMT"
         },
         {
-          "title": "Kongsberg Automotive (OB:KOA) Q3 Earnings Sharpen Focus On Margin Durability - Simply Wall St",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeWtEYl90cXpmNTNfUjJ3M0Y1RUFRUDI2cDZUSHJqX2dvWDNESVdpcDlfdVFmeWpqeWUyWGtLWGtlVmxIZlFYSXNxWXBVQll2ZXF0OFoxb0ctdW01ejJVZXd6YkNPNUpRM2RGVWRYWnVxSnAwQTEzalVieW1XUGVmRXJnLVVvbEhtQXREQjJSeE5RajhKcWFIUDhRcDg2WERfenhaMmZKdkE3RV9GZFpsc3BrZXMtUkRVdU1BbURzZkNPa3N4LVkzTUliczd3OFE1N2d3dkZ4bGx4cnVB0gHiAUFVX3lxTE1JcFcwelA1cVNGamxPMi1aUzhHbHlUdGU3X0Q1bXFham5WVzh1Y0pzYUthWW02VWtjcnJGSlZmZk93RUl5eHcxNEJYOTV3VjhqSUdraWhGU2hiQ3hYY1huN0lfSzdXTjFLUkJMNHdxVnFYRHdFd3R6QU1sc2YxUHNtNU5tRW5VWHlKMmdRZkg5c1E2OVFVOXBTbkswMVFGMDNNc1Jpa3QxUW1JQUxnS2FscUZfSk9pV25QYzVqaDNnSDJKLUJuTDZmLTVsUGFyMzdBajFud0xrZldId0J5cEpLMFE?oc=5",
-          "date": "Fri, 23 Oct 2026 07:00:00 GMT"
-        },
-        {
           "title": "Kenworth, Peterbilt Trucks Recalled for Gear Shifter Defect - Heavy Duty Trucking",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZFFic1BoWDEyZXdFNlgycjE4bzFsMFR4dzFpV0ltOHZnQklVV0xULXhlNllfZUJJdVhHcEtYNDkzSUtIM2FRX0VRenlFNVRRRDNKMXNfRUhpZkVSNXRFVXp2Y3cteEJUZzJqb3dQc2gwczhKZF81MVl5SE1uUG5iWTNyNV83Z1hUbnJJc3RkMTRBeEN2V3VB?oc=5",
           "date": "Mon, 18 Mar 2024 07:00:00 GMT"
+        },
+        {
+          "title": "Kongsberg Automotive (OB:KOA) - Stock Analysis - Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPc3NyY2hld3ZKWnQ5dkNFOWJvYUZucGIwQVlXOXgxOVVrSHhQYUdHbnZRWDByNXAtMnUtNHlLSGNTazlqeTZKckliWHhCWXdrUmEwM0dudVhsMTlIai01WHZoSDVUZ0JyRTd5VXhqblBOazlJLXlmXzI0emp1RjI0TzBBa2M?oc=5",
+          "date": "Sat, 03 Mar 2018 16:08:43 GMT"
         }
       ]
     },
     "Børsmeldinger": {
       "url": "https://live.euronext.com/en/listview/company-press-release/59247",
       "status": "ok",
-      "updated": "2026-12-16T21:51:29.626164+00:00",
+      "updated": "2026-12-16T22:00:31.323302+00:00",
       "fingerprint": "96fd061e757ef1c5856d0c9625f50fd07cf81935f152e8822960250486869a6d",
       "changed": false,
       "last_change": null,
@@ -267,7 +267,7 @@
     "Investor Relations": {
       "url": "https://www.kongsbergautomotive.com/investor-relations/",
       "status": "ok",
-      "updated": "2026-12-16T21:51:29.626164+00:00",
+      "updated": "2026-12-16T22:00:31.323302+00:00",
       "fingerprint": "8817fabcd8a16c681d7d99774b08edbf226b8db6205a270e9175a32545bc01ec",
       "changed": false,
       "last_change": null,
@@ -276,7 +276,7 @@
     "Nyheter": {
       "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22&hl=en&gl=GB&ceid=GB:en",
       "status": "ok",
-      "updated": "2026-12-16T21:51:29.626164+00:00",
+      "updated": "2026-12-16T22:00:31.323302+00:00",
       "articles": [
         {
           "title": "Kongsberg Automotive Holdings ASA (KOAO.ST) Seasonal returns chart - Yahoo Finance UK",
@@ -354,14 +354,14 @@
           "date": "Thu, 22 Oct 2026 07:00:00 GMT"
         },
         {
-          "title": "Police Closes Investigation Against Kongsberg Automotive Regarding Alleged Resale To Russia - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxON0VFMVJkM1RxWnpQYlBFMGtKSk5SMmo2RTBiWFViR2txTndPRkpiekFOSjVPWWtERVlvTWpvdndOQVZMUnljZWw2bVhMY1pBRHNnM205cnpzMzlMcmRTLWhwbmNxT0pDdG9fZDRNdTZBMGpzdWF2MlZHQnBUYWhTRXlZcnA0bUthejFIelFyd1Fad2xxYlhYTW1hVVlDWnlhejd0Q1NZRlROM3BDQTVOa3FDNkJBU2NmcXhsbDNLcVJsNFRUczRXTzVnaEdfSTFQTXR6amNtcFlLV1NaeDlVWENDdHBRVG5TM0NhWnlGd1ZjRmc?oc=5",
-          "date": "Tue, 13 Oct 2026 07:00:00 GMT"
-        },
-        {
           "title": "Reminder: Invitation to Kongsberg Automotive's Q2 2026 Earnings Call - TradingView",
           "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOTGJndG9TRGxIcUxhV2otODJPWHN0T2dLdHhZQl8yQmUza2NUcl9hZnk4OHZXb0N3NGg0QVNlT2ZMM1dvbFdVN0daVUNtdjBKTm1OMXVrUkYwc2Rvc3VZeHFyMVd4SlROZlBoY2VBbkNDQ0kzMjN2V0VhTlhnMWFFcGlEWXVCVjNpZDkta0ROUFZKLVA4QTJQMWtWTVRuWWQzVXJVT081RUo4SGdHTTBMcTAyX2dOOUJwNTBjY2VBTFdfNDVVcU1RZFVUeUM4QQ?oc=5",
           "date": "Mon, 06 Jul 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Police Closes Investigation Against Kongsberg Automotive Regarding Alleged Resale To Russia - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxON0VFMVJkM1RxWnpQYlBFMGtKSk5SMmo2RTBiWFViR2txTndPRkpiekFOSjVPWWtERVlvTWpvdndOQVZMUnljZWw2bVhMY1pBRHNnM205cnpzMzlMcmRTLWhwbmNxT0pDdG9fZDRNdTZBMGpzdWF2MlZHQnBUYWhTRXlZcnA0bUthejFIelFyd1Fad2xxYlhYTW1hVVlDWnlhejd0Q1NZRlROM3BDQTVOa3FDNkJBU2NmcXhsbDNLcVJsNFRUczRXTzVnaEdfSTFQTXR6amNtcFlLV1NaeDlVWENDdHBRVG5TM0NhWnlGd1ZjRmc?oc=5",
+          "date": "Tue, 13 Oct 2026 07:00:00 GMT"
         },
         {
           "title": "Kongsberg Automotive ASA (KOA.OL) stock price, news, quote and history - Yahoo Finance UK",
@@ -374,14 +374,14 @@
           "date": "Fri, 26 Jun 2026 06:20:59 GMT"
         },
         {
-          "title": "Kongsberg Automotive (OB:KOA) Q3 Earnings Sharpen Focus On Margin Durability - Simply Wall St",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeWtEYl90cXpmNTNfUjJ3M0Y1RUFRUDI2cDZUSHJqX2dvWDNESVdpcDlfdVFmeWpqeWUyWGtLWGtlVmxIZlFYSXNxWXBVQll2ZXF0OFoxb0ctdW01ejJVZXd6YkNPNUpRM2RGVWRYWnVxSnAwQTEzalVieW1XUGVmRXJnLVVvbEhtQXREQjJSeE5RajhKcWFIUDhRcDg2WERfenhaMmZKdkE3RV9GZFpsc3BrZXMtUkRVdU1BbURzZkNPa3N4LVkzTUliczd3OFE1N2d3dkZ4bGx4cnVB0gHiAUFVX3lxTE1JcFcwelA1cVNGamxPMi1aUzhHbHlUdGU3X0Q1bXFham5WVzh1Y0pzYUthWW02VWtjcnJGSlZmZk93RUl5eHcxNEJYOTV3VjhqSUdraWhGU2hiQ3hYY1huN0lfSzdXTjFLUkJMNHdxVnFYRHdFd3R6QU1sc2YxUHNtNU5tRW5VWHlKMmdRZkg5c1E2OVFVOXBTbkswMVFGMDNNc1Jpa3QxUW1JQUxnS2FscUZfSk9pV25QYzVqaDNnSDJKLUJuTDZmLTVsUGFyMzdBajFud0xrZldId0J5cEpLMFE?oc=5",
-          "date": "Fri, 23 Oct 2026 07:00:00 GMT"
-        },
-        {
           "title": "Kongsberg automotive improves cash visibility and cuts interest expenses - J.P. Morgan",
           "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSjN2V1pfMGJDNzd6cm1HbjZpc2dVeTluV3I0RHBiNGY3cWZMWDczQ1RqeEU5UUhvdFpnYkUzU2x4X01HY3RKQ29zZWRDUUFJNndOWG5majFwY3VHc0RlM042cUk3MHYxMXVrU3l1SXQ5LVBheGc0am53UHJDblVxU010c3BGTDFhZkExUUx1d3pYZXJ6ZEtPbWZicXQ4NmFXWUgwVlpqdi1wY2tUNHhYeEF2MDE3TGxFQ3RfZmVIbXVWbzhDQkZmaVpmLVlOeVN4?oc=5",
           "date": "Mon, 07 Dec 2020 08:00:00 GMT"
+        },
+        {
+          "title": "Kongsberg Automotive (OB:KOA) Q3 Earnings Sharpen Focus On Margin Durability - Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeWtEYl90cXpmNTNfUjJ3M0Y1RUFRUDI2cDZUSHJqX2dvWDNESVdpcDlfdVFmeWpqeWUyWGtLWGtlVmxIZlFYSXNxWXBVQll2ZXF0OFoxb0ctdW01ejJVZXd6YkNPNUpRM2RGVWRYWnVxSnAwQTEzalVieW1XUGVmRXJnLVVvbEhtQXREQjJSeE5RajhKcWFIUDhRcDg2WERfenhaMmZKdkE3RV9GZFpsc3BrZXMtUkRVdU1BbURzZkNPa3N4LVkzTUliczd3OFE1N2d3dkZ4bGx4cnVB0gHiAUFVX3lxTE1JcFcwelA1cVNGamxPMi1aUzhHbHlUdGU3X0Q1bXFham5WVzh1Y0pzYUthWW02VWtjcnJGSlZmZk93RUl5eHcxNEJYOTV3VjhqSUdraWhGU2hiQ3hYY1huN0lfSzdXTjFLUkJMNHdxVnFYRHdFd3R6QU1sc2YxUHNtNU5tRW5VWHlKMmdRZkg5c1E2OVFVOXBTbkswMVFGMDNNc1Jpa3QxUW1JQUxnS2FscUZfSk9pV25QYzVqaDNnSDJKLUJuTDZmLTVsUGFyMzdBajFud0xrZldId0J5cEpLMFE?oc=5",
+          "date": "Fri, 23 Oct 2026 07:00:00 GMT"
         },
         {
           "title": "European Penny Stocks With At Least €40M Market Cap - Simply Wall St",
@@ -399,11 +399,6 @@
           "date": "Wed, 29 Jan 2020 08:00:00 GMT"
         },
         {
-          "title": "Kongsberg Automotive has appointed Dr. Christian Amsel as Chief Technology Officer - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQXh3SlY3d2ZZb3JfTVZPY2tGanFNQV9yY2tlNTljS3puVUFRa1I3OVlVSW80MkpmRDdEWEtwVDdXT2pyX0c0NnBmZVpGY2RObm1pSVlvbDJfTXJGV0NBb1Y4MDc4bkgzMTRXNy1QWFRqZk5UeTZtYU95R2dkNWFJUmVKQm5KM0RQcjhaeE10UVduNGZmN3ZwVDNabTlXOUJ6dlQ0bWxNMGFQWkQzV2VKYm1KZlc3TFEzMEd3SlVxZ1pUT25DVkptWFlkV0dtelFLZFhydE5EakM5Zw?oc=5",
-          "date": "Wed, 18 Aug 2021 07:00:00 GMT"
-        },
-        {
           "title": "How A Norwegian Company Fed Russia's War Machine Despite EU Sanctions - Radio Free Europe/Radio Liberty",
           "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcGVLQjJjTEpoeFQzd0NpRkFPZVkxNC1IUXRQazFFNlVaa056ZXAyYUUxcEZnZjhXb2hDeFhxTGpocGpNYklxcEJ0czdiYUhhR2FpT1V6MEFOUi1qYjBUeHRYM0RuUFBHazZjdEZvQXFjcTA2SGQzRkRIc05rbExXaU44RWt4NDJ5UnJiUG1lMzZ6MXJ6ZERDcmxHVmJCZEc0bmpV0gGmAUFVX3lxTE1TWU0waXBmZWc5Rm0teDBSbFNaOWZTUzcxX3NMT3Fqd2oyZVctSGNoYkw1aTBiWC0yVzQwT01sT2xJcmp5TXhBMGRIalNETlo3RjdRWTdzWndYcTROVm1hbDlGLVUtcFRMSFZ1c0R5c1kyMENCRWN2OUY2Wl9yOVBTOFhYd0FTVnRKNVlaQXZvNEk0dUZIbFRFelY3dmRLZGhkOTZrM1E?oc=5",
           "date": "Thu, 20 Feb 2025 08:00:00 GMT"
@@ -414,9 +409,9 @@
           "date": "Wed, 05 Nov 2025 08:00:00 GMT"
         },
         {
-          "title": "Kongsberg Automotive completes the share purchase in Chassis Autonomy, expanding its autonomous driving product portfolio - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPWWYwdlNWR0dRRG1IRDZhYnVOWUk2d1p0SnFEcGZ0RHhMalRvN2d4VF9WeG9TUkd3Mi13NmtnMXl2c0NEc1pLTHBIdDBMa25jeWdNc1RvWS0tdDlWUXFOMFFrMXFVS1V4a0JodUxvM0pDUS1rSzBfZzhIM2FEVk5jU3BudkQ3bEVjc0FBTTVHWTZJcEV0eU5OdHl5dm5nMEcteVNGWWVzRi04V1AtdWRYdWF0RVBLWXNKWlllNm5MWFBNVXRHZV8yeUxjYlFWcjhiR0pvUzJSM1E3SnUxdEw3S1JyemZnM3liZ1Z2cG9sSGRkUQ?oc=5",
-          "date": "Tue, 11 Jul 2023 07:00:00 GMT"
+          "title": "Kongsberg Automotive has appointed Dr. Christian Amsel as Chief Technology Officer - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQXh3SlY3d2ZZb3JfTVZPY2tGanFNQV9yY2tlNTljS3puVUFRa1I3OVlVSW80MkpmRDdEWEtwVDdXT2pyX0c0NnBmZVpGY2RObm1pSVlvbDJfTXJGV0NBb1Y4MDc4bkgzMTRXNy1QWFRqZk5UeTZtYU95R2dkNWFJUmVKQm5KM0RQcjhaeE10UVduNGZmN3ZwVDNabTlXOUJ6dlQ0bWxNMGFQWkQzV2VKYm1KZlc3TFEzMEd3SlVxZ1pUT25DVkptWFlkV0dtelFLZFhydE5EakM5Zw?oc=5",
+          "date": "Wed, 18 Aug 2021 07:00:00 GMT"
         },
         {
           "title": "Reminder: Invitation to Kongsberg Automotive's Q3 2025 Earnings Call - TradingView",
@@ -424,9 +419,9 @@
           "date": "Tue, 21 Oct 2025 07:00:00 GMT"
         },
         {
-          "title": "Firas Abi-Nassif appointed as Chairman of the Board of directors of Kongsberg Automotive ASA - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQRXdOb1htMTd1cVB2MGFlWTNhc1VxY2w1NHpnTktkUjZXZ2pQRjNPVlhsSFhmUU14RFQ1Nnd3YVp6YWkwVm5KNmpobWIzOGIzb2tETE5PczMyZXI1TjdiYmg5cERWS1ZLYVlmYjBpbHg2V3JnOTFLcWswZDB2cFczbkdLOFUtOHpEOTVUMHYtTkM1eEFmU3QxaFo3bFF0TjZzWXNNMHU4NlkzYjJiTjM0djNmUWpDZmxZdGYwMUNaTkgyaFNiWWZoeVRhVTRjYlNpSW9La0sySDNGaFBRVF9xZ3g4emJ3SnM?oc=5",
-          "date": "Wed, 12 Dec 2018 08:00:00 GMT"
+          "title": "Kongsberg Automotive completes the share purchase in Chassis Autonomy, expanding its autonomous driving product portfolio - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPWWYwdlNWR0dRRG1IRDZhYnVOWUk2d1p0SnFEcGZ0RHhMalRvN2d4VF9WeG9TUkd3Mi13NmtnMXl2c0NEc1pLTHBIdDBMa25jeWdNc1RvWS0tdDlWUXFOMFFrMXFVS1V4a0JodUxvM0pDUS1rSzBfZzhIM2FEVk5jU3BudkQ3bEVjc0FBTTVHWTZJcEV0eU5OdHl5dm5nMEcteVNGWWVzRi04V1AtdWRYdWF0RVBLWXNKWlllNm5MWFBNVXRHZV8yeUxjYlFWcjhiR0pvUzJSM1E3SnUxdEw3S1JyemZnM3liZ1Z2cG9sSGRkUQ?oc=5",
+          "date": "Tue, 11 Jul 2023 07:00:00 GMT"
         },
         {
           "title": "New board members in Kongsberg Automotive ASA - Automotive World",
@@ -434,24 +429,9 @@
           "date": "Thu, 31 Mar 2016 07:00:00 GMT"
         },
         {
-          "title": "Kongsberg Automotive marks strategic investment in Sweden with visit from Infrastructure Minister Andreas Carlson - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQNGs0UU5NOHBuSXRYYVBwd0NDTU5SLXZSYmJfZG9WOWozUjhpT1NkZ0pqcjdpaHBCeS1lVkdKc1ZITUhIRzZwVjU2bFFjZTlfak9fMXRYRmNsdkpCSU44dThmbFliVkNORzVVVlVlOXpFTllTWEpFS1g3YUNoMmVWeVBpY2dic29aTGFZTFpUS1NNNVl6QWhWY19BQ2l1TmZZZVQ5NlFZV1hBSm9QWUJfMmxDTmtkUkRPMU5Gd0lsbDg0RUp1ZjdMUGNCbTZELVZ4LUlMaEJyMGM2ek1ZOUxzakxpOXpHeW9ub21SNTdwVlc0UQ?oc=5",
-          "date": "Mon, 22 Sep 2025 07:00:00 GMT"
-        },
-        {
           "title": "Kongsberg Automotive awarded EUR 12 million (NOK107 mill.) contract for manual shift systems in China - Automotive World",
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeG9lNEZnTmpsYml0bS0za2R6RWFXRl85ODFqbllVZUhUbER4QzJIa0ZPWXJyMVdSbXFvZ2VNQTJObkl0REZnTzFqUzRGX204TDRXOW8zWWhJbzkxMVhQX0hqNzR2N2NicXhSQkpEVExFX0JyYWRvam9EMFE1LS1HN2I5NUQwVjFEOW5jMjJtSXNISlQ0S2ZlODVvNjV5ZlZsMlhTbnA0NUJheU5sUWlKdw?oc=5",
           "date": "Tue, 07 Jul 2015 07:00:00 GMT"
-        },
-        {
-          "title": "Linda Nyquist-Evenrud appointed interim CEO of Kongsberg Automotive - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZjBtTjhOM19FbWpidlBqQ3F3WEt0dmF1R05oVk9YT0xrVnVWU0hXSFFzelp0dWV0a3Y4SXhmNFlrLXZxOXk5R1hmMjJLYi1QYzQ2V2FmX0FSNUJwUzM0SUtDbmdPeVJIdC1KSHZ6UXRpbWdpc245YWRaeWlSNUtTY1NfSDBhSWJVeW9zVHRRYjdGYlBSN0Fmbm1SWUZNODZiQVMwanVsbE5uOWJKRTFyLWNyeXY3SlFZWHVJYnBfU0hvSmx0ZWc?oc=5",
-          "date": "Mon, 24 Jul 2023 07:00:00 GMT"
-        },
-        {
-          "title": "KOA Stock Price and Chart — OSL:KOA - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBzYVlscmdaZk1KeXZZRktjTUZWRzYzSmJxZWRoMVFaaXBocTYtWXQ0enBEckRZUVFBaUYzbkFHd2d0a0VIcUZLVy1VZlg3eS1lUFI5UEswMA?oc=5",
-          "date": "Fri, 21 Jul 2017 02:43:06 GMT"
         },
         {
           "title": "Kongsberg Automotive awarded new BRIC contracts worth EUR 54 million (NOK455 million) - Automotive World",
@@ -459,9 +439,9 @@
           "date": "Tue, 11 Feb 2014 08:00:00 GMT"
         },
         {
-          "title": "New CEO Joerg Buchheim in the driver seat at Kongsberg Automotive - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUDFKY29ZRGhLUnJqb0w2NVZfV0NvNWQ2aVVxTFFJYURMLVJ0YS1TYnUyQlpyNFRNZEhJYUt0ZEpuLWgzNkdEMjBxR25ibnNEemhHbmlsUVhLMVVNMzdzb1FPbmVFS25iWFRxOFNncE9ueWZNWXV0RHpBY05Ha3VqOEdsREF4VmxsYjYyak91Sk44Q2pKZXdYaWVPOEtSdTJLRDgxMmRxT1hxVVNVNGNVZ3NSVlFBbnZaN1FFeDV0LXdueU0?oc=5",
-          "date": "Mon, 03 May 2021 07:00:00 GMT"
+          "title": "KOA Stock Price and Chart — OSL:KOA - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBzYVlscmdaZk1KeXZZRktjTUZWRzYzSmJxZWRoMVFaaXBocTYtWXQ0enBEckRZUVFBaUYzbkFHd2d0a0VIcUZLVy1VZlg3eS1lUFI5UEswMA?oc=5",
+          "date": "Fri, 21 Jul 2017 02:43:06 GMT"
         },
         {
           "title": "Kongsberg Automotive Relocates to State-of-the-Art Manufacturing Facility in Faridabad - Machine Maker",
@@ -469,30 +449,409 @@
           "date": "Fri, 18 Apr 2025 07:00:00 GMT"
         },
         {
+          "title": "Firas Abi-Nassif appointed as Chairman of the Board of directors of Kongsberg Automotive ASA - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQRXdOb1htMTd1cVB2MGFlWTNhc1VxY2w1NHpnTktkUjZXZ2pQRjNPVlhsSFhmUU14RFQ1Nnd3YVp6YWkwVm5KNmpobWIzOGIzb2tETE5PczMyZXI1TjdiYmg5cERWS1ZLYVlmYjBpbHg2V3JnOTFLcWswZDB2cFczbkdLOFUtOHpEOTVUMHYtTkM1eEFmU3QxaFo3bFF0TjZzWXNNMHU4NlkzYjJiTjM0djNmUWpDZmxZdGYwMUNaTkgyaFNiWWZoeVRhVTRjYlNpSW9La0sySDNGaFBRVF9xZ3g4emJ3SnM?oc=5",
+          "date": "Wed, 12 Dec 2018 08:00:00 GMT"
+        },
+        {
+          "title": "Kongsberg Automotive marks strategic investment in Sweden with visit from Infrastructure Minister Andreas Carlson - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQNGs0UU5NOHBuSXRYYVBwd0NDTU5SLXZSYmJfZG9WOWozUjhpT1NkZ0pqcjdpaHBCeS1lVkdKc1ZITUhIRzZwVjU2bFFjZTlfak9fMXRYRmNsdkpCSU44dThmbFliVkNORzVVVlVlOXpFTllTWEpFS1g3YUNoMmVWeVBpY2dic29aTGFZTFpUS1NNNVl6QWhWY19BQ2l1TmZZZVQ5NlFZV1hBSm9QWUJfMmxDTmtkUkRPMU5Gd0lsbDg0RUp1ZjdMUGNCbTZELVZ4LUlMaEJyMGM2ek1ZOUxzakxpOXpHeW9ub21SNTdwVlc0UQ?oc=5",
+          "date": "Mon, 22 Sep 2025 07:00:00 GMT"
+        },
+        {
+          "title": "Linda Nyquist-Evenrud appointed interim CEO of Kongsberg Automotive - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZjBtTjhOM19FbWpidlBqQ3F3WEt0dmF1R05oVk9YT0xrVnVWU0hXSFFzelp0dWV0a3Y4SXhmNFlrLXZxOXk5R1hmMjJLYi1QYzQ2V2FmX0FSNUJwUzM0SUtDbmdPeVJIdC1KSHZ6UXRpbWdpc245YWRaeWlSNUtTY1NfSDBhSWJVeW9zVHRRYjdGYlBSN0Fmbm1SWUZNODZiQVMwanVsbE5uOWJKRTFyLWNyeXY3SlFZWHVJYnBfU0hvSmx0ZWc?oc=5",
+          "date": "Mon, 24 Jul 2023 07:00:00 GMT"
+        },
+        {
           "title": "Lear to buy Kongsberg Automotive's comfort seating unit for $202 million - Automotive News",
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMjd1bFRtdUJGaWk1OGprMl91Y2NRTnJnVVcxTERRbHM1U0lza0ZEZHZVdWhNeUhuY0hQcjhVSXJyQXRtd2dxUjgyR0o1Z24yNl9VOXlXenJsMklmZmt4MENoOWJTN0ItcnN0WVdqU1o1dElJc0NXcmgwN3dkY19hREc4QUJDSnRmYlIyRnpSMFB2LVAxczBtOEdMbDJBUVBYNEZzMThsWl8?oc=5",
           "date": "Fri, 29 Oct 2021 07:00:00 GMT"
         },
         {
-          "title": "Kongsberg Automotive appoints top automotive executive Joerg Buchheim as Chief Executive Officer - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNSGlJekRoZmxXZG5vWV9qR1RpelNNalpCTjRpS2JnT1FHNFBUOGRYUVV1UWc2ejJZRzcwOVA4WGJ5Z2NYdEl4QkhnWFRZX2F1d29OTUoxQzUyallYQTNKdDNkcnU3VWx3YkU0S3dlNzVHTVVEMVpxc0ZxcS1LNmhqaGRsZ3h3OUhaQ0w5empmdHJsVmJ4WDJublQzYkdWN2ZER0xsbEp0NEpiWllhOHh3RUVkb2JLMGs3bmM4b3hwbFJrVy1zcmVwWUxwMTF3OF9EaktGeHV5TnI2UGlvTEVWZUhMTDRFYjEyNE1GeA?oc=5",
-          "date": "Tue, 26 Jan 2021 08:00:00 GMT"
+          "title": "Kongsberg Automotive inaugurates new plant in Coahuila - MEXICONOW",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOeHZ5WGEySjRBcHNLMHh2cVNWalBlUnh2U1h4U1F6STJUVjFoZHVQT0VocmZoeTJHQzlMQVRxWUJpWW84c3paVjhUa3lRdnNKNUw2WWtHdTh2T19rZWZWN1RWN0lpTGQxLVpHQjhCaFZfX01aVzhPTzNhdjBhYThTTUpsTDE?oc=5",
+          "date": "Thu, 02 May 2024 07:00:00 GMT"
+        },
+        {
+          "title": "New CEO Joerg Buchheim in the driver seat at Kongsberg Automotive - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOUDFKY29ZRGhLUnJqb0w2NVZfV0NvNWQ2aVVxTFFJYURMLVJ0YS1TYnUyQlpyNFRNZEhJYUt0ZEpuLWgzNkdEMjBxR25ibnNEemhHbmlsUVhLMVVNMzdzb1FPbmVFS25iWFRxOFNncE9ueWZNWXV0RHpBY05Ha3VqOEdsREF4VmxsYjYyak91Sk44Q2pKZXdYaWVPOEtSdTJLRDgxMmRxT1hxVVNVNGNVZ3NSVlFBbnZaN1FFeDV0LXdueU0?oc=5",
+          "date": "Mon, 03 May 2021 07:00:00 GMT"
         }
       ]
     },
     "Shortregister": {
       "url": "https://ssr.finanstilsynet.no/Home/Details/NO0003033102",
       "status": "ok",
-      "updated": "2026-12-16T21:51:29.626164+00:00",
-      "fingerprint": "68a7afb8ff1d66dbfc543eb4cec3071336e8c5762e064af751544b65881560c5",
-      "changed": false,
-      "last_change": null,
-      "changes": []
+      "updated": "2026-12-16T22:00:31.323302+00:00",
+      "total": 0.0,
+      "rows": [
+        [
+          "DNB Asset Management AS",
+          "-",
+          "< 0,5%",
+          "16.03.2026"
+        ],
+        [
+          "DNB Asset Management AS",
+          "5 676 791",
+          "0,59%",
+          "30.12.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "6 500 879",
+          "0,68%",
+          "29.12.2025"
+        ],
+        [
+          "Connor, Clark & Lunn Investment Management Ltd.",
+          "-",
+          "< 0,5%",
+          "13.11.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "9 382 304",
+          "0,98%",
+          "12.11.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "6 702 308",
+          "0,70%",
+          "28.10.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "6 526 117",
+          "0,68%",
+          "12.08.2025"
+        ],
+        [
+          "Connor, Clark & Lunn Investment Management Ltd.",
+          "5 689 937",
+          "0,59%",
+          "24.07.2025"
+        ],
+        [
+          "Connor, Clark & Lunn Investment Management Ltd.",
+          "5 711 148",
+          "0,60%",
+          "23.07.2025"
+        ],
+        [
+          "Connor, Clark & Lunn Investment Management Ltd.",
+          "5 688 982",
+          "0,59%",
+          "03.07.2025"
+        ],
+        [
+          "Connor, Clark & Lunn Investment Management Ltd.",
+          "5 709 618",
+          "0,60%",
+          "19.06.2025"
+        ],
+        [
+          "GSA Capital Partners LLP",
+          "-",
+          "< 0,5%",
+          "17.06.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "10 003 685",
+          "1,05%",
+          "05.06.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "9 147 919",
+          "0,96%",
+          "02.06.2025"
+        ],
+        [
+          "GSA Capital Partners LLP",
+          "4 865 921",
+          "0,51%",
+          "10.04.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "7 729 684",
+          "0,81%",
+          "10.04.2025"
+        ],
+        [
+          "Connor, Clark & Lunn Investment Management Ltd.",
+          "4 805 120",
+          "0,50%",
+          "09.04.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "5 831 404",
+          "0,61%",
+          "11.03.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "6 970 367",
+          "0,73%",
+          "07.03.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "8 022 218",
+          "0,84%",
+          "06.03.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "9 175 734",
+          "0,96%",
+          "12.02.2025"
+        ],
+        [
+          "DNB Asset Management AS",
+          "6 253 396",
+          "0,65%",
+          "23.12.2024"
+        ],
+        [
+          "Citadel Securities (Europe) Limited",
+          "-",
+          "< 0,5%",
+          "22.11.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "5 444 505",
+          "0,57%",
+          "06.11.2024"
+        ],
+        [
+          "Citadel Securities (Europe) Limited",
+          "5 132 458",
+          "0,53%",
+          "05.11.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "6 451 414",
+          "0,67%",
+          "31.10.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "10 133 529",
+          "1,06%",
+          "16.10.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "9 507 155",
+          "0,99%",
+          "24.09.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "7 622 606",
+          "0,80%",
+          "19.09.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "7 261 382",
+          "0,76%",
+          "18.09.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "5 227 155",
+          "0,54%",
+          "05.09.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "11 740 715",
+          "1,23%",
+          "25.06.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "10 954 123",
+          "1,15%",
+          "21.06.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "9 695 820",
+          "1,01%",
+          "19.04.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "8 610 029",
+          "0,90%",
+          "21.03.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "7 930 000",
+          "0,83%",
+          "19.03.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "7 180 000",
+          "0,75%",
+          "14.03.2024"
+        ],
+        [
+          "DNB Asset Management AS",
+          "5 200 000",
+          "0,54%",
+          "12.03.2024"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "-",
+          "< 0,5%",
+          "29.06.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "6 294 797",
+          "0,59%",
+          "02.06.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "6 415 691",
+          "0,60%",
+          "01.06.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "6 294 336",
+          "0,59%",
+          "31.05.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "7 376 422",
+          "0,69%",
+          "19.05.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "7 858 966",
+          "0,74%",
+          "09.05.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "6 328 343",
+          "0,59%",
+          "28.04.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "6 373 024",
+          "0,60%",
+          "28.03.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "6 305 044",
+          "0,59%",
+          "15.03.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "7 582 896",
+          "0,71%",
+          "14.03.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "-",
+          "< 0,5%",
+          "10.03.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "5 421 732",
+          "0,51%",
+          "13.02.2023"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "-",
+          "< 0,5%",
+          "21.04.2022"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "5 312 202",
+          "0,50%",
+          "20.04.2022"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "-",
+          "< 0,5%",
+          "19.04.2022"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "5 359 465",
+          "0,50%",
+          "17.03.2022"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "-",
+          "< 0,5%",
+          "04.01.2022"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "5 748 402",
+          "0,54%",
+          "09.12.2021"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "-",
+          "< 0,5%",
+          "08.12.2021"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "5 334 781",
+          "0,50%",
+          "03.12.2021"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "-",
+          "< 0,5%",
+          "24.09.2021"
+        ],
+        [
+          "Citadel Advisors LLC",
+          "5 546 343",
+          "0,52%",
+          "23.09.2021"
+        ]
+      ]
     },
     "Steer By Wire": {
       "url": "https://www.kongsbergautomotive.com/products-services/commercial-vehicles/steer-by-wire/road-wheel-actuator-5000/",
       "status": "ok",
-      "updated": "2026-12-16T21:51:29.626164+00:00",
+      "updated": "2026-12-16T22:00:31.323302+00:00",
       "fingerprint": "05d394b9e3d0f22b683ac57e70558c59619e27c399190b67da47cc521c29751f",
       "changed": false,
       "last_change": null,
@@ -501,13 +860,132 @@
     "Valuta": {
       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
       "status": "ok",
-      "updated": "2026-12-16T21:51:29.626164+00:00",
+      "updated": "2026-12-16T22:00:31.323302+00:00",
       "rates": {
         "EUR/NOK": 10.8365,
         "USD/NOK": 10.123785500747383,
         "PLN/NOK": 2.425195264418235
       },
       "date": "2026-12-16"
+    },
+    "Selskap": {
+      "url": "https://www.kongsbergautomotive.com/media-news/press-releases/",
+      "status": "ok",
+      "updated": "2026-12-16T22:00:31.323302+00:00",
+      "articles": [
+        {
+          "title": "December 11, 2026 KOA01 – Exercise of Call Option",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/koa01--exercise-of-call-option/"
+        },
+        {
+          "title": "December 10, 2026 Kongsberg Automotive signs new five-year bank financing with DNB and Danske Bank, improving credit terms",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-signs-new-five-year-bank-financing-with-dnb-and-danske-bank-improving-credit-terms/"
+        },
+        {
+          "title": "October 22, 2026 Kongsberg Automotive’s transformation continues to deliver stronger earnings",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotives-transformation-continues-to-deliver-stronger-earnings/"
+        },
+        {
+          "title": "October 13, 2026 PST henlegger etterforskningen av Kongsberg Automotive knyttet til påstått brudd på sanksjonsbestemmelser: Intet straffbart forhold anses bevist",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/pst-henlegger-etterforskningen-av-kongsberg-automotive-knyttet-til-pastatt-brudd-pa-sanksjonsbestemmelser-intet-straffbart-forhold-anses-bevist2/"
+        },
+        {
+          "title": "October 12, 2026 Reminder: Invitation to Kongsberg Automotive's Q3 2026 Earnings Call",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/reminder-invitation-to-kongsberg-automotives-q3-2026-earnings-call/"
+        },
+        {
+          "title": "October 6, 2026 Kongsberg Automotive receives approval for Cluses restructuring, strengthening competitiveness and long-term profitability",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-receives-approval-for-cluses-restructuring-strengthening-competitiveness-and-long-term-profitability/"
+        },
+        {
+          "title": "September 18, 2026 Invitation to Kongsberg Automotive's Q3 2026 Earnings Call",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/invitation-to-kongsberg-automotives-q3-2026-earnings-call/"
+        },
+        {
+          "title": "August 21, 2026 Mandatory Notification of Trade - Primary Insiders",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/mandatory-notification-of-trade---primary-insiders5/"
+        },
+        {
+          "title": "July 16, 2026 Kongsberg Automotive reports strong profitability and continued cash flow improvements",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-reports-strong-profitability-and-continued-cash-flow-improvements/"
+        },
+        {
+          "title": "July 7, 2026 Reminder: Invitation to Kongsberg Automotive's Q2 2026 Earnings Call",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/reminder-invitation-to-kongsberg-automotives-q2-2026-earnings-call/"
+        },
+        {
+          "title": "June 18, 2026 KONGSBERG AUTOMOTIVE ASA – VESTING AND EXERCISE OF RESTRICTED STOCK UNITS AND PERFORMANCE STOCK UNITS BY PRIMARY INSIDERS",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-asa--vesting-and-exercise-of-restricted-stock-units-and-performance-stock-units-by-primary-insiders/"
+        },
+        {
+          "title": "June 15, 2026 Invitation to Kongsberg Automotive's Q2 2026 Earnings Call",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/invitation-to-kongsberg-automotives-q2-2026-earnings-call/"
+        },
+        {
+          "title": "May 27, 2026 Consolidation of China operations: Creating a stronger manufacturing plant and tech center in Wuxi",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/consolidation-of-china-operations-creating-a-stronger-manufacturing-plant-and-tech-center-in-wuxi/"
+        },
+        {
+          "title": "May 22, 2026 Mandatory Notification of Trade - Primary Insiders",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/mandatory-notification-of-trade---primary-insiders/"
+        },
+        {
+          "title": "May 21, 2026 Annual General Meeting minutes",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/annual-general-meeting-minutes/"
+        },
+        {
+          "title": "May 12, 2026 Reminder: Kongsberg Automotive- Notice of the Annual General Meeting",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/reminder-kongsberg-automotive--notice-of-the-annual-general-meeting/"
+        },
+        {
+          "title": "May 5, 2026 Mandatory Notification of Trade - Primary Insiders",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/mandatory-notification-of-trade---primary-insiders2/"
+        },
+        {
+          "title": "April 30, 2026 Mandatory Notification of Trade - Primary Insiders",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/mandatory-notification-of-trade---primary-insiders3/"
+        },
+        {
+          "title": "April 30, 2026 Mandatory Notification of Trade - Primary Insiders",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/mandatory-notification-of-trade---primary-insiders4/"
+        },
+        {
+          "title": "April 30, 2026 Kongsberg Automotive delivers continued profitability and cash flow improvements in a stabilizing market",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-delivers-continued-profitability-and-cash-flow-improvements-in-a-stabilizing-market/"
+        },
+        {
+          "title": "April 29, 2026 Kongsberg Automotive- Notice of the Annual General Meeting",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive--notice-of-the-annual-general-meeting/"
+        },
+        {
+          "title": "April 16, 2026 Reminder: Invitation to Kongsberg Automotive's Q1 2026 Earnings Call",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/reminder-invitation-to-kongsberg-automotives-q1-2026-earnings-call/"
+        },
+        {
+          "title": "March 27, 2026 Invitation to Kongsberg Automotive's Q1 2026 Earnings Call",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/invitation-to-kongsberg-automotives-q1-2026-earnings-call/"
+        },
+        {
+          "title": "March 26, 2026 Kongsberg Automotive ASA – Company presentation at DNB Carnegie Conference",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-asa--company-presentation-at-dnb-carnegie-conference/"
+        },
+        {
+          "title": "March 26, 2026 Kongsberg Automotive ASA: Annual Report 2025",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-asa-annual-report-2025/"
+        },
+        {
+          "title": "February 25, 2026 Kongsberg Automotive – Strong earnings momentum and cash generation in a stabilizing market",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive--strong-earnings-momentum-and-cash-generation-in-a-stabilizing-market/"
+        },
+        {
+          "title": "February 11, 2026 Reminder: Invitation to Kongsberg Automotive's Q4 2025 Earnings Call",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/reminder-invitation-to-kongsberg-automotives-q4-2025-earnings-call/"
+        },
+        {
+          "title": "January 21, 2026 Invitation to Kongsberg Automotive's Q4 2025 Earnings Call",
+          "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/invitation-to-kongsberg-automotives-q4-2025-earnings-call/"
+        }
+      ]
     }
   }
 }
