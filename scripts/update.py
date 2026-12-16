@@ -140,4 +140,46 @@ def exchange_update(previous):
     return {**base,'status':'error','error':' / '.join(errors)}
 
 out["sources"]["Euronext MiFID II"]=exchange_update(old.get("sources",{}).get("Euronext MiFID II",{}))
+from email.utils import parsedate_to_datetime
+
+def news_archive(previous,current):
+    stamp=datetime.datetime.fromisoformat(current['attempt'])
+    cutoff=stamp-datetime.timedelta(days=32)
+    events={a['url']:a for a in previous.get('events',[]) if a['date']>=cutoff.isoformat()}
+    for key in ['Selskap','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']:
+        for article in current['sources'].get(key,{}).get('articles',[]):
+            title=article.get('title') or ''
+            url=article.get('url') or ''
+            if not url.startswith('https://') or not title or url in events: continue
+            try:
+                day=key=='Selskap'
+                if day:
+                    m=re.match(r'([A-Za-z]+ \d{1,2}, 20\d\d)\s*(.*)',title)
+                    if not m: continue
+                    at=datetime.datetime.strptime(m[1],'%B %d, %Y').replace(tzinfo=OSLO)
+                    title=m[2]
+                else:
+                    at=parsedate_to_datetime(article['date'])
+                    if not at.tzinfo: continue
+                at=at.astimezone(UTC)
+                if not cutoff<=at<=stamp: continue
+            except (ValueError,KeyError,TypeError,OverflowError): continue
+            if day: kind='Selskap'
+            elif re.search(r'kongsberg\s*automotive|\bKOA01\b',title,re.I):
+                if re.search(r'seasonal returns|price target|stock forecast|earnings call transcript|KOAO\.ST',title,re.I): continue
+                kind='Medier'
+            elif re.search(r'(steer.by.wire|road wheel actuator|class 8.*orders?|orders?.*class 8)',title,re.I): kind='Bransje'
+            else: continue
+            events[url]=dict(title=title[:240],url=url,date=at.isoformat(),day=day,kind=kind)
+    prev=previous.get('sources',{}).get('Shortregister',{})
+    ss=current['sources'].get('Shortregister',{})
+    if ss.get('status')=='ok' and prev.get('total') is not None and ss.get('total') is not None and (ss['total']!=prev['total'] or ss.get('rows',[])[:1]!=prev.get('rows',[])[:1]):
+        url=ss['url']+'#'+stamp.strftime('%Y%m%d%H%M%S')
+        title=('Offentlig short: %.2f %% → %.2f %%' % (prev['total'],ss['total'])).replace('.',',')
+        if ss['total']==prev['total']: title='Ny posisjonsrad i shortregisteret · uendret offentlig sum'
+        events[url]=dict(title=title,url=url,date=stamp.isoformat(),kind='Short',day=False)
+    return sorted(events.values(),key=lambda a:a['date'],reverse=True)[:500]
+
+out['events']=news_archive(old,out)
+
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
