@@ -17,7 +17,7 @@ body{background:#f3f6fa;color:#132541;font-family:-apple-system,BlinkMacSystemFo
 <b>Bedre drift, men svakere kontantstrøm i tredje kvartal</b>
 <p>EBIT økte med 4,1 mill. euro fra året før. Netto kontantstrøm falt samtidig fra 6,6 til 2,2 mill. euro. Se særlig etter kontantutbetalinger knyttet til garantier og kostnadene ved omstillingen i Frankrike i neste rapport.</p>
 <div id="latest"></div></section></div>
-<section id="rapport"><h2>Hva har endret seg?</h2><p id="reportstatus">Henter rapportstatus …</p><div id="deltas" class="scroll"></div><details><summary>Garantier, kontrakter og andre endringer i rapporten</summary><p>Tekstsøk i alle PDF-sider sammenlignet med forrige kvartal. Endret ordlyd kan skyldes nye datoer eller tall. Manglende treff betyr ikke at en sak er avsluttet. Åpne sidene for å kontrollere sammenhengen.</p><div id="findings"></div></details></section><div class="pair"><section id="regnskap"><h2>Regnskap · mill. euro</h2><div class="scroll" id="accounts"></div><p>Siste 12 måneder er siste hele år pluss årets tall hittil minus samme periode i fjor. Marginer beregnet fra avrundede tall.</p>
+<section id="rapport"><h2>Hva har endret seg?</h2><p id="reportstatus">Henter rapportstatus …</p><div id="deltas" class="scroll"></div><p id="signals"></p><details><summary>Garantier, kontrakter og andre endringer i rapporten</summary><p>Tekstsøk i alle PDF-sider sammenlignet med forrige kvartal. Endret ordlyd kan skyldes nye datoer eller tall. Manglende treff betyr ikke at en sak er avsluttet. Åpne sidene for å kontrollere sammenhengen.</p><div id="findings"></div></details></section><div class="pair"><section id="regnskap"><h2>Regnskap · mill. euro</h2><div class="scroll" id="accounts"></div><p>Siste 12 måneder er siste hele år pluss årets tall hittil minus samme periode i fjor. Marginer beregnet fra avrundede tall.</p>
 <div id="archive"><a href="https://www.kongsbergautomotive.com/globalassets/investor-relations/financial-reports/financial-reports-2025/koa_q4-2025_report.pdf#page=6">Q4 2025 ↗</a>　<a href="https://storage.mfn.se/ddfb7c59-9cbe-4a0b-84c2-8235f96c3172/koa-q3-2026-report.pdf">Q3 2026 ↗</a></div></section>
 <section><h2 id="bartitle">Utvikling januar–september</h2><div id="bars"></div><small>Hvert nøkkeltall har egen skala. Blå viser fjoråret, grønn viser rapportåret. Negative verdier vises i rødt.</small></section></div>
 <section id="marked"><div class="row"><h2>Marked og konkurrenter</h2><small>Analyse · 16.12.2026</small></div>
@@ -79,6 +79,12 @@ $('salesbox').innerHTML='Inntekter · '+label+'<div class="big">'+fmt(v.revenue[
 $('ebitbox').innerHTML='EBIT · '+label+'<div class="big">'+fmt(v.ebit[0])+' <small>MEUR</small></div><b>'+fmt(v.margin[0])+' %</b> <small>rapportert margin</small>'
 let direction=a=>Math.abs(yoy(a))<.05?'uendret':yoy(a)>0?'opp':'ned'
 $('brief').innerHTML='<div class="row"><h2>Investorbrief</h2><small>'+label+' · Automatisk</small></div><b>EBIT '+direction(v.ebit)+' · kontantstrøm fra drift '+direction(v.ocf)+'</b><p>Mot '+previousYear+' endret inntektene seg med '+signed(change)+' %. Driftsmarginen gikk fra '+fmt(v.margin[1])+' til '+fmt(v.margin[0])+' %. Kontantstrøm fra drift gikk fra '+fmt(v.ocf[1])+' til '+fmt(v.ocf[0])+' mill. euro.</p><div>Netto rentebærende gjeld '+signed(yoy(v.debt))+' mill. euro på ett år.'+(previous?' EBIT mot forrige kvartal '+signed(v.ebit[0]-previous.values.ebit[0])+' mill. euro.':'')+'</div><p>'+(r.unresolved?'Rapporten omtaler fortsatt uavklarte garantiforhold. ':'')+'<a style="color:#95caff" href="#rapport">Se endringer og kildesider ↓</a></p><div id="latest"></div>'
+let positives=[],risks=[]
+for(const [key,up,down,inverse] of [['margin','høyere driftsmargin','lavere driftsmargin',false],['ocf','bedre kontantstrøm fra drift','svakere kontantstrøm fra drift',false],['debt','økt nettogjeld','redusert nettogjeld',true]]){
+let delta=yoy(v[key])
+if(delta!==0)((delta>0)!==inverse?positives:risks).push(delta>0?up:down)
+}
+$('signals').innerHTML='<b>Positivt mot samme kvartal i fjor</b> · '+(positives.join(', ')||'Ingen bedring i de tre målene')+'<br><b>Følg med på</b> · '+(risks.join(', ')||'Ingen svekkelse i de tre målene')+'.'
 const metricRows=[['Inntekter','revenue'],['EBIT','ebit'],['EBIT-margin (%)','margin'],['Resultat etter skatt','net'],['Driftskontantstrøm','ocf'],['Nettogjeld','debt']]
 $('deltas').innerHTML=table(['Mill. euro',previousYear,previous?periodName(prevKey):'Forrige',label,'Endring år/år'],metricRows.map(([name,k])=>[name,fmt(v[k][1]),fmt(previous?.values[k]?.[0]),fmt(v[k][0]),signed(yoy(v[k]))+(k==='margin'?' pp':'')]))
 $('findings').innerHTML=Object.entries(r.topics).map(([topic,item])=>{
@@ -86,7 +92,7 @@ let old=previous?.topics?.[topic],hits=item.pages
 let note=!hits.length?(old?.pages.length?'Ingen treff nå · tidligere omtalt':'Ingen søkeordtreff'):!old?'Omtalt':!old.pages.length?'Nytt treff':old.fingerprint===item.fingerprint?'Lik tekst rundt treff':'Endret tekst rundt treff'
 return '<div class="entry"><b>'+esc(topic)+'</b> · '+note+'<br>'+hits.map(i=>link(r.url.split('#')[0]+'#page='+i,'s. '+i)).join('　')+'</div>'
 }).join('')
-let rows=records.slice(0,2)
+let rows=records.slice(0,3)
 for(let p of periods){
 let a=reports[p].values
 rows.push([periodName(p),a.revenue[0],a.ebit[0],a.net[0]])
@@ -232,7 +238,7 @@ $('sources').innerHTML=Object.entries(s).map(([k,v])=>'<div class="row entry">'+
 let lastRead=''
 async function start(){
 for(const url of ['https://raw.githubusercontent.com/borsradar/koa-investor-pro/main/data.json','./data.json']){
-try{let r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;let data=await r.json();if(!data.sources)continue;if(lastRead&&data.attempt<=lastRead)return;render(data);lastRead=data.attempt;return}catch(e){console.warn(e)}}
+try{let r=await fetch(url+'?slot='+Math.floor(Date.now()/300000),{cache:'no-store'});if(!r.ok)continue;let data=await r.json();if(!data.sources||!data.attempt)continue;if(!data.financials?.reports?.['2026Q3']&&url.startsWith('https:'))continue;if(lastRead&&data.attempt<=lastRead)return;render(data);lastRead=data.attempt;return}catch(e){console.warn(e)}}
 if(lastRead){$('stamp').textContent='Ny sjekk feilet · sist hentet '+time(lastRead);return}
 render({sources:{}});$('stamp').textContent='Kun redaksjonelle data · nettverksfeil'
 }
