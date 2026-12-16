@@ -81,4 +81,63 @@ financial=out["financials"]
 latest=max(financial.get("reports",{}),default=None)
 out["sources"]["Rapporter"]={"url":reports.BASE,"status":"ok" if latest and not financial["errors"] else "error",
     "updated":financial["reports"][latest]["verified"] if latest else None}
+import csv, io, zipfile, decimal
+from zoneinfo import ZoneInfo
+
+EXCHANGE='https://marketdata.euronext.com/data-reporting-service/trades-file'
+ISIN='NO0003033102'
+UTC=datetime.timezone.utc
+OSLO=ZoneInfo('Europe/Oslo')
+
+def trades(payload,asof):
+    with zipfile.ZipFile(io.BytesIO(payload)) as z:
+        member=next(m for m in z.infolist() if m.filename.lower().endswith('.csv') and m.file_size<450000000)
+        with z.open(member) as f:
+            notice=f.readline(16000).decode('utf-8-sig','replace').strip().strip('"')
+            header=f.readline(8000).decode('utf-8-sig').strip()
+            sep=max([',',';','\t'],key=header.count)
+            names=[x.strip() for x in next(csv.reader([header],delimiter=sep))]
+            required=['TradingDateTime','PublicationDateTime','MifidInstrumentID','MifidPrice','MifidCurrency','Venue']
+            if not set(required)<=set(names): raise ValueError('Ukjent skjema: '+header[:180])
+            latest=None
+            for line in f:
+                if b'NO0003033102' not in line: continue
+                row=dict(zip(names,next(csv.reader([line.decode('utf8')],delimiter=sep))))
+                if row.get('MifidInstrumentID')!=ISIN or row.get('MifidCurrency')!='NOK' or row.get('Venue')!='XOSL': continue
+                if any(v.upper() in ('CANC','CANCEL','BENC','NPFT','TNCP','XFPH') for v in row.values()): continue
+                def stamp(key):
+                    d=datetime.datetime.fromisoformat(row[key].strip().replace('Z','+00:00'))
+                    return d.astimezone(UTC) if d.tzinfo else d.replace(tzinfo=UTC)
+                t,pub=stamp('TradingDateTime'),stamp('PublicationDateTime')
+                if max(t,pub)>asof-datetime.timedelta(minutes=15): continue
+                price=decimal.Decimal(row['MifidPrice'].replace(',','.'))
+                if not price.is_finite() or price<=0: continue
+                if latest is None or (t,pub)>=latest[:2]: latest=(t,pub,float(price))
+            if not latest: raise ValueError('Ingen gyldig XOSL-handel for KOA i NOK')
+            t,pub,price=latest
+            if 'Euronext' not in notice or 'investment advice' not in notice or 'disseminated' not in notice:
+                page=urllib.request.urlopen(EXCHANGE,timeout=15).read(2000000).decode('utf8')
+                txt=' '.join(html.unescape(re.sub('<[^>]+>',' ',page)).split())
+                notice=next((m.group() for m in re.finditer(r'©\s*20\d\d Euronext N\.V\. All Rights Reserved\..{0,800}?accurate or timely\.',txt) if 'disseminated' in m.group()),'')
+            if not notice or len(notice)>1800: raise ValueError('Kontroller rettighetstekst')
+            return dict(price=price,at=t.isoformat(),publication=pub.isoformat(),notice=notice,isin=ISIN,venue='XOSL',currency='NOK')
+
+def exchange_update(previous):
+    asof=datetime.datetime.now(UTC)
+    quote=previous.get('quote')
+    local=asof.astimezone(OSLO)
+    base=dict(url=EXCHANGE,quote=quote,updated=previous.get('updated'),status=previous.get('status','error'))
+    if quote and previous.get('status')=='ok' and (local.weekday()>4 or local.hour<9 or (local.hour>=18 and datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()==local.date())): return base
+    errors=[]
+    for span in (['CURRENT_TRADING_DAY'] if quote else ['CURRENT_TRADING_DAY','PREVIOUS_TRADING_DAY']):
+        try:
+            req=urllib.request.Request(EXCHANGE+'/download/EQUITIES/'+span+'/OSL',headers={'User-Agent':'Borsradar KOA delayed data/1.0'})
+            with urllib.request.urlopen(req,timeout=70) as response:
+                fresh=trades(response.read(65000000),asof)
+            if not quote or fresh['at']>=quote['at']: quote=fresh
+            return dict(url=EXCHANGE,quote=quote,updated=asof.isoformat(),status='ok',window=span)
+        except Exception as e: errors.append(span+': '+str(e)[:185])
+    return {**base,'status':'error','error':' / '.join(errors)}
+
+out["sources"]["Euronext MiFID II"]=exchange_update(old.get("sources",{}).get("Euronext MiFID II",{}))
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
