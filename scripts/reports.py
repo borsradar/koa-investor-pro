@@ -1,0 +1,130 @@
+"""Read issuer PDF attachments, validate consolidated figures, retain last good periods."""
+import datetime as dt
+import hashlib, html, re, subprocess, urllib.request
+from urllib.parse import urljoin, urlsplit, unquote
+
+BASE = "https://www.kongsbergautomotive.com/media-news/press-releases/"
+SEEDS = {
+    "2025Q4": "https://www.kongsbergautomotive.com/globalassets/investor-relations/financial-reports/financial-reports-2025/koa_q4-2025_report.pdf",
+    "2026Q1": "https://storage.mfn.se/c/aHR0cHM6Ly9tYi5jaXNpb24uY29tL1B1YmxpYy8xNDM4LzQzNDI2MTYvOTJmNWU3ZDUxM2ExZTIxNS5wZGY/koa_q1-2026_report.pdf",
+    "2026Q2": "https://storage.mfn.se/126019c0-04a9-4997-a476-6a9319a49545/ka-q2-2026-report.pdf",
+    "2026Q3": "https://storage.mfn.se/ddfb7c59-9cbe-4a0b-84c2-8235f96c3172/koa-q3-2026-report.pdf"
+}
+HOSTS = {"www.kongsbergautomotive.com","storage.mfn.se","mb.cision.com","attachment.news.eu.nasdaq.com"}
+TOPICS = {
+    "Garantier": r"\bwarrant(?:y|ies)\b|recall[- ]related",
+    "Rettstvister": r"litigation|lawsuits?|legal proceedings|legal disputes?|court proceedings|arbitration",
+    "Steer By Wire": r"steer[- ]?by[- ]?wire|road wheel actuator|\bSBW\b",
+    "Restrukturering": r"restructur|Cluses|plant closure",
+    "Kostnadsbesparelser": r"cost (?:savings?|reduction)|annual savings|saving measures|cost improvement",
+    "Kontrakter": r"contract awards?|secured contracts|lifetime revenues?|new business awards",
+    "Utbytte": r"\bdividends?\b|payout ratio"
+}
+FIELDS = {
+    "revenue":r"operating revenues", "ebit":r"operating profit.*?\(ebit\)",
+    "margin":r"ebit margin", "net":r"net income", "ocf":r"cash flow from.*operating activities",
+    "free":r"free cash flow","cash":r"net cash flow", "debt":r"net interest[- ]bearing debt",
+    "ratio":r"equity ratio", "liquidity":r"liquidity reserve",
+    "leverage":r"NIBD\s*/\s*adjusted EBITDA", "roce":r"return on capital employed"
+}
+
+def allowed(url):
+    u=urlsplit(url)
+    return u.scheme=="https" and u.hostname in HOSTS and not u.username and u.port in (None,443)
+
+class Redirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        if not allowed(newurl): raise ValueError("Ukjent videresending")
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+def read(url,limit=3000000):
+    if not allowed(url): raise ValueError("Ukjent kilde")
+    with urllib.request.build_opener(Redirect).open(urllib.request.Request(url,headers={"User-Agent":"Borsradar KOA report reader/1.0"}),timeout=20) as f:
+        b=f.read(limit+1)
+        if len(b)>limit: raise ValueError("For stor fil")
+        return b
+
+def attachments(page,url):
+    for href,label in re.findall(r'<a\b[^>]*?href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',page,re.I|re.S):
+        target=urljoin(url,html.unescape(href))
+        if not allowed(target): continue
+        text=unquote(re.sub('<[^>]*>',' ',label)+' '+urlsplit(target).path.split('/')[-1]).lower()
+        if 'presentat' in text or 'report' not in text: continue
+        m=re.search(r'q([1-4])[\s_-]*(20\d\d)',text) or re.search(r'q([1-4]).{1,20}?(20\d\d)',text)
+        if m: yield m[2]+'Q'+m[1],target
+
+def extract(url):
+    raw=read(url,35000000)
+    if not raw.startswith(b'%PDF-'): raise ValueError('Ikke PDF')
+    pdf=subprocess.run(['pdftotext','-layout','-enc','UTF-8','-','-'],input=raw,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=True)
+    return pdf.stdout.decode().replace('\u00ad','').replace('−','-').replace('–','-')
+
+def parse(text,period):
+    pages=text.split('\f')
+    y,q=int(period[:4]),int(period[-1])
+    compact=' '.join(text.lower().split())
+    if not re.search('kongsberg automotive',compact): raise ValueError('Ukjent utsteder')
+    header=rf'Q{q}\s*{y}\s+Q{q}\s*{y-1}'
+    page=next((p for p in pages[:10] if re.search(header,' '.join(p.split()),re.I) and re.search('operating revenues',p,re.I) and re.search('net income',p,re.I)),None)
+    if not page: raise ValueError('Ukjent periode eller tabell')
+    lines=[' '.join(l.split()) for l in page.splitlines()]
+    values={}
+    for key,pattern in FIELDS.items():
+        for line in lines:
+            if not re.search(pattern,line,re.I): continue
+            nums=re.findall(r'\(?-?\d+[.,]\d+\)?',line.replace('( ','('))
+            if len(nums)!=(4 if q==4 else 5): continue
+            vals=[float(x.strip('()').replace(',','.'))*(-1 if '(' in x else 1) for x in nums]
+            if key in values and values[key]!=vals: raise ValueError('Tvetydig rad '+key)
+            values[key]=vals
+    for k in ['revenue','ebit','net','margin','debt','ocf']:
+        if k not in values: raise ValueError('Mangler '+k)
+    for i,r in enumerate(values['revenue']):
+        if not 0<r<10000 or abs(100*values['ebit'][i]/r-values['margin'][i])>.16:
+            raise ValueError('Avvik i EBIT-margin')
+    for k in ['debt','ratio','liquidity']:
+        if k in values and values[k][:2]!=values[k][2:4]: raise ValueError('Balanseavvik '+k)
+    if q==1 and any(values[k][:2]!=values[k][2:4] for k in ['revenue','ebit','net']):
+        raise ValueError('Avvik i første kvartal')
+    topics={}
+    for topic,pattern in TOPICS.items():
+        hits=[]; snippets=[]
+        for i,p in enumerate(pages):
+            clean=' '.join(p.lower().split())
+            found=list(re.finditer(pattern,clean,re.I))
+            if found: hits.append(i+1)
+            snippets.extend(clean[max(0,m.start()-65):m.end()+120] for m in found)
+        topics[topic]={"pages":hits,"fingerprint":hashlib.sha256(' '.join(snippets).encode()).hexdigest()[:16]}
+    unresolved=bool(re.search(r'(?:warranty|recall).{0,120}(?:remain unresolved|not yet settled|no final agreement)',compact))
+    return dict(values=values,topics=topics,unresolved=unresolved,pages=len([p for p in pages if p.strip()]))
+
+def update(previous,articles,now):
+    reports=dict(previous.get('reports',{}))
+    links=dict(SEEDS)
+    checked=dict(previous.get('checked',{}))
+    errors={}
+    today=now[:10]
+    for item in articles[:30]:
+        url=item.get('url','')
+        title=item.get('title','')
+        if not url.startswith(BASE) or re.search('invitation|reminder|primary insider|mandatory notification',title,re.I): continue
+        if checked.get(url)==today: continue
+        try:
+            page=read(url).decode('utf-8','replace')
+            found=dict(attachments(page,url))
+            for key,link in found.items():
+                if key>='2025Q4': links[key]=link
+            if not found and re.search(r'(?:released|published|presents?).{0,90}(?:quarter|Q[1-4]).{0,35}(?:results|report)|(?:Q[1-4]|quarter).{0,20}report.{0,50}results',re.sub('<[^>]*>',' ',' '.join(page.split())),re.I):
+                errors[url]='Rapport omtalt uten gjenkjennelig vedlegg'
+            else: checked[url]=today
+        except Exception as e: errors[url]=str(e)[:110]
+    for key,url in previous.get('links',{}).items():
+        links.setdefault(key,url)
+        if key in SEEDS and links[key]==SEEDS[key]: links[key]=url
+    for key,url in sorted(links.items()):
+        if reports.get(key,{}).get('url')==url and (key!=max(links) or reports[key].get('verified','')[:10]==today): continue
+        try:
+            result=parse(extract(url),key)
+            reports[key]=dict(result,url=url,verified=now)
+        except Exception as e: errors[key]=str(e)[:110]
+    return dict(reports=reports,links=links,errors=errors,checked={k:v for k,v in checked.items() if v==today},attempt=now)
