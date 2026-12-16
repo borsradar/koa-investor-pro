@@ -15,3 +15,6 @@ ECB, Finanstilsynet, selskapsrapporter, Euronext børsmeldinger og nyhetslenker:
 
 ## Før kommersiell lansering
 Ny vurdering av alle kilder, markedsdatalisenser, personvern, investeringsanbefalinger og hostingvilkår. Ingen betalte avtaler uten eierens godkjenning.
+
+## Beslutning om kursdata
+Euronext Trades Files har særvilkår for gratis distribusjon med attribusjon og ansvarsfraskrivelse. Generelle EMDA-vilkår kan likevel kreve avtale for andre datastrømmer. Inntil konkret datastrøm og rettigheter er avklart, brukes kun lenke til offisiell kursside. Ingen historisk kurslagring.
