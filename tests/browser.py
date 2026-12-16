@@ -33,6 +33,20 @@ if(typeof reportView==='function'){
  check($('reportstatus').innerText.includes('Q4 2026') && trailingEBIT===35.5 && Number($('f2').value)===18.8)
  check($('brief').innerText.includes('Q4 2026'))
 }
+if(typeof eventGroups==='function'){
+ let t=Date.now()
+ const samples=[1,26,200,730,-1].map((h,i)=>({date:new Date(t-h*3600000).toISOString(),kind:'Selskap',title:'Example',url:'https://example.org/'+i}))
+ check([24,168,720].every((hours,i)=>eventGroups(samples,hours,t).length===i+1))
+ for(let i of [0,2,1]){$('ranges').children[i].click();check(activityHours===[24,168,720][i])}
+ const q=data.sources['Euronext MiFID II']?.quote
+ if(q){
+  $('resetquote').click()
+  check(Number($('f0').value)===q.price && $('disclaimer').innerText.includes('Euronext'))
+  $('manual').value='2,50';$('manual').dispatchEvent(new Event('input'));showQuote()
+  check($('f0').value==='2,50')
+  $('resetquote').click();check(Number($('f0').value)===q.price)
+ }
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
