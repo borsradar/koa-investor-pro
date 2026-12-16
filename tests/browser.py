@@ -47,6 +47,18 @@ if(typeof eventGroups==='function'){
   $('resetquote').click();check(Number($('f0').value)===q.price)
  }
 }
+if(typeof renderAwards==='function'){
+ const fixture={financials:{reports:{'2026Q1':{awards:{total:77.2,dcs:6.9,fcs:70.3}},'2026Q2':{awards:{total:135,dcs:72,fcs:63}},'2026Q3':{awards:{total:142,dcs:72,fcs:70}}}}}
+ renderAwards(fixture)
+ check($('awardytd').innerText.includes('354,2') && $('awardytd').innerText.includes('35,5'))
+ for(let [i,value] of [[1,'72,0'],[2,'70,0'],[0,'142,0']]){
+  $('awardtabs').children[i].click()
+  check($('awardread').innerText.includes(value+' MEUR'))
+ }
+ fixture.financials.reports['2026Q4']={awards:{total:900,dcs:10,fcs:20}}
+ renderAwards(fixture)
+ check($('awardwarn').innerText.includes('Q4 2026')&&!$('awardtable').innerText.includes('900,0'))
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
