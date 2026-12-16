@@ -59,6 +59,29 @@ def extract(url):
     pdf=subprocess.run(['pdftotext','-layout','-enc','UTF-8','-','-'],input=raw,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=True)
     return pdf.stdout.decode().replace('\u00ad','').replace('−','-').replace('–','-')
 
+def contract_awards(pages,period):
+    """Only accept segment values when they reconcile with independent group disclosure."""
+    quarter='q'+period[-1]
+    numbers={}
+    refs={}
+    for n,page in enumerate(pages,1):
+        text=' '.join(page.lower().split())
+        area=next((k for k,name in [('dcs','drive control systems'),('fcs','flow control systems')] if name in text[:240]),None)
+        if area:
+            pattern=r'(?:contracts? award(?:s|ed)?|business wins) amounted to (?:meur|eur)\s*([\d]+(?:[.,]\d+)?)'
+            key=area
+        elif n<=4:
+            pattern=r'(?:estimated (?:lifetime )?revenues from contracts awarded in '+quarter+r'(?: 20\d\d)? amounted to|secured contracts with estimated (?:lifetime )?revenues of)\s*meur\s*([\d]+(?:[.,]\d+)?)'
+            key='total'
+        else: continue
+        for value in re.findall(pattern,text):
+            val=float(value.replace(',','.'))
+            if key in numbers and numbers[key]!=val: return None
+            numbers[key]=val
+            refs[key]=n
+    if len(numbers)!=3 or abs(numbers['total']-numbers['dcs']-numbers['fcs'])>0.11: return None
+    return {**numbers,'refs':refs}
+
 def parse(text,period):
     pages=text.split('\f')
     y,q=int(period[:4]),int(period[-1])
@@ -96,7 +119,7 @@ def parse(text,period):
             snippets.extend(clean[max(0,m.start()-65):m.end()+120] for m in found)
         topics[topic]={"pages":hits,"fingerprint":hashlib.sha256(' '.join(snippets).encode()).hexdigest()[:16]}
     unresolved=bool(re.search(r'(?:warranty|recall).{0,120}(?:remain unresolved|not yet settled|no final agreement)',compact))
-    return dict(values=values,topics=topics,unresolved=unresolved,pages=len([p for p in pages if p.strip()]))
+    return dict(awards=contract_awards(pages,period),values=values,topics=topics,unresolved=unresolved,pages=len([p for p in pages if p.strip()]))
 
 def update(previous,articles,now):
     reports=dict(previous.get('reports',{}))
@@ -122,7 +145,7 @@ def update(previous,articles,now):
         links.setdefault(key,url)
         if key in SEEDS and links[key]==SEEDS[key]: links[key]=url
     for key,url in sorted(links.items()):
-        if reports.get(key,{}).get('url')==url and (key!=max(links) or reports[key].get('verified','')[:10]==today): continue
+        if 'awards' in reports.get(key,{}) and reports.get(key,{}).get('url')==url and (key!=max(links) or reports[key].get('verified','')[:10]==today): continue
         try:
             result=parse(extract(url),key)
             reports[key]=dict(result,url=url,verified=now)
