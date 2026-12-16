@@ -1,0 +1,15 @@
+name: Portal tests
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'tests/**', '.github/workflows/test.yml', 'scripts/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/browser.py
