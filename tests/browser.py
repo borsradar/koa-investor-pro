@@ -36,7 +36,7 @@ if(typeof reportView==='function'){
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
-page = source.replace('\nstart()', '\nrender(' + fixture + ')\n' + checks)
+page = source.replace('\nstart()', '\nconst data=' + fixture + ';render(data)\n' + checks)
 chrome = shutil.which('google-chrome') or shutil.which('chromium')
 assert chrome, 'Chrome required'
 with tempfile.TemporaryDirectory() as folder:
