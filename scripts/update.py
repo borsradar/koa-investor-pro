@@ -71,4 +71,14 @@ for name,url in sources.items():
         out["sources"][name]=item
     except Exception as e:
         out["sources"][name]={**prev,"url":url,"status":"error","error":str(e)[:300]}
+import reports
+prev_reports=old.get("financials",{})
+try:
+    out["financials"]=reports.update(prev_reports,out["sources"].get("Selskap",{}).get("articles",[]),now)
+except Exception as error:
+    out["financials"]={**prev_reports,"errors":{"reader":str(error)[:120]},"attempt":now}
+financial=out["financials"]
+latest=max(financial.get("reports",{}),default=None)
+out["sources"]["Rapporter"]={"url":reports.BASE,"status":"ok" if latest and not financial["errors"] else "error",
+    "updated":financial["reports"][latest]["verified"] if latest else None}
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
