@@ -21,7 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m py_compile scripts/update.py
+      - name: Ensure PDF text extraction is available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+          fi
+      - run: python -m py_compile scripts/update.py scripts/reports.py
       - run: python scripts/update.py
       - run: |
           git config user.name "borsradar-bot"
