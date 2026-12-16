@@ -1,26 +1,282 @@
 {
-  "attempt": "2026-12-16T21:43:41.709085+00:00",
+  "attempt": "2026-12-16T21:51:29.626164+00:00",
   "sources": {
+    "Bransjenyheter": {
+      "url": "https://news.google.com/rss/search?q=automotive+supplier+steer+by+wire&hl=en&gl=GB&ceid=GB:en",
+      "status": "ok",
+      "updated": "2026-12-16T21:51:29.626164+00:00",
+      "articles": [
+        {
+          "title": "Automakers' L4, \"Early Access\" Begins With the Seats - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNjBMalZ0aUxDcGtULVh5bXM0NGJrckMtYnZXV1dnek5hXzRQQ09EUWFzSVJpQUJNM09KYTJkekpUNVRlWVZSRkdNNDhmX18zUE9NXzFsaG1HSkZjSzN6c3paemtycnR1d0ZkVmNQekM5ZXNpeFhQdHl1QUhGWnFyRGdTM0I0OE16NXVndXFHaExZS1A1Y242QUo5eEFXWkl5V09QbVZRR2trRlc1U2hV?oc=5",
+          "date": "Wed, 16 Dec 2026 11:30:15 GMT"
+        },
+        {
+          "title": "What Is Steer-by-Wire? How It Works, Why It Matters, and What's Next | Automotive IQ - Automotive IQ",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPR0Z3eTZISURULWJ5RlhrbEQ4ZjlJdVpEMDQwbjBEM3A5QUNjTzdRS25xMjVLMkdDY3JpLUdXbDdnaGlvTE1TNUtsV0h4WGFoc0xlb0RkaGxvZ2s4YzZCSEVJN2s2N2VkUFlpV1VjVXVXNlV5NlBUd3FBRGZfRXhvTWV4MDY0aXhZbWlDcnk3Rm5raVhMRDduYm4tSkJubzVocTQxZWl6aUFmdHNfN2VqOHF3WHljdGRoTzVR0gHAAUFVX3lxTE9XTEtYSXZTaklMV2VOTXFiM2puN0h1TXUzUTl6YWptdl9UdTQ5R000UjIzQ1MzRVhHRnZQYkQ4VmdxUUpJR20xQUMzR3RXV2NXQWdUWGFUYVlYeU1FeHNzUExRd3RsZFk1bW81Z0VrcHBsZENmNmxwT3lDREh5UVhHMU9mSzk4WGYyVVJuSVJqdTJWWnFybkJKS1QzTDJ0cDVCQmNSTDlBUGF5cUpoUll4Y1JBSUNGSXhaSUR3Z2NBbg?oc=5",
+          "date": "Wed, 08 Jul 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Steer-by-wire enters wider market - China Daily Global Edition",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQeFk3ejBaSVNTd0lQWHJadERZUlBNTGFISXE4MXpvR1FndHlZcVdmc0xRS3BGVFZJaUZXS01GQVEyX2tPbjhETTNyaGVyZFluOEJ6Q09SSUxrN2RkSUtzOU83MC1uYmlfYVp4OXIxYThWTDBMLU1URGphblRSMXlyRWt3?oc=5",
+          "date": "Mon, 23 Nov 2026 01:56:36 GMT"
+        },
+        {
+          "title": "ZF Hybrid Brake-by-Wire Wins PACE Award, Production Set for 2028 - The BRAKE Report",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaUg0dE9vb1NiZmRuM2MxRFdBYVFKdmE4OWxvTGQzQlUzQVlsMDF3RzBJcWpuclFHa21kTlFwVV9lQnhoY1g3WTl4UFFfZHQ1SGRMUUh4alBuWEFEQXBWa1lkei1peGNlY2RjdjVpVjRTM0VfaUdnNFBsRUFMNkthYXJqZ2Q?oc=5",
+          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Steer-by-wire and sensors in Schaeffler chassis push - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOU0pXTE4yRURzcTJnVTF3WC1ORWJUZTd5Qkk5LUgwMlBMZENIVHFFNmYzV0RkQnZkQ0prV1VsTDRYRnlDSDV0WkVaNklfeWpzeE90OHVwMFhCcW4tSlprblJ0Q2M5Y0R0ek9UTTVPaVQ3Z1JpRjJ4N2VGNTZaMXlKaDRUaXdsVFNSMElqNHFIUUtyZXlE?oc=5",
+          "date": "Fri, 22 May 2026 07:00:00 GMT"
+        },
+        {
+          "title": "No column, no problem? Testing how the latest car steering tech feels - Evo",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQm55WXJRMDVrM280WmVVSkc2UlVpbzctYUVEWUJIZFJjbTlseFVtbG8tUUVwWW5RZURFWVhJc1pXNGoxTFd4YS1aWklLU3pVc09ta2poRk5yODdSLW9mbHE2LUJCU1pVbTNJX2ZIczBfN1hoOW9DTXJqNlBjanBPWHlaYnk5bnZlQVhYbnFGRERSVFhLbmJacEZYOVd6TWgzTzNoWG9HRzk3TXZX?oc=5",
+          "date": "Mon, 19 Jan 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Networked Steering With \"Steer-by-Wire\" - ZF Friedrichshafen",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1CWjQxdzJEWlR0WllWWG5feThjOGNSWEV5bWlXMndtVmx5RExzZzBFeXFnT25KS3VYR1JxZG8zRXJyZ1ZtR3d3NVZ3RldMOV9yT0RXZkpuRGpwYXZlWHVfMklzRnlyUmVIQVV1MHpoTVBFc0Nm?oc=5",
+          "date": "Mon, 10 Aug 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Nexteer Unveils High-Mount Steer-by-Wire Actuator for Software-Defined Vehicles - finance.biggo.com",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE12Y0FhenJyMmRScjE4T3pOYXBvTHRWSU1LbzN5Q1lEVjhiR05vUi1WdHVLTGREUDJwam1iYlFOS3dmSkpqT2JjWWpmWEIzdjd3YnE1bWZXd0FjTnV3Ri01VHhKOE92TXFZOVduM0lVN29ielo1RkE?oc=5",
+          "date": "Wed, 12 Aug 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Brake supplier announces start of production for brake-by-wire system with global automaker - Repairer Driven News",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNSEVrY3NVVlhaOHUtQmRfOEdGWHgtMFNKTXcyMmVNeXhSY3hpQ2VfMmxDV1FtYWJKdUtrZkJkZ3BZbTRNaVJUWm92RXQxaUJ5cEExcU9uRUFma3ozS3BjZlppSGQwQU5uTmYzUW11d1dPU1ppZG9NcnkwR0ZBS2JWU2RzQXV1VWZfdHpPNEs2cDZvWkZXX1F4ZVNYSnJXZ3RzdXQ1bkdJN0NxSE96U3o5WnVQTjdUaU9WMS1TdW15SWY3UFNIYUZTRDZFR0N3X1pTU3J0Qw?oc=5",
+          "date": "Wed, 13 May 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Mercedes' futuristic EV will get radical steering tech this year – I've had the first go - Autocar",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSTZkWWo3Q0xCT1ZrNlQ5OFAxaFZvdkJJQXVQRkZ6V2N5ZjBFbi1LUzYwZmZDeG41dHQ5dXJjZktRbUhpYldlTTJMQ3V5c1FGOFNiQnVfdXgxMUJOQTJwdUgtcWczdGlNZGRMSm9IY3dhVHI3Y3lxZkV6Mmo1RzlNQWNjSjRNcGljbGtYRDlMbElSRFdINUpubFJ5OTF2cDJSV1NV?oc=5",
+          "date": "Thu, 02 Apr 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Brembo’s by-wire braking system enters production for unnamed automaker - Automotive News",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBlRHNPRGdYcWhyUFp0ekVyMnBDN1lLZlJEV1lrbzQzOG12aTVwWkFhbF9SanB6clBxbDBGWWJuSm0zSVhSUlMwX0llSkg1ekRqWlg4aUw5Vm84eUQ3Rm1uWEgtZk9WNmp0WTM0NlFCekMwcVNpNFVsaTM1OA?oc=5",
+          "date": "Tue, 05 May 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Automotive Steer-by-Wire System Market Size, Share & Growth, 2026-2035 - SNS Insider",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNS1NZbUJzUG4wQ3ktU05ZcmkzeElHMlpmcjRCZGEzZlJoN0tUdXJsRndiVkV1Tzg2bGwzRXJwTXY1N2xFcFU5VDJuTlIzUVdEVkRSSXI1cUNzTG50VGlVY0EtRlV2aUdZY0J5Y2IyLUg0TmpJU1NhbFd0bjJOaVVGdmNYc1FuQQ?oc=5",
+          "date": "Sun, 20 Sep 2026 18:30:00 GMT"
+        },
+        {
+          "title": "Active Power Steering Market Size, Share, Trends & Growth, 2034 - Fortune Business Insights",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeE42SkxOM3FrNlhSeVVpUGdBVW1SLW0tUGRHUzNmSnJ3UTVZZXE4ay1xZ1pVYzFxYm0xNjNKZEJRVjdwTDhnSGx3Sm5QbkVmdkJTMS1KSDRvQnJRemNtSGNvaXFKRzlUR1g4c2RxT2d3dkFvQlZGYUxXeUlZSjhqTQ?oc=5",
+          "date": "Mon, 23 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Peugeot announces steer-by-wire technology - All-About-Industries",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOOVBGWnBqZjhEUUN3QmxieURIV3RYYWQ2SGZRdWpqbzhJVDRrTXBpNVVEa202QkdJck1yT3hrYzNOZjFxSk1BUGNVd3BUdkRtc2o0NU9sekozRjl1WkloWEdpSGdqTWROanlRODdaWHdXVE5PWVB3VnIzQzFEd2tGd2pVZU0tNFRBSDFSTU1ZQW5hSDFsMHdQd0Foal9nUkkyR2pjNGhQVmN2TVZGNlgwUm9nSG5Qdw?oc=5",
+          "date": "Tue, 10 Feb 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Nexteer Steer-by-Wire Shipments Exceed 50,000 Units This Year; EMB Essentially Ready for Mass Production - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQRjI0ZGYyZHRNNXcyZFlQcW11SHZXMXo3Rk9lZm1WcnZpSWhUM1VDeEpZQXg0UkRXbElCZU80VmxvN3I1emEzMnlHcnVmc0U0UEVqYTdoNDhzRUdDQVdpdjVQZlRGY2twWFUzQjFyRmZpc3dFbV9FUHJWbU5sOG9MOG9rSTFNVTEwWVZaTEpiTUQzZUc5Y0xPQVE0LWQ3QkVoRnFiRzc3dFpTTTB6ZE9oUkpqTWxpMlRZd3JHb1lyYmR3bXF1a2tmTndEbzQ3U3ktZEVjWFF1T3VUVzZISEFWdENEWHhkMml0cF9PZTN6ZnhHb1lxWEt3?oc=5",
+          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Aptiv, Lear, ZF among suppliers to win Automotive News PACE Awards - Automotive News",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNM2lpamk1V0xiR3FsZUR2MXZ6bjFUNTRfZkQ2d2VqcFNLd1BUZUhKcndHZW90Y3c4NGs4ME80Y19nMEtsb1BhRWxlWm50djE5WWJiMW5vZm1IcmpsYUZuRVdDbmc4X0hiZ2x2X3dsTXdGT21RdnM1ZzNDU2paM08ydVJlWDJaZw?oc=5",
+          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Nexteer lines up Motion-by-Wire push at Auto China - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYWFYUldiR285Vm9OV3NkQmw0N0JXck51MFBCVk5GMm5rS3gwSVY5Z0dDWi12d1JGWGV2UjlKYWg0MDFLRWVHY1kwX3B1ZmMwdVNnRmRRUkxKd2FWMUpoTFBQTXRKMzIxWVl0V1dYUUFib1RBWWk5aTJ2bVFrdWVGRkhGb1diMHpQLWZpajdJd3N6QQ?oc=5",
+          "date": "Fri, 17 Apr 2026 07:00:00 GMT"
+        },
+        {
+          "title": "X-by-Wire: When the Electronics Take Sole Control - ZF Friedrichshafen",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9mak1UTHk2c1pQVjFjbmctdGFrNVYyZDc2RW1rSmM0WWpndHpVeFRCLVFIVTBPUUkyTzI4MHBsQU5lekVfbjVFVVYzcnI0elpmakk3RzBSQ01vTGFiU2RoeFF2TjdBR1BvMmNpUzA0eUtjUkZxRzByUFFMMGI?oc=5",
+          "date": "Mon, 10 Aug 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Nexteer Showcases Full-Stack Steer-by-Wire Technology at Auto China 2026 - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQalhaX1FRdmxsRkhhTzR6UTFEQkFOSWxJYmppLUNvNm9RVEUyR1QxemdBa1FNcGU1Vkp1NGJ4N2ZuN3VXVGtfYzVtWnY0enlfR0pCdEFUTkFRejd5eHBaZHJGQ2F2ckQxeW1PVU5udjhqZE5MaXBXUVRqYVI2cWVTT1laUFNmR1R4cGRkampnRVdwU3ZwYlVJcWJ3THIwbHBrUFZQV2ZmRktNeDNrbWEySkhFeDBsZ1NqU2FlTy1oc05IdnNsdW5felpPUUI2dw?oc=5",
+          "date": "Mon, 27 Apr 2026 07:00:00 GMT"
+        },
+        {
+          "title": "PACE Awards show suppliers reinventing engines, bearings and brakes as automakers pivot back to gasoline - Automotive News",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbzV3UWRrM2RVWWprbXhFZU05VlVUSXdDYU1iU2l2Nl9YaUl3a2k4endKVnUtelc1cGFIMTIzYko1TGNOX0NQcDFzZFNwd3p4aTBDWkZtSzg0VVgxR0p4RDZFbUJPT3JOSkM4eTExMldLU1JLbUlpNV9kRTJxUVFRd2pLblBnWEY0dGlobw?oc=5",
+          "date": "Sun, 22 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Tesla Cybercab Enters Production: Key Suppliers Behind the Purpose-Built Robotaxi - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNTGZmMXJTTC12emtCYlppWnh1WE1KRjhibXJscDNNU3Jtd3NPY3VzSlp1YWdSZUJ6SHBVaWFnVWRub04tZWRMRG1fbWxad2pGZEdqZGZob1piOFlnLXpucjBYdGNFLVNKUjRhcVZJZmNBOU1PaFlmbFdLVmxVSG9FbU5jLVBBNkV4a29jaEVzREZTajRYNGFmVFVVUERLNVdRcDRyR1BBNlpoZFZLRjhDUnFabGVWSWk5cy1TTExlWWU2Q2VYN3p0VEhQSHlBQUcxYnVudmFXNEtKZw?oc=5",
+          "date": "Thu, 24 Sep 2026 07:00:00 GMT"
+        },
+        {
+          "title": "\"Big Chassis\" Arrives—Li Auto Combines Steer-by-Wire and Brake-by-Wire - All-About-Industries",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOS1FxekdNV1FLaWFIT2E3QjNuLWowaWx0R2xZaDFqT3V2TFZtZjVaa0FHZm9SUG9YbTFTcHY0ZVkweFBIR1Z6OE9iSzN2RURrOXgxWTBSdnQzemxlS29qMTZIcjI1NnhXcXZ0X2R4VUZNbENwSEJyaG5ZQ2JuSktiWnVOZ2d4cUt6OFJyUFVBd3UwMDVDR2VPcVRPLVhoa3plTy1neG9JR3U4NXpiSl9xZDVSSV9pN2lGb0JnVV91MTIyWlhwU3FWUk9QZldVamZ2TVZ6UWVBYw?oc=5",
+          "date": "Thu, 05 Mar 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Electric Power Steering Units Market Size, Share & Forecast 2036 - Fact.MR",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE81ekhFblBwWk9UNktXT092clhQTXpOYzdZV3JSdWp0OWNKbGVzbXY3QjRQTUV2bV9CUDVTT1dqX0ZqeUMwc21pSExwMUFjOUdHUE0tV1NZeUd3TkxPQWZ5ODFmMEdUV3NUaXR1V05YOUp3bl8z?oc=5",
+          "date": "Wed, 25 Nov 2026 05:19:00 GMT"
+        },
+        {
+          "title": "Mercedes-Benz EQS Steer-by-Wire Now Available to Order - The EV Report",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5SSUlpbnBTejJrY01OSXY0VlUtTlotUlBoUlBxWlhJUEs0WWI0OW1kWlZYX2NQNkRpVjZ0Q1RwMnFhSHBxb0IycGNiSUVTaW1lbEhmUHM4bEFfTkNUa20zdzd6YklsRndaSFZNdUpER1FuTnM?oc=5",
+          "date": "Wed, 07 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "title": "This Peugeot concept has a CRAZY new steering wheel – and we’ve driven it - Car Magazine",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFA1VXowNmQ4RzE2WEdwc3FVSG1Hck5GcEsxUHQ1ajhWSi1qQktscElSeUk2MjhndmhNY2VDSHpOWk5PMGRTZXpncEdzSmREcS1naGdCTkNpWlMweGdlb3lCalJUSU9NbE90b20yMi1wYnF0S1pX?oc=5",
+          "date": "Wed, 25 Feb 2026 08:00:00 GMT"
+        },
+        {
+          "title": "e-Corner System Market Size, Share & Industry Report [2034] - Fortune Business Insights",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1IbWxGUWNIOHFkMkF6LXAyMFczWlhZRkdNSkoyYjkyeW9sVHZvLWdOTjEtcW94UjE0QmQ0d1NpVmwtbFFaMTBRaE1zdUJlYVM1cDd4XzhIc2hHdHY4cnZMMjk3SG1uS0hUOVQta21jMA?oc=5",
+          "date": "Mon, 23 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "title": "BYD Denza Z uncovers proprietary steer-by-wire chassis architecture with triple-motor hardware - CarNewsChina.com",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTEhuOFJRQzNwR1o5cS1VMDE3eXFaM2MyV2ZybnFCcmFFRFlBQlhtcTdjYllWaHhaN2VKNVBUUUpDUDBDdmR6YUt5YlJlR3pUS3RZV1hYcWt2Y3FOWGFZM3E5ZUZubFVDTVpMMUVzcnkxU1ZlWUF6cXRNdnNKcWFxUA?oc=5",
+          "date": "Wed, 01 Jul 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Automotive Steer-by-Wire Actuator Market Forecast (2026–2036) - Future Market Insights",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPemNPaEdTVWlzTjk3MGM5aWVGQ09TQnZydjRPVlVydXZrWVpkNjN5UEhtcmpQQ3h2X3JCLUNYS3Z4RWd4YnZRRVFqbXdTOEUwZ0p4MVl2ZWRGRFlwU1VRSnVjSDRGN1U0U1g2a2dzV1FPRWJfeW1pMDRYckM0UzMzSGhXZlhuXy1FR0FMRE5R?oc=5",
+          "date": "Thu, 16 Apr 2026 12:23:20 GMT"
+        },
+        {
+          "title": "Dongfeng First to Implement Domestic Proprietary Steer-by-Wire System - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPZkJJTTV3WW1rSHFmSUNOZjlTZnRFbkRHWktzNk5zQlUzNi1JMUxNWGhVZkVxekRlTnNJZWVyenpkSWgtVFF1S08zRDZCVkVEMnc1ay1FLUItcTQxRkpscGNkZU83S3ZXS3haOXRLcjdVSjNCRXFCT2FyZGlNSEhFX1lOUXlqVEpHOVAwcW9SWFctZnpxNGJKa2JfOUt2b3V4SXAzM2lqSGVNOVdybk5LemlqN0tUU1hxSklIa0JGT2s0TlZUOWNFT25kWQ?oc=5",
+          "date": "Wed, 08 Jul 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Bosch and CHERY Expand Partnership With New 48V Architecture for EXEED EVs - The EV Report",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeXF0Q3BhZkJVdUtBYWZ0ZnJBRFNDRjBlSHZqaDhZMHdtT2VOdjVUcjhrR1NBT1VOQkF1LTVIZG9JU2w3RXluU2ozeVhjTHhUTGZNNkdmcjV1a1ZYNC0wamFSMi1sSENyYldEMWhfWmkwSjZYbjU4LWpLcE5lMkVsMmw0TkJvM1hWUlhFOGpJVnJmdXg4b1JIaGZrcVlBcjQ?oc=5",
+          "date": "Mon, 04 May 2026 07:00:00 GMT"
+        },
+        {
+          "title": "China mandates automotive steer-by-wire system requirements, effective July 1st - CarNewsChina.com",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcnUzSThzX3dKZlhqMEF6TE1ZYkZPMTljYk1lTUx6Y0FLN3NNWGs1dU5BUmtKZjlEb0FZU01WOGFiSm56a1RJVW42dkhNQXgtTjVmYWpSNzB0UmRxRWZVQXZLb3I4UGpTMU5FMERpWjlLbWJhSzhxeWFGVzM3UlFmOGdPdDhJWXlnYk9WR05pS3kzRF9oOWUzbjZ5dURVSlJFamNDYWFhSWlNWEFIeDBNODRtNkhTQQ?oc=5",
+          "date": "Mon, 26 Jan 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Nexteer Declares EMB Market-Ready, Debuts Brake System at Auto China 2026 - The BRAKE Report",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQajJjVFJPcWtCU2RxN05ObEtHbHFsUm9ETzRLNzFLSnZ2LW9EbnFtb0tuYnd1Y0FXMWlBTi1GNnRqeWgwb0U3cVdUbjN6RWVsWGxLVmpoWXlybHhIU044cE1XN2d2MDNwcWRLM19xYUlSaGtkTEpqWk9RWXg1UFotaF8tZnpBQ0twdFdwNUdKNncyZmhxYWxIc3JsSDdyTFJ6dXc?oc=5",
+          "date": "Wed, 22 Apr 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Column: 2028 F-Series seems likely to be 1st high-volume pickup with supercapacitors and by-wire technology - Automotive News",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSFNoRGFvSlVVcFF4UTY5aGJ6Y3QzdTZUZnQ4SWI2a0pwSFlXbTBJcmJxNnFQNjIxdUhXeUswVjhGUWl1TEVSeWs0Zlg2NnJKX1E2WVRNR2s1d05TMTQ3c3RLc2Q5TmF6dWdNN3NIVnF2ekRkYnFma0VCNWJndUkza1BBUFlKem9KVzhDVHAwUkt5dks1OTVLVWxuOUtXVmZ6aHJubDZFcDVhM2QtdjlN?oc=5",
+          "date": "Thu, 12 Feb 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Automotive News recognizes 32 finalists for PACE Awards - Automotive News",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQd1ZnQm9qTk13TmJkbTk4LXB3WmxzN3R5RE9JX0s5TFQyUDQ4ejFIZ1hvNFRZSG8tWnVzVTJKTnFjM1Z1MlZtQWxQXzM2UEdBTnpkQVZKMmhURmhqeU8zVnpLa3RCbC0yQkFtTGFXdWdEdHBZQTZXT0lUeTEtVXNOdE9XWHJ4VkN0cUZTUDZyNzd0bVRwdTJR?oc=5",
+          "date": "Mon, 27 Jul 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Tesla Hydraulics Claim: Only 1 Truck, 0.94 Turns Confirmed - shattered.io",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNR25reGZuSzZ4M3RUWXU5d2NnWkVtYWx0a1lybDZIbEFaX2RZejZnc25oQ0d1TXRvc1dfM1BkbDZQUW9XaXdqcldQN0lUVVBLdlZ3cmcwVW9lUkVDZHZ4X0JMTC1MT3BBbFNwTnZfQ0FHTC0tRnVlY3dsUEgtVlFDUkwzcUhGcUhKVFJzSEhTODlRNmZNZXRz?oc=5",
+          "date": "Wed, 02 Dec 2026 08:00:00 GMT"
+        },
+        {
+          "title": "How Did IM Motors Bring 400,000-Yuan-Class By-Wire Tech to 200,000-Yuan Cars? - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPN0RQWVNzbzgxSHhldzhOX0I1NTNidnE5RjdTRW9XZjNlWVp3Ykcta0NGcnZfcXowMmNRQlhqV0tsV2xTbDdsSllzZlpaWngySE0yOWswZEhGM0RvTVZ5aGZoeVYzdHctLWQycGI4NndfbW56ajRXVFhxVWNxaGxydUlYZWhGekhmNWg1ZDM1bDNxRXppVjJZMWcxYUhDMlByTzRBU2ZSaHZGSjZITHhtVktiZUJyMVc2U04yUFo1djVnTk1oRjNhckJCc05KNFk?oc=5",
+          "date": "Thu, 08 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Nexteer supports China’s steer-by-wire standards work - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPaVRRVDhIbl9XWlVLXzgtZGZKc0kxSVByUHI3SUV4NHFTTHA0ek5yZ0hQWHRaa1RXaGZvZEFMcHhGRWREb2pFY3BZR0tIdGFyLWp4TUFUdlJJWkEwbzg4cG1qVS1oMlJSYlh0RFdjeDRfZ1FlcGJNSU45YXdTTEVFTFA5Z2s0cFlIaW1TbWVIZkJPZ0pm?oc=5",
+          "date": "Thu, 08 Jan 2026 08:00:00 GMT"
+        },
+        {
+          "title": "Steer-by-wire becomes reality in the new EQS. - Mercedes-Benz Group",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTDdYMTJuT0F3N1VUVGJiTEM5SWJiUm9SQjRURVJ4S0doUDNaNHo4UThpdGlBcGRyVHUtODZoVUwzWVVwY2hyZUhIRUNvdDhzSkJRSXp1NnlaYWJwUzlTUExOTXk2VU13UXVRTEtaeEdRbkljSmJDZGVXUElrNFZIS2k5dlRmN2E2NFNjYg?oc=5",
+          "date": "Fri, 06 Feb 2026 16:14:00 GMT"
+        },
+        {
+          "title": "Automotive Collapsible Steering Column Market Report 2026-2035 - Global Market Insights",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPeEFKODRyQTdKenUwSlJFNy0wNDRvVldfODBFbXNlSGpGckVWc1JVcC1rdkoxRHJ3U1MzWTVIbmdhLXNiQWtBTE9CRVhMQmMyNXhGdXhKbzlLU1NXUkRfek4zNDg5R0lBSW45WFBkNEZYR2RhbUhLdkRFTGdBNzk5Y3E3VmpkSDZnbFF2bjR5MENwT1lJ?oc=5",
+          "date": "Tue, 07 Jul 2026 08:52:48 GMT"
+        },
+        {
+          "title": "Lexus RZ: Steer-by-wire and new yoke steering wheel - All-About-Industries",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVWUzYWhzNXRsVEpQVTAtU2FwMURoZGZsSmR0UDFiX2EtU25TQllCakFISk9nSkJZR2JQYW9MT2YzWGg2cm04N0tOTy1ZdW1ka0JyS2FSMEc2Ukt0TVhoMDNvYy1ldzNKYmhFUlFKM2YyazhJWUI0VEFkRFl1LUNOMGtiQ3BieHgzal8zZW1XVUNPcUtlNklISzh4cnR5aW0zQUtMQ1dWOGQ3QkxoeGtIYkZkYUFfdw?oc=5",
+          "date": "Mon, 27 Apr 2026 07:00:00 GMT"
+        }
+      ]
+    },
+    "Garantier og rettstvister": {
+      "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22+(warranty+OR+lawsuit+OR+litigation)&hl=en&gl=GB&ceid=GB:en",
+      "status": "ok",
+      "updated": "2026-12-16T21:51:29.626164+00:00",
+      "articles": [
+        {
+          "title": "Earnings call transcript: Kongsberg Automotive Q3 2025 reports steady EBIT growth - Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQa1Z6MXNxcXFXSUxmV2JCd2c3VVFfU0pyZXJ0dXlwZHoxZW5XNnJuTGxZWDI0X1lsZ25xeGdsbWVHYzRtWW9MdWN4czlISkNlMFJfOWNZbHlaelhLZEZzaUt4SDVlVTJkdThWV2Nxb2xJcnNCOWdpeG5XUHFLZ3p3UXZVWHFGMEoxWGxiQkxMZ2Jvc29UdWhfaFhZempEb0ZfYzQ1ZHdHWFBxSGJNNl9tLW1hN2xORFhqbmdUMXBlVlRXX2F0VnlyeTMtNWxvM0daYVE?oc=5",
+          "date": "Wed, 05 Nov 2025 08:00:00 GMT"
+        },
+        {
+          "title": "Mayer Brown advises Lear Corporation on acquisition of Kongsberg Automotive’s Interior Comfort Systems Business Unit | News - Mayer Brown",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNQmNHZlZBZWI4RkZYRTAzeFBRRVRTRnpDNDIteHpBbzE3dDNURmJhbl9XOVNKUEJWaDM5TFZvejFGNmphWTNtc0ZSX21lYnF2ckFwQ1BRM3cxVzZpZDllMFhfZlFZYkt6UGFTV1Q0R1o1ZTktUHJNcDNPa3hFSTRmUWJndW1Hd1VRV0FYMjFqRnpCTFk3Y2FuNm1kQ2dwOXpYdGx3cWZzb2cwSmcyVldsUjl6Z1NmZGJDQmVMUktFWDlWWExjM0gzWUxMN2U3ejNTTEltendpMVREUDgwUThHeVl1X2hYbThtZ1lPbm1yTQ?oc=5",
+          "date": "Tue, 09 Nov 2021 08:00:00 GMT"
+        },
+        {
+          "title": "Kongsberg Automotive (OB:KOA) Q3 Results Reinforce A Profit Recovery Story - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPenp0Z0JfTEFycHZNRzhzQldxaE8ybWFzTklRTVZtZnNveXNRak82WVJ3R3I0LWtmaHVPcUdQbnBIdFNLdDZUNHJXTzRTVEQwVWhfWlItZ1RGcGpyYnQ1SkNyMXZkQVdyS3g3dFFzYnZsYjI3NEpoRWFZY3p3LXFjTWpXMHJqVFJscWpZS2ZYR0x1VVpnZURFSFVtZw?oc=5",
+          "date": "Thu, 22 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "title": "How A Norwegian Company Fed Russia's War Machine Despite EU Sanctions - Radio Free Europe/Radio Liberty",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcGVLQjJjTEpoeFQzd0NpRkFPZVkxNC1IUXRQazFFNlVaa056ZXAyYUUxcEZnZjhXb2hDeFhxTGpocGpNYklxcEJ0czdiYUhhR2FpT1V6MEFOUi1qYjBUeHRYM0RuUFBHazZjdEZvQXFjcTA2SGQzRkRIc05rbExXaU44RWt4NDJ5UnJiUG1lMzZ6MXJ6ZERDcmxHVmJCZEc0bmpV0gGmAUFVX3lxTE1TWU0waXBmZWc5Rm0teDBSbFNaOWZTUzcxX3NMT3Fqd2oyZVctSGNoYkw1aTBiWC0yVzQwT01sT2xJcmp5TXhBMGRIalNETlo3RjdRWTdzWndYcTROVm1hbDlGLVUtcFRMSFZ1c0R5c1kyMENCRWN2OUY2Wl9yOVBTOFhYd0FTVnRKNVlaQXZvNEk0dUZIbFRFelY3dmRLZGhkOTZrM1E?oc=5",
+          "date": "Thu, 20 Feb 2025 08:00:00 GMT"
+        },
+        {
+          "title": "Kongsberg Automotive (OB:KOA) Stock Forecast & Analyst Predictions - Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMFdlaGJWUUg4Uk9idUF1YnZvSTVaUEp0SXoxbnY3ZzJBbTQxbHo0M1JnUEEtVTBEZkE2dWg3bC1qSUNXMjNFTThadkNIb2RPVEc3VlU0SmpMVFFROVgzQXUzSUV0RnhhR0lUek1zRTVlMTN1N3pqUVB1c21uQ1RDSGd0alAwNGxIUGtnMW5R?oc=5",
+          "date": "Mon, 26 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "title": "KOAO.ST,0P0000EP9I,0 (KOAO.ST) Q2 FY2025 earnings call transcript - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVm9YdUdPWU5aaXdRRXlJczFOMmhlUFBJc0V4M2drRG9YM2tKYTRSODBFSlF1OWdGcUZSZ1ZHQnM0ai1DZ1lsX0hRX1B0aFJGUUt5a0Q0bk9xWlUxeFJPbnE3cFJMRldqeTJidkM2VWVtdWNzNklZcER4N1NUN0R6VWhvQnhFUFVkTDh3WERQWDNHQ1Ux?oc=5",
+          "date": "Tue, 12 Aug 2025 07:00:00 GMT"
+        },
+        {
+          "title": "Kongsberg Automotive (OB:KOA) Q3 Earnings Sharpen Focus On Margin Durability - Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeWtEYl90cXpmNTNfUjJ3M0Y1RUFRUDI2cDZUSHJqX2dvWDNESVdpcDlfdVFmeWpqeWUyWGtLWGtlVmxIZlFYSXNxWXBVQll2ZXF0OFoxb0ctdW01ejJVZXd6YkNPNUpRM2RGVWRYWnVxSnAwQTEzalVieW1XUGVmRXJnLVVvbEhtQXREQjJSeE5RajhKcWFIUDhRcDg2WERfenhaMmZKdkE3RV9GZFpsc3BrZXMtUkRVdU1BbURzZkNPa3N4LVkzTUliczd3OFE1N2d3dkZ4bGx4cnVB0gHiAUFVX3lxTE1JcFcwelA1cVNGamxPMi1aUzhHbHlUdGU3X0Q1bXFham5WVzh1Y0pzYUthWW02VWtjcnJGSlZmZk93RUl5eHcxNEJYOTV3VjhqSUdraWhGU2hiQ3hYY1huN0lfSzdXTjFLUkJMNHdxVnFYRHdFd3R6QU1sc2YxUHNtNU5tRW5VWHlKMmdRZkg5c1E2OVFVOXBTbkswMVFGMDNNc1Jpa3QxUW1JQUxnS2FscUZfSk9pV25QYzVqaDNnSDJKLUJuTDZmLTVsUGFyMzdBajFud0xrZldId0J5cEpLMFE?oc=5",
+          "date": "Fri, 23 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "title": "Kenworth, Peterbilt Trucks Recalled for Gear Shifter Defect - Heavy Duty Trucking",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZFFic1BoWDEyZXdFNlgycjE4bzFsMFR4dzFpV0ltOHZnQklVV0xULXhlNllfZUJJdVhHcEtYNDkzSUtIM2FRX0VRenlFNVRRRDNKMXNfRUhpZkVSNXRFVXp2Y3cteEJUZzJqb3dQc2gwczhKZF81MVl5SE1uUG5iWTNyNV83Z1hUbnJJc3RkMTRBeEN2V3VB?oc=5",
+          "date": "Mon, 18 Mar 2024 07:00:00 GMT"
+        }
+      ]
+    },
     "Børsmeldinger": {
       "url": "https://live.euronext.com/en/listview/company-press-release/59247",
       "status": "ok",
-      "updated": "2026-12-16T21:43:41.709085+00:00",
+      "updated": "2026-12-16T21:51:29.626164+00:00",
       "fingerprint": "96fd061e757ef1c5856d0c9625f50fd07cf81935f152e8822960250486869a6d",
       "changed": false,
-      "last_change": null
+      "last_change": null,
+      "changes": []
     },
     "Investor Relations": {
       "url": "https://www.kongsbergautomotive.com/investor-relations/",
       "status": "ok",
-      "updated": "2026-12-16T21:43:41.709085+00:00",
+      "updated": "2026-12-16T21:51:29.626164+00:00",
       "fingerprint": "8817fabcd8a16c681d7d99774b08edbf226b8db6205a270e9175a32545bc01ec",
       "changed": false,
-      "last_change": null
+      "last_change": null,
+      "changes": []
     },
     "Nyheter": {
       "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22&hl=en&gl=GB&ceid=GB:en",
       "status": "ok",
-      "updated": "2026-12-16T21:43:41.709085+00:00",
+      "updated": "2026-12-16T21:51:29.626164+00:00",
       "articles": [
         {
           "title": "Kongsberg Automotive Holdings ASA (KOAO.ST) Seasonal returns chart - Yahoo Finance UK",
@@ -227,23 +483,25 @@
     "Shortregister": {
       "url": "https://ssr.finanstilsynet.no/Home/Details/NO0003033102",
       "status": "ok",
-      "updated": "2026-12-16T21:43:41.709085+00:00",
+      "updated": "2026-12-16T21:51:29.626164+00:00",
       "fingerprint": "68a7afb8ff1d66dbfc543eb4cec3071336e8c5762e064af751544b65881560c5",
       "changed": false,
-      "last_change": null
+      "last_change": null,
+      "changes": []
     },
     "Steer By Wire": {
       "url": "https://www.kongsbergautomotive.com/products-services/commercial-vehicles/steer-by-wire/road-wheel-actuator-5000/",
       "status": "ok",
-      "updated": "2026-12-16T21:43:41.709085+00:00",
+      "updated": "2026-12-16T21:51:29.626164+00:00",
       "fingerprint": "05d394b9e3d0f22b683ac57e70558c59619e27c399190b67da47cc521c29751f",
       "changed": false,
-      "last_change": null
+      "last_change": null,
+      "changes": []
     },
     "Valuta": {
       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
       "status": "ok",
-      "updated": "2026-12-16T21:43:41.709085+00:00",
+      "updated": "2026-12-16T21:51:29.626164+00:00",
       "rates": {
         "EUR/NOK": 10.8365,
         "USD/NOK": 10.123785500747383,
