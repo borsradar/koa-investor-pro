@@ -9,6 +9,7 @@ sources["Selskap"]="https://www.kongsbergautomotive.com/media-news/press-release
 from urllib.parse import urlencode
 market_queries = {
     "Lastebilmarked": '("Class 8" OR "Daimler Truck" OR "Volvo Trucks" OR TRATON) (orders OR production OR deliveries OR demand) when:45d',
+    "Styring": '(Nexteer OR Schaeffler OR ZF OR Bosch) ("Class 8" OR "Class 7" OR "steer by wire" OR "redundant steering" OR "heavy equipment" OR "autonomous truck") when:32d',
     "Leverandører": '(Nexteer OR Schaeffler OR "Knorr-Bremse" OR "ZF Friedrichshafen" OR "Bosch Mobility") (steering OR "by-wire" OR "commercial vehicles" OR results) when:90d',
 }
 for name, query in market_queries.items():
@@ -146,7 +147,7 @@ def news_archive(previous,current):
     stamp=datetime.datetime.fromisoformat(current['attempt'])
     cutoff=stamp-datetime.timedelta(days=32)
     events={a['url']:a for a in previous.get('events',[]) if a['date']>=cutoff.isoformat()}
-    for key in ['Selskap','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']:
+    for key in ['Styring','Selskap','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']:
         for article in current['sources'].get(key,{}).get('articles',[]):
             title=article.get('title') or ''
             url=article.get('url') or ''
@@ -168,6 +169,7 @@ def news_archive(previous,current):
             elif re.search(r'kongsberg\s*automotive|\bKOA01\b',title,re.I):
                 if re.search(r'seasonal returns|price target|stock forecast|earnings call transcript|KOAO\.ST',title,re.I): continue
                 kind='Medier'
+            elif re.search(r'\b(nexteer|schaeffler|zf|bosch)\b',title,re.I) and re.search(r'class [78]|heavy equipment|autonomous (?:truck|mobility)|truck program|redundant steering|steer.by.wire|steering actuator',title,re.I): kind='Konkurrent'
             elif re.search(r'(steer.by.wire|road wheel actuator|class 8.*orders?|orders?.*class 8)',title,re.I): kind='Bransje'
             else: continue
             events[url]=dict(title=title[:240],url=url,date=at.isoformat(),day=day,kind=kind)
