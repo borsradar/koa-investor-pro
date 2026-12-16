@@ -5,7 +5,10 @@ on:
     paths: ['scripts/**', '.github/workflows/update.yml']
   workflow_dispatch:
   schedule:
-    - cron: '45 7,12,15,19 * * *'
+    - cron: '*/15 6-21 * * *'
+      timezone: 'Europe/Oslo'
+    - cron: '0 22 * * *'
+      timezone: 'Europe/Oslo'
 permissions:
   contents: write
 concurrency:
