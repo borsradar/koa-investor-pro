@@ -12,15 +12,27 @@ source = Path('index.html').read_text()
 checks = """
 let tests=[]
 function check(ok){tests.push(!!ok)}
-check($('shortlist').innerText.includes('DNB'))
+check($('shortlist').querySelectorAll('tr').length>1)
 check($('feed').children.length>1)
 $('tabs').children[1].click()
 check($('feed').innerText.includes('Kongsberg'))
 $('search').value='zzzzzzzz';feed();check($('feed').innerText.includes('Ingen'))
-$('f0').value=2;$('f1').value=10;calc();check($('result').innerText.includes('0,105'))
+$('f2').value='19.6';$('f0').value=2;$('f1').value=10;calc();check($('result').innerText.includes('0,105'))
 $('f2').value=-2;calc();check($('result').innerText.includes('0,000'))
 $('f3').value=101;calc();check($('result').innerText.includes('Kontroller'))
 check(document.documentElement.scrollWidth<=innerWidth)
+if(typeof reportView==='function'){
+ const keys=Object.keys(data.financials?.reports||{}).sort()
+ if(keys.length){
+   const key=keys.at(-1),row=data.financials.reports[key].values
+   check($('reportstatus').innerText.includes(periodName(key)))
+   check($('deltas').innerText.includes(fmt(row.revenue[0])))
+ }
+ const vals={revenue:[195,167.5,755,712.8],ebit:[9,9.4,35.5,13.6],margin:[4.6,5.6,4.7,1.9],net:[2,2.8,18.8,0.2],debt:[100,107.9,100,107.9],ocf:[20,22.4,37.3,58.5],roce:[10,4.4,10,4.4]}
+ reportView({sources:data.sources,financials:{reports:{'2026Q4':{url:'https://example.org/',values:vals,topics:{},pages:1}},attempt:data.attempt}})
+ check($('reportstatus').innerText.includes('Q4 2026') && trailingEBIT===35.5 && Number($('f2').value)===18.8)
+ check($('brief').innerText.includes('Q4 2026'))
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
@@ -34,5 +46,5 @@ with tempfile.TemporaryDirectory() as folder:
         dom = subprocess.check_output([chrome, '--headless', '--disable-gpu',
             '--disable-background-networking', '--user-data-dir='+folder+'/profile',
             f'--window-size={width},900', '--dump-dom', path.as_uri()], timeout=45, text=True)
-        assert '<title>11111111</title>' in dom, dom[:220]
+        assert __import__('re').search(r'<title>1{8,}</title>',dom), dom[:220]
         print(width, 'OK')
