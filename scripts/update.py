@@ -6,6 +6,14 @@ sources={"Bransjenyheter":"https://news.google.com/rss/search?q=automotive+suppl
 import html, urllib.parse
 sources["Selskap"]="https://www.kongsbergautomotive.com/media-news/press-releases/"
 
+from urllib.parse import urlencode
+market_queries = {
+    "Lastebilmarked": '("Class 8" OR "Daimler Truck" OR "Volvo Trucks" OR TRATON) (orders OR production OR deliveries OR demand) when:45d',
+    "Leverandører": '(Nexteer OR Schaeffler OR "Knorr-Bremse" OR "ZF Friedrichshafen" OR "Bosch Mobility") (steering OR "by-wire" OR "commercial vehicles" OR results) when:90d',
+}
+for name, query in market_queries.items():
+    sources[name]="https://news.google.com/rss/search?"+urlencode(dict(q=query,hl="en-US",gl="US",ceid="US:en"))
+
 def parse_short(page):
     plain=html.unescape(re.sub(r"<[^>]+>", " ", page))
     m=re.search(r"Acc\.\s*Short\s*%\s*([0-9]+[.,][0-9]+)\s*%",plain,re.I)
@@ -40,9 +48,12 @@ for name,url in sources.items():
             item["total"],item["rows"]=parse_short(raw.decode("utf8"))
         elif name=="Selskap":
             item["articles"]=releases(raw.decode("utf8"))
-        elif name in ("Nyheter","Bransjenyheter","Garantier og rettstvister"):
+        elif name in market_queries or name in ("Nyheter","Bransjenyheter","Garantier og rettstvister"):
             root=ET.fromstring(raw)
             item["articles"]=[{"title":x.findtext("title"),"url":x.findtext("link"),"date":x.findtext("pubDate")} for x in root.findall(".//item")[:40]]
+            if name in market_queries:
+                item["articles"]=[a for a in item["articles"] if a.get("title") and (a.get("url") or "").startswith("https://news.google.com/")]
+                if not item["articles"]: raise ValueError("Ingen gyldige bransjetreff")
         elif name=="Valuta":
             root=ET.fromstring(raw)
             rates={x.attrib["currency"]:float(x.attrib["rate"]) for x in root.iter() if "currency" in x.attrib and "rate" in x.attrib}
