@@ -8,18 +8,18 @@ body{background:#f3f6fa;color:#132541;font-family:-apple-system,BlinkMacSystemFo
 @media(max-width:620px){main{padding:0 12px 20px}header{padding:13px 0}header b{font-size:17px}header small{font-size:11px}h1{margin:17px 0 10px;font-size:25px}h1 small{margin:5px 0}nav{gap:8px 15px;margin-bottom:15px}nav a{font-size:13px}article{padding:12px;font-size:12px}article .big{font-size:22px}article small{font-size:11px}section{padding:15px}#brief{padding:20px}.hero .row{margin-bottom:12px}.hero h2{font-size:17px}.hero svg{margin:8px 0}#brief b{font-size:21px}.hero{gap:12px}}#kurs{padding:15px 22px}#kurs details{margin-top:10px}#kurs summary{padding:9px 0 0;font-size:13px}#manual{margin:0 0 3px;width:165px}#kurs a{font-size:14px}#agenda span{text-align:right;flex:1}#kurs button:disabled{opacity:.55}#kurs code{overflow-wrap:anywhere}@media(max-width:620px){#kurs{padding:13px}#kurs>.row>div:nth-child(2){order:3}#manual{width:135px}} .marketgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}.track{background:#edf3fc;border-radius:8px;margin:6px 0 20px}.track div{height:14px;background:#3869df;border-radius:8px}.readout{padding:18px;background:#edf4ff;border-radius:14px}.readout p:last-child{margin-bottom:0}#marketfeed{max-height:350px;overflow:auto}#marked h3{margin:20px 0 8px}#marketbuttons{display:flex;flex-wrap:wrap;gap:6px}@media(max-width:820px){.marketgrid{grid-template-columns:1fr}#marked .scroll{margin-right:-10px}#marketbuttons button{font-size:13px}} </style><main>
 <header><b><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#235be0"/><path d="M7 25L15 16L20 20L29 9M21 9H29V17" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Børsradar <em>INVESTOR PRO</em></b><small id="stamp">Kontrollerer kilder …</small></header>
 <h1>Kongsberg Automotive <small>KOA · OSLO BØRS</small></h1>
-<nav><a href="#kurs">Kurs</a><a href="#marked">Marked</a><a href="#finans">Finans og kalender</a><a href="#regnskap">Regnskap</a><a href="#radar">Radar</a><a href="#meldinger">Meldinger</a><a href="#analyse">Verdsettelse og utbytte</a><a href="#short">Short</a><a href="#eiere">Eiere</a><a href="#kilder">Kilder</a></nav><section id="kurs"><div class="row"><div><small>KOA · NOK</small><div class="big" id="lastprice">—</div><small id="asof">Ingen kurs tilkoblet</small></div><div style="display:grid;gap:4px"><a target="_blank" rel="noopener noreferrer" href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL">Euronext Oslo ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.tradingview.com/symbols/OSL-KOA/">KOA · 15 min forsinket hos TradingView ↗</a></div><div><input aria-label="Egen KOA-kurs" placeholder="Egen kurs i NOK" id="manual" inputmode="decimal"><a href="#analyse">Se verdsettelse ↓</a></div></div>
+<nav><a href="#kurs">Kurs</a><a href="#marked">Marked</a><a href="#finans">Finans og kalender</a><a href="#rapport">Rapportnytt</a><a href="#regnskap">Regnskap</a><a href="#radar">Radar</a><a href="#meldinger">Meldinger</a><a href="#analyse">Verdsettelse og utbytte</a><a href="#short">Short</a><a href="#eiere">Eiere</a><a href="#kilder">Kilder</a></nav><section id="kurs"><div class="row"><div><small>KOA · NOK</small><div class="big" id="lastprice">—</div><small id="asof">Ingen kurs tilkoblet</small></div><div style="display:grid;gap:4px"><a target="_blank" rel="noopener noreferrer" href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL">Euronext Oslo ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.tradingview.com/symbols/OSL-KOA/">KOA · 15 min forsinket hos TradingView ↗</a></div><div><input aria-label="Egen KOA-kurs" placeholder="Egen kurs i NOK" id="manual" inputmode="decimal"><a href="#analyse">Se verdsettelse ↓</a></div></div>
 <details><summary>Koble til egen kursfil</summary><p>Har du en dataleverandør som oppdaterer en lokal CSV-fil? Velg filen i Chrome eller Edge på datamaskin. Siden leser siste rad hvert 15. sekund mens fanen er aktiv. Bare kursen fra din fil brukes her og i kalkulatoren. Filen blir på maskinen din. Du må koble til på nytt ved omlasting.</p>
 <p>Format per linje med tidspunkt og tidssone, symbol og NOK-kurs, for eksempel <code>2026-12-16T15:35:00+01:00;KOA;2,50</code>. Eksempelet er fiktivt. Forsinkelse avhenger av kilden.</p>
 <button id="connect">Velg CSV-fil</button> <button id="disconnect" disabled>Koble fra</button><p id="connection" role="status"></p></details></section>
-<div class="grid"><article>Inntekter · Q3 26<div class="big">185,2 <small>MEUR</small></div><strong>+13,7 %</strong> <small>mot Q3 25</small></article><article>EBIT · Q3 26<div class="big">9,0 <small>MEUR</small></div><strong>4,8 %</strong> <small>rapportert margin</small></article><article>Offentlig short<div class="big" id="pct">—</div><a href="#short">Se posisjoner ↓</a></article><article>EUR / NOK<div class="big" id="eur">—</div><small id="fx">ECB</small></article></div>
+<div class="grid"><article id="salesbox">Inntekter · Q3 26<div class="big">185,2 <small>MEUR</small></div><strong>+13,7 %</strong> <small>mot Q3 25</small></article><article id="ebitbox">EBIT · Q3 26<div class="big">9,0 <small>MEUR</small></div><strong>4,8 %</strong> <small>rapportert margin</small></article><article>Offentlig short<div class="big" id="pct">—</div><a href="#short">Se posisjoner ↓</a></article><article>EUR / NOK<div class="big" id="eur">—</div><small id="fx">ECB</small></article></div>
 <div class="hero"><section><div class="row"><h2>Kvartalsutvikling</h2><div id="metrics"><button class="active">EBIT</button><button>Margin</button><button>ROCE</button></div></div><div id="plot"></div><small id="legend"></small></section><section id="brief"><div class="row"><h2>Investorbrief</h2><small>Redaksjonell vurdering · 16.12.2026</small></div>
 <b>Bedre drift, men svakere kontantstrøm i tredje kvartal</b>
 <p>EBIT økte med 4,1 mill. euro fra året før. Netto kontantstrøm falt samtidig fra 6,6 til 2,2 mill. euro. Se særlig etter kontantutbetalinger knyttet til garantier og kostnadene ved omstillingen i Frankrike i neste rapport.</p>
 <div id="latest"></div></section></div>
-<div class="pair"><section id="regnskap"><h2>Regnskap · mill. euro</h2><div class="scroll" id="accounts"></div><p>Siste 12 måneder er 2025 pluss ni måneder i 2026 minus samme periode i 2025.</p>
-<a href="https://www.kongsbergautomotive.com/globalassets/investor-relations/financial-reports/financial-reports-2025/koa_q4-2025_report.pdf#page=6">Q4 2025 ↗</a>　<a href="https://storage.mfn.se/ddfb7c59-9cbe-4a0b-84c2-8235f96c3172/koa-q3-2026-report.pdf">Q3 2026 ↗</a></section>
-<section><h2>Utvikling januar–september</h2><div id="bars"></div><small>Hvert nøkkeltall har egen skala. Blå viser 2025, grønn viser 2026.</small></section></div>
+<section id="rapport"><h2>Hva har endret seg?</h2><p id="reportstatus">Henter rapportstatus …</p><div id="deltas" class="scroll"></div><details><summary>Garantier, kontrakter og andre endringer i rapporten</summary><p>Tekstsøk i alle PDF-sider sammenlignet med forrige kvartal. Endret ordlyd kan skyldes nye datoer eller tall. Manglende treff betyr ikke at en sak er avsluttet. Åpne sidene for å kontrollere sammenhengen.</p><div id="findings"></div></details></section><div class="pair"><section id="regnskap"><h2>Regnskap · mill. euro</h2><div class="scroll" id="accounts"></div><p>Siste 12 måneder er siste hele år pluss årets tall hittil minus samme periode i fjor. Marginer beregnet fra avrundede tall.</p>
+<div id="archive"><a href="https://www.kongsbergautomotive.com/globalassets/investor-relations/financial-reports/financial-reports-2025/koa_q4-2025_report.pdf#page=6">Q4 2025 ↗</a>　<a href="https://storage.mfn.se/ddfb7c59-9cbe-4a0b-84c2-8235f96c3172/koa-q3-2026-report.pdf">Q3 2026 ↗</a></div></section>
+<section><h2 id="bartitle">Utvikling januar–september</h2><div id="bars"></div><small>Hvert nøkkeltall har egen skala. Blå viser fjoråret, grønn viser rapportåret. Negative verdier vises i rødt.</small></section></div>
 <section id="marked"><div class="row"><h2>Marked og konkurrenter</h2><small>Analyse · 16.12.2026</small></div>
 <div class="marketgrid"><div><h3>Nord-Amerika · tunge lastebiler</h3><p>Nettoordre for Class 8, antall kjøretøy</p>
 <div class="row">Oktober 2026 <b>13 755 · −44 %</b></div><div class="track"><div style="width:24.09%"></div></div>
@@ -36,7 +36,7 @@ body{background:#f3f6fa;color:#132541;font-family:-apple-system,BlinkMacSystemFo
 <tr><td><a href="https://www.nexteer.com/release/nexteer-reports-record-first-half-2026-results/" target="_blank" rel="noopener noreferrer">Nexteer · konsern ↗</a></td><td>H1 2026</td><td>Omsetning i USD</td><td>+4 %</td></tr></tbody></table></div>
 <p>KOAs omsetning fra tunge kjøretøy vokste fra 305,9 til 329,1 mill. euro på ni måneder. Det er 1,8 prosentpoeng høyere vekst enn hos Knorr-Bremses nyttekjøretøydivisjon. Ulik produktmiks, valuta og ettermarked gjør at tallene alene ikke viser hvem som vinner markedsandeler.</p>
 <div class="readout"><b>Steer By Wire · Nexteer</b><p><a href="https://www.nexteer.com/release/nexteer-reports-record-first-half-2026-results/" target="_blank" rel="noopener noreferrer">Nexteer ↗</a> rapporterte sine to første produksjonsstarter i Kina og Mexico i første halvår. For KOA er neste konkrete signal en navngitt plattform, produksjonskontrakt eller bekreftet seriestart. Bruksområde og kjøretøyklasse må sammenlignes før man kan trekke konklusjoner om konkurransen.</p></div>
-<h3>Bransjenyheter</h3><div id="marketbuttons"><button class="active">Lastebilmarked</button> <button>Leverandører</button></div><p id="marketdate"></p><div id="marketfeed"></div></section><div class="pair" id="finans"><section><h2>Gjeld og kontantstrøm</h2><div class="scroll" id="cash"></div><p>Kontantstrømmen fra drift falt med 8,6 mill. euro fra Q3 i fjor. Høyere aktivitet bandt mer arbeidskapital. Netto rentebærende gjeld var samtidig 16 mill. euro lavere enn året før.</p><small>Mill. euro med mindre annet er oppgitt · Q3 2026, s. 4 og 7</small></section>
+<h3>Bransjenyheter</h3><div id="marketbuttons"><button class="active">Lastebilmarked</button> <button>Leverandører</button></div><p id="marketdate"></p><div id="marketfeed"></div></section><div class="pair" id="finans"><section><h2>Gjeld og kontantstrøm</h2><div class="scroll" id="cash"></div><div id="cashnote"><p>Kontantstrømmen fra drift falt med 8,6 mill. euro fra Q3 i fjor. Høyere aktivitet bandt mer arbeidskapital. Netto rentebærende gjeld var samtidig 16 mill. euro lavere enn året før.</p><small>Mill. euro med mindre annet er oppgitt · Q3 2026, s. 4 og 7</small></div></section>
 <section><h2>Finanskalender 2027</h2><div id="agenda"></div><p><a href="https://www.mfn.se/ob/a/kongsberg-automotive/koa-financial-calendar-11b45418">Selskapets kalender ↗</a></p><small>Datoer meldt 19.10.2026. Endringer kan forekomme.</small></section></div>
 <div class="pair"><section><h2>Hvor kom veksten fra?</h2><p>Omsetningsendring fra Q3 2025 til Q3 2026 i mill. euro</p><div id="segment"></div><p>Tunge kjøretøy i Nord-Amerika sto alene for 15,8 mill. euro av konsernets samlede vekst på 22,3 mill. euro. Personbiler trakk i motsatt retning.</p><small>Q3 2026, s. 5 · Avrunding gir et avvik på 0,1 mill. euro.</small></section>
 <section><h2>Ny finansiering</h2><strong>3,5 mill. euro i anslått årlig rentebesparelse</strong><p>KOA har signert en femårig avtale med DNB og Danske Bank om 100 mill. euro i lån og 75 mill. i trekkramme. Planlagt gjennomføring 29.12.2026. Innløsningspremien på obligasjonen er 3,7 mill. euro.</p>
@@ -44,24 +44,85 @@ body{background:#f3f6fa;color:#132541;font-family:-apple-system,BlinkMacSystemFo
 <section id="meldinger"><h2>Børsmeldinger og nyheter</h2><p><a href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL/company-information">Alle meldinger hos Euronext ↗</a></p>
 <div id="tabs"><button class="active">Selskap</button> <button>Nyheter</button> <button>Bransje</button></div><input id="search" type="search" placeholder="Søk i overskrifter" aria-label="Søk i overskrifter"><div id="feed">Henter …</div></section></div>
 <section id="analyse"><div class="row"><h2>Verdsettelse og utbytte</h2><a href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL">Finn kurs på Euronext ↗</a></div>
-<p>Prøv egne forutsetninger. Startverdiene bruker siste tolv måneders resultat, netto rentebærende gjeld fra Q3 og aksjetall ved utgangen av 2025. Ingen prognose.</p>
-<div class="grid" id="fields"></div><div id="result" aria-live="polite"></div>
+<p>Prøv egne forutsetninger. Startverdiene bruker siste tolv måneders resultat, netto rentebærende gjeld fra siste viste kvartal og aksjetall ved utgangen av 2025. Ingen prognose.</p>
+<p id="modelperiod"></p><div class="grid" id="fields"></div><div id="result" aria-live="polite"></div>
 <p><a href="https://www.kongsbergautomotive.com/globalassets/company/corporate-governance/dividend-policy-for-kongsberg-automotive-asa_2026.pdf#page=1">Utbyttepolitikk 21.10.26 ↗</a> · Langsiktig mål om inntil 50 % av årsresultatet over en konjunktursyklus. Styret skal normalt ha minst 30 % margin til lånevilkårene etter utbetaling. Likviditet, investeringer og generalforsamlingens godkjenning avgjør.</p>
 <small>Markedsverdi og utbytte bruker utstedte aksjer fratrukket egne aksjer. EV inkluderer netto rentebærende gjeld. P/E bygger på valgt årsresultat, EV/EBIT på siste tolv måneder. Før skatt for aksjonæren.</small></section>
 <section id="short"><div class="row"><h2>Offentlig short · posisjonshistorikk</h2><a href="https://ssr.finanstilsynet.no/Home/Details/NO0003033102">Finanstilsynet ↗</a></div><p>Registeret viser posisjoner fra 0,5 %. Summen kan derfor være null selv om aksjer er shortet. Under terskelen er eksakt størrelse ukjent.</p><div class="scroll" id="shortlist"></div></section>
 <section id="eiere"><h2>Aksjonærhistorikk · utvalgte kontoer</h2><div class="scroll" id="holders"></div><p>Forvalterkontoer kan representere flere eiere. Endringer i registrert beholdning sier ikke hvem som har handlet.</p>
 <a href="https://www.kongsbergautomotive.com/globalassets/investor-relations/debt-financing-document/kongsberg-automotive-asa---registration-document---13-december-2024.pdf#page=26">Registreringsdokument 2024 ↗</a>　<a href="https://storage.mfn.se/a/kongsberg-automotive/3b2399b4-eae2-428f-90d1-40fe279108c4/pdf.pdf#page=142">Årsrapport 2025, note 18 ↗</a></section>
-<section id="kilder"><h2>Kildestatus</h2><p>Automatisk kontroll fire ganger daglig. Tidene viser siste vellykkede henting i norsk tid. Regnskap, eiere og vurderinger oppdateres redaksjonelt. Nyhetstreff er automatiske og kan være irrelevante.</p><div id="sources"></div></section>
+<section id="kilder"><h2>Kildestatus</h2><p>Automatisk kontroll fire ganger daglig. Tidene viser siste vellykkede henting i norsk tid. Rapporttall og investorbrief oppdateres ved gjenkjent kvartalsrapport. Eierhistorikk, bransjetall og daterte vurderinger oppdateres redaksjonelt. Nyhetstreff er automatiske og kan være irrelevante.</p><div id="sources"></div></section>
 <footer>Uavhengig analyse · Ingen investeringsanbefaling · KOA / NO0003033102</footer></main><script>const $=id=>document.getElementById(id), fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('nb-NO',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const link=(u,t)=>/^https:\/\//i.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>':esc(t)
 const table=(heads,rows)=>'<table>'+[heads,...rows].map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+esc(v)+'</td>':'<th>'+esc(v)+'</th>').join('')+'</tr>').join('')+'</table>'
+let trailingEBIT=35.9, historyGraph=null
+const periodName=p=>p.slice(4)+' '+p.slice(0,4)
+const yoy=a=>a[0]-a[1], signed=n=>(n>0?'+':'')+fmt(n)
+function reportView(data){
+const f=data.financials||{},reports=f.reports||{}
+const periods=Object.keys(reports).filter(p=>/^20\d\dQ[1-4]$/.test(p)).sort()
+const last=periods.at(-1),r=reports[last],errors=Object.keys(f.errors||{})
+let status=$('reportstatus')
+if(!r||last<'2026Q3'){status.textContent='Rapportleser utilgjengelig eller ufullstendig. Viser redaksjonelle tall for Q3 2026.';return}
+const v=r.values,label=periodName(last),year=+last.slice(0,4),q=+last.at(-1)
+const prevKey=(q===1?year-1:year)+'Q'+(q===1?4:q-1),previous=reports[prevKey]
+const rolling=a=>q===4?a[2]:a[4]+a[2]-a[3]
+const lag=q===4?'Året':q*3+' mnd.'
+const previousYear='Q'+q+' '+(year-1)
+status.innerHTML='<b>'+label+' · '+link(r.url,'Åpne rapport')+'</b> · '+r.pages+' sider lest · Kildesøk '+time(f.attempt)
+if(errors.length||data.sources.Selskap?.status!=='ok'||Date.now()-Date.parse(f.attempt)>86400000){
+status.innerHTML+='<p class="warn">Ufullstendig kildekontroll. Viser siste kontrollerte tall. Sjekk selskapets meldinger.</p>'+errors.map(k=>'<small>'+esc(k.startsWith('https')?'Melding':k)+' · '+esc(f.errors[k])+'</small><br>').join('')
+}
+let change=yoy(v.revenue)*100/v.revenue[1]
+$('salesbox').innerHTML='Inntekter · '+label+'<div class="big">'+fmt(v.revenue[0])+' <small>MEUR</small></div><b>'+signed(change)+' %</b> <small>mot '+previousYear+'</small>'
+$('ebitbox').innerHTML='EBIT · '+label+'<div class="big">'+fmt(v.ebit[0])+' <small>MEUR</small></div><b>'+fmt(v.margin[0])+' %</b> <small>rapportert margin</small>'
+let direction=a=>Math.abs(yoy(a))<.05?'uendret':yoy(a)>0?'opp':'ned'
+$('brief').innerHTML='<div class="row"><h2>Investorbrief</h2><small>'+label+' · Automatisk</small></div><b>EBIT '+direction(v.ebit)+' · kontantstrøm fra drift '+direction(v.ocf)+'</b><p>Mot '+previousYear+' endret inntektene seg med '+signed(change)+' %. Driftsmarginen gikk fra '+fmt(v.margin[1])+' til '+fmt(v.margin[0])+' %. Kontantstrøm fra drift gikk fra '+fmt(v.ocf[1])+' til '+fmt(v.ocf[0])+' mill. euro.</p><div>Netto rentebærende gjeld '+signed(yoy(v.debt))+' mill. euro på ett år.'+(previous?' EBIT mot forrige kvartal '+signed(v.ebit[0]-previous.values.ebit[0])+' mill. euro.':'')+'</div><p>'+(r.unresolved?'Rapporten omtaler fortsatt uavklarte garantiforhold. ':'')+'<a style="color:#95caff" href="#rapport">Se endringer og kildesider ↓</a></p><div id="latest"></div>'
+const metricRows=[['Inntekter','revenue'],['EBIT','ebit'],['EBIT-margin (%)','margin'],['Resultat etter skatt','net'],['Driftskontantstrøm','ocf'],['Nettogjeld','debt']]
+$('deltas').innerHTML=table(['Mill. euro',previousYear,previous?periodName(prevKey):'Forrige',label,'Endring år/år'],metricRows.map(([name,k])=>[name,fmt(v[k][1]),fmt(previous?.values[k]?.[0]),fmt(v[k][0]),signed(yoy(v[k]))+(k==='margin'?' pp':'')]))
+$('findings').innerHTML=Object.entries(r.topics).map(([topic,item])=>{
+let old=previous?.topics?.[topic],hits=item.pages
+let note=!hits.length?(old?.pages.length?'Ingen treff nå · tidligere omtalt':'Ingen søkeordtreff'):!old?'Omtalt':!old.pages.length?'Nytt treff':old.fingerprint===item.fingerprint?'Lik tekst rundt treff':'Endret tekst rundt treff'
+return '<div class="entry"><b>'+esc(topic)+'</b> · '+note+'<br>'+hits.map(i=>link(r.url.split('#')[0]+'#page='+i,'s. '+i)).join('　')+'</div>'
+}).join('')
+let rows=records.slice(0,2)
+for(let p of periods){
+let a=reports[p].values
+rows.push([periodName(p),a.revenue[0],a.ebit[0],a.net[0]])
+if(p.endsWith('Q4')&&p>'2025Q4')rows.push([p.slice(0,4),a.revenue[2],a.ebit[2],a.net[2]])
+}
+if(q!==4)for(let i of [3,2])rows.push([lag+' '+(year-(i===3?1:0)),v.revenue[i],v.ebit[i],v.net[i]])
+rows.push(['Siste 12 mnd.',rolling(v.revenue),rolling(v.ebit),rolling(v.net)])
+$('accounts').innerHTML=table(['Periode','Inntekt','EBIT','Netto','EBIT %'],rows.map(([p,a,b,c])=>[p,fmt(a),fmt(b),fmt(c),fmt(100*b/a)]))
+$('archive').innerHTML=periods.map(p=>link(reports[p].url,periodName(p))).join('　')
+$('bartitle').textContent=lag+' · '+(year-1)+' og '+year
+$('bars').innerHTML=metricRows.slice(0,2).map(([t,k])=>'<b>'+t+'</b>'+[3,2].map(i=>'<div>'+(year-(i===3?1:0))+' · '+fmt(v[k][i])+'<div class="bar" style="width:'+100*Math.abs(v[k][i])/Math.max(.1,Math.abs(v[k][2]),Math.abs(v[k][3]))+'%;background:'+(v[k][i]<0?'#c55234':i===2?'#119d8a':'#3267e1')+'"></div></div>').join('')).join('')
+$('cash').innerHTML=table(['Nøkkeltall',previousYear,label],[['Netto rentebærende gjeld','debt'],['Gjeld / justert EBITDA','leverage'],['Likviditetsreserve','liquidity'],['Egenkapitalandel (%)','ratio'],['Kontantstrøm fra drift','ocf'],['Netto kontantstrøm','cash'],['Fri kontantstrøm','free']].filter(([,k])=>v[k]).map(([t,k])=>[t,fmt(v[k][1]),fmt(v[k][0])]))
+$('cashnote').textContent='Mill. euro, unntatt gjeldsgrad og egenkapitalandel. Kilde: '+label+'.'
+trailingEBIT=rolling(v.ebit)
+if(!$('f2').dataset.edited)$('f2').value=rolling(v.net).toFixed(1)
+if(!$('f6').dataset.edited)$('f6').value=v.debt[0]
+$('modelperiod').textContent='Beregningsgrunnlag til og med '+label+'. Resultat siste 12 måneder er '+fmt(rolling(v.net))+' mill. euro. Ved 50 % utdeling ville dette gitt '+fmt(Math.max(0,rolling(v.net))*.5)+' mill. euro før hensyn til likviditet og lånevilkår. Dette er et scenario.'
+let pts=periods.slice(-5).map(p=>({p,a:reports[p].values,i:0}))
+if(pts[0].p==='2025Q4'&&periods.includes('2026Q3'))pts.unshift({p:'2025Q3',a:reports['2026Q3'].values,i:1})
+if(pts.length>=2){historyGraph=pts;graph(0)}
+calc()
+}
+
 function graph(j){
 let series=[[4.9,9.4,5.5,12,9],[3,5.6,3.1,6.2,4.8],[1.7,4.4,5.4,10.2,11.4]][j]
-let xy=series.map((v,i)=>[42+i*128,196-v*(j===1?25:13)])
+let labels=['Q3 25','Q4 25','Q1 26','Q2 26','Q3 26']
+if(historyGraph){
+ labels=historyGraph.map(({p})=>p.slice(4)+' '+p.slice(2,4))
+ series=historyGraph.map(({a,i})=>a[['ebit','margin','roce'][j]]?.[i])
+}
+if(!series.every(Number.isFinite)){$('plot').textContent='Mangler sammenlignbare tall';$('legend').textContent='';return}
+let low=Math.min(0,...series),high=Math.max(0,...series)
+let xy=series.map((v,i)=>[42+i*512/(series.length-1),185-148*(v-low)/(high-low||1)])
 let line=xy.map(p=>p.join(',')).join(' ')
-$('plot').innerHTML='<svg viewBox="0 0 596 242" role="img" aria-label="'+['EBIT','EBIT-margin','ROCE'][j]+' fra Q3 2025 til Q3 2026"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#2965ef" stop-opacity=".23"/><stop offset="1" stop-color="#2965ef" stop-opacity=".01"/></linearGradient></defs>'+[40,92,144,196].map(y=>'<path d="M16 '+y+'H580" stroke="#dce6f4" stroke-dasharray="4 4"/>').join('')+'<polygon points="42,196 '+line+' 554,196" fill="url(#shade)"/><polyline points="'+line+'" stroke="#265fe6" stroke-width="4" stroke-linejoin="round" fill="none"/>'+xy.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="white" stroke="#265fe6" stroke-width="4"/><text text-anchor="middle" x="'+x+'" y="'+(y-15)+'" font-weight="700" font-size="19" fill="#173363">'+fmt(series[i])+(j?'%':'')+'</text><text x="'+x+'" y="226" text-anchor="middle" fill="#576c89" font-size="17">'+['Q3 25','Q4 25','Q1 26','Q2 26','Q3 26'][i]+'</text>').join('')+'</svg>'
-$('legend').textContent=['Driftsresultat i mill. euro','Rapportert EBIT-margin','Avkastning på sysselsatt kapital, siste 12 måneder'][j]+' · Q3-rapport 2026, s. 6'
+$('plot').innerHTML='<svg viewBox="0 0 596 242" role="img" aria-label="'+['EBIT','EBIT-margin','ROCE'][j]+' fra '+labels[0]+' til '+labels.at(-1)+'"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#2965ef" stop-opacity=".23"/><stop offset="1" stop-color="#2965ef" stop-opacity=".01"/></linearGradient></defs>'+[40,92,144,196].map(y=>'<path d="M16 '+y+'H580" stroke="#dce6f4" stroke-dasharray="4 4"/>').join('')+'<polygon points="42,196 '+line+' 554,196" fill="url(#shade)"/><polyline points="'+line+'" stroke="#265fe6" stroke-width="4" stroke-linejoin="round" fill="none"/>'+xy.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="white" stroke="#265fe6" stroke-width="4"/><text text-anchor="middle" x="'+x+'" y="'+(y-15)+'" font-weight="700" font-size="19" fill="#173363">'+fmt(series[i])+(j?'%':'')+'</text><text x="'+x+'" y="226" text-anchor="middle" fill="#576c89" font-size="17">'+labels[i]+'</text>').join('')+'</svg>'
+$('legend').textContent=['Driftsresultat i mill. euro','Rapportert EBIT-margin','Avkastning på sysselsatt kapital, siste 12 måneder'][j]+' · '+labels.at(-1)
 Array.from($('metrics').children).forEach((b,i)=>{b.classList.toggle('active',i===j);b.onclick=()=>graph(i)})
 }
 graph(0)
@@ -76,9 +137,9 @@ let [p,x,n,k,s,t,g,b]=fields.map((_,i)=>{let v=$('f'+i).value.replace(/\s/g,'').
 let out=$('result')
 if(![x,n,k,s,t,g,b].every(Number.isFinite)||x<=0||s<=t||t<0||b<0||!Number.isInteger(b)||k<0||k>100||($('f0').value&&!(p>0&&Number.isFinite(p)))){out.textContent='Kontroller feltene. Bruk positiv valutakurs og utbetaling mellom 0 og 100 %.';return}
 let a=s-t,m=p*a,d=Math.max(n,0)*x/a
-out.innerHTML=(p?'':'<p>Legg inn kurs for å se markedsverdi, multipler og direkteavkastning.</p>')+'<div class="grid">'+[['Markedsverdi · MNOK',fmt(m)],['P/E',n>0?fmt(m/x/n):'—'],['EV/EBIT',fmt((m/x+g)/35.9)],['Valgt utbytte · NOK/aksje',fmt(d*k/100,3)]].map(([l,v])=>'<article>'+l+'<div class="big">'+v+'</div></article>').join('')+'</div><div class="scroll">'+table(['Andel','NOK/aksje','Direkteavk. %','Brutto NOK'],[...new Set([0,25,50,k])].sort((a,b)=>a-b).map(u=>[u+' %',fmt(d*u/100,3),fmt(d*u/p,2),fmt(b*d*u/100,2)]))+'</div>'
+out.innerHTML=(p?'':'<p>Legg inn kurs for å se markedsverdi, multipler og direkteavkastning.</p>')+'<div class="grid">'+[['Markedsverdi · MNOK',fmt(m)],['P/E',n>0?fmt(m/x/n):'—'],['EV/EBIT',trailingEBIT>0?fmt((m/x+g)/trailingEBIT):'—'],['Valgt utbytte · NOK/aksje',fmt(d*k/100,3)]].map(([l,v])=>'<article>'+l+'<div class="big">'+v+'</div></article>').join('')+'</div><div class="scroll">'+table(['Andel','NOK/aksje','Direkteavk. %','Brutto NOK'],[...new Set([0,25,50,k])].sort((a,b)=>a-b).map(u=>[u+' %',fmt(d*u/100,3),fmt(d*u/p,2),fmt(b*d*u/100,2)]))+'</div>'
 }
-$('fields').oninput=calc
+$('fields').oninput=e=>{e.target.dataset.edited='yes';calc()}
 $('cash').innerHTML=table(['Nøkkeltall','Q3 25','Q3 26'],[['Netto rentebærende gjeld','117,8','101,8'],['Gjeld / justert EBITDA','3,0 ×','1,5 ×'],['Likviditetsreserve','94,4','106,2'],['Egenkapitalandel','31,3 %','34,1 %'],['Kontantstrøm fra drift','16,7','8,1'],['Netto kontantstrøm','6,6','2,2']])
 let today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Oslo'}).format(new Date())
 let upcoming=true
@@ -163,13 +224,17 @@ calc()
 const get=k=>(s[k]?.articles||[]).filter(v=>v.title&&v.url)
 groups=[get('Selskap'),Array.from(new Map([...get('Nyheter'),...get('Garantier og rettstvister')].filter(v=>/kongsberg automotive|kongsbergautomotive/i.test(v.title)&&!/KOAO.ST|seasonal returns/i.test(v.title)).map(v=>[v.url,v])).values()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)),get('Bransjenyheter')]
 feed()
+reportView(data)
 $('latest').innerHTML='Sist i selskapets arkiv'+list(groups[0].slice(0,1))
 $('topics').innerHTML=themes.map(([t,re,n],i)=>'<details><summary>'+t+'</summary><p>'+n+'</p>'+(i===0?link(s[t]?.url,'Produktside')+' · Siste tekstendring '+time(s[t]?.last_change):'')+list(groups.slice(0,2).flat().filter(a=>re.test(a.title)).slice(0,5))+'</details>').join('')
 $('sources').innerHTML=Object.entries(s).map(([k,v])=>'<div class="row entry">'+link(v.url,k)+'<small class="'+(stale(v)?'warn':'')+'">'+(v.status!=='ok'?'Feil · ':stale(v)?'Eldre · ':'')+time(v.updated)+'</small></div>').join('')+'<p>ECB · USD/NOK '+fmt(fx.rates?.['USD/NOK'],4)+' · PLN/NOK '+fmt(fx.rates?.['PLN/NOK'],4)+'</p>'
 }
+let lastRead=''
 async function start(){
 for(const url of ['https://raw.githubusercontent.com/borsradar/koa-investor-pro/main/data.json','./data.json']){
-try{let r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;let data=await r.json();if(!data.sources)continue;render(data);return}catch(e){console.warn(e)}}
+try{let r=await fetch(url,{cache:'no-store'});if(!r.ok)continue;let data=await r.json();if(!data.sources)continue;if(lastRead&&data.attempt<=lastRead)return;render(data);lastRead=data.attempt;return}catch(e){console.warn(e)}}
+if(lastRead){$('stamp').textContent='Ny sjekk feilet · sist hentet '+time(lastRead);return}
 render({sources:{}});$('stamp').textContent='Kun redaksjonelle data · nettverksfeil'
 }
+setInterval(()=>{if(!document.hidden)start()},300000)
 start()</script></html>
