@@ -3,7 +3,7 @@
 Kontroll 2026-12-16. Gratis offentlig portal, ikke kommersiell lisensgodkjenning.
 
 ## Kursdata
-Yahoo Finance: deaktivert. Euronext MiFID-forsinkede handelsdata: kandidat, ikke aktivert før konkrete vilkår, teknisk tilgang og påkrevd attribusjon er kontrollert. Historiske data: separat vurdering. Ingen automatisk overgang til betalte tjenester.
+Yahoo Finance: deaktivert. Euronext MiFID II Trades Files for Oslo er tatt i bruk for forsinket kurs. Se beslutningen nedenfor.
 
 Offisielle kilder:
 - https://marketdata.euronext.com/data-reporting-service/trades-file
@@ -17,4 +17,4 @@ ECB, Finanstilsynet, selskapsrapporter, Euronext børsmeldinger og nyhetslenker:
 Ny vurdering av alle kilder, markedsdatalisenser, personvern, investeringsanbefalinger og hostingvilkår. Ingen betalte avtaler uten eierens godkjenning.
 
 ## Beslutning om kursdata
-Euronext Trades Files har særvilkår for gratis distribusjon med attribusjon og ansvarsfraskrivelse. Generelle EMDA-vilkår kan likevel kreve avtale for andre datastrømmer. Inntil konkret datastrøm og rettigheter er avklart, brukes kun lenke til offisiell kursside. Ingen historisk kurslagring.
+Euronext Trades Files har særvilkår for gratis distribusjon med attribusjon og ansvarsfraskrivelse. Generelle EMDA-vilkår kan likevel kreve avtale for andre datastrømmer. Portalen bruker utelukkende MiFID II Trades Files, EQUITIES / OSL for NO0003033102. Se punkt 5–8 på https://marketdata.euronext.com/data-reporting-service/trades-file. Gratis, offentlig visning uten annonser, betaling eller kommersiell utnyttelse. Rettighetsteksten følger kursen fra kilden. Ingen råfiler lagres i arkivet. Git-historikken beholder tidligere versjoner av data.json med kurs og rettighetstekst. Ny vurdering kreves ved endret bruk eller endrede vilkår. Lokal CSV og manuelle kursverdier sendes ikke til GitHub.
