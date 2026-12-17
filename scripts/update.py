@@ -42,6 +42,114 @@ from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError
 clock=datetime.datetime.fromisoformat(now)
 feed_names=['Nyheter','Garantier og rettstvister','Styring','Lastebilmarked','Leverandører','Bransjenyheter']
+import http.client, ipaddress, socket, ssl, time, urllib.robotparser
+from html.parser import HTMLParser
+from email.utils import format_datetime
+
+def publisher(url):
+    p=urllib.parse.urlsplit(url)
+    if p.scheme=='https' and re.fullmatch(r'(?:[a-z0-9-]{1,63}\.)+[a-z]{2,24}',p.netloc.lower()) and len(p.netloc)<254:
+        return p.hostname
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='link' and 'alternate' in (a.get('rel') or '').lower().split() and (a.get('type') or '').lower() in ('application/rss+xml','application/atom+xml'):
+            self.urls.append(a.get('href') or '')
+
+def reader(host,deadline):
+    # Pin the connection to a validated public address, preserving TLS hostname checks.
+    ip=ipaddress.ip_address(socket.gethostbyname(host))
+    if not ip.is_global or ip.is_multicast: raise ValueError('address')
+    agent='Borsradar'
+    def fetch(url):
+        p=urllib.parse.urlsplit(url)
+        if publisher(url)!=host or len(url)>1024 or time.monotonic()>=deadline: raise ValueError('scope')
+        c=http.client.HTTPSConnection(host,timeout=4,context=ssl.create_default_context())
+        c._create_connection=lambda *a,**kw: socket.create_connection((str(ip),443),4)
+        try:
+            c.request('GET',urllib.parse.urlunsplit(('', '',p.path or '/',p.query,'')),headers={'User-Agent':agent+'/1.0'})
+            res=c.getresponse()
+            if res.status==404 and p.path=='/robots.txt': return b''
+            if res.status!=200: raise ValueError(res.status)
+            buf=bytearray()
+            while len(buf)<1500000 and time.monotonic()<deadline:
+                chunk=res.read1(32768)
+                if not chunk: return bytes(buf)
+                buf.extend(chunk)
+            raise ValueError('limit')
+        finally: c.close()
+    robots=urllib.robotparser.RobotFileParser()
+    robots.parse(fetch('https://'+host+'/robots.txt').decode(errors='replace').splitlines())
+    def read(url):
+        if not robots.can_fetch(agent,url) or robots.crawl_delay(agent) or robots.request_rate(agent): raise ValueError('robots')
+        return fetch(url)
+    return read
+
+def direct_items(raw,host):
+    if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper(): raise ValueError('xml')
+    root=ET.fromstring(raw)
+    for node in root.iter(): node.tag=node.tag.split('}')[-1]
+    if root.tag not in ('feed','rss'): raise ValueError('feed')
+    rows={}
+    for item in (root.findall('channel/item')+root.findall('entry'))[:150]:
+        title=' '.join((item.findtext('title') or '').split())
+        if not re.search(r'\bkongsberg\s*automotive\b|\bsteer.by.wire\b|road wheel actuator|\bnexteer\b.*(?:truck|steering|actuator)',title,re.I): continue
+        href=item.findtext('link') or next((x.get('href') for x in item.findall('link') if x.get('rel','alternate')=='alternate'),'')
+        try:
+            if not href or publisher(href)!=host or len(href)>1024 or re.search(r'[\s\\]',href): continue
+            date=item.findtext('pubDate') or item.findtext('published') or item.findtext('updated') or ''
+            at=datetime.datetime.fromisoformat(date) if date[:1].isdigit() else parsedate_to_datetime(date)
+            if at.tzinfo and clock-datetime.timedelta(days=32)<=at<=clock:
+                rows[href]=dict(title=title[:220],url=href,date=format_datetime(at))
+        except (ValueError,TypeError,OverflowError): continue
+    return list(rows.values())[:15]
+
+def discover(previous,current):
+    registry=previous.get('discovery',{})
+    sites={h:v for h,v in registry.items() if publisher('https://'+h)==h and v['seen']>(clock-datetime.timedelta(days=45)).isoformat()}
+    for name in feed_names:
+        for a in current['sources'][name].get('articles',[]):
+            h=a.get('publisher')
+            if not h or not re.search(r'kongsberg\s*automotive|nexteer|steer.by.wire|road wheel actuator',a['title'],re.I): continue
+            sites.setdefault(h,dict(due='',rows=[]))['seen']=now
+    priority=lambda h:(not bool(sites[h]['rows']),not bool(sites[h].get('feed')),not bool(sites[h]['due']),sites[h]['due'])
+    sites={h:sites[h] for h in sorted(sites,key=priority)[:80]}
+    deadline=time.monotonic()+26
+    due=[h for h in sites if sites[h]['due']<=now]
+    active=[h for h in due if sites[h].get('feed')]
+    fresh=[h for h in due if h not in active]
+    for h in (active[:2]+fresh[:2]+active[2:]+fresh[2:])[:4]:
+        if time.monotonic()>=deadline: break
+        entry=sites[h]
+        try:
+            read=reader(h,deadline)
+            url=entry.get('feed')
+            if not url:
+                home='https://'+h+'/'
+                parser=Links()
+                parser.feed(read(home).decode(errors='replace'))
+                options=[urllib.parse.urljoin(home,u) for u in parser.urls if u]
+                options=[u for u in options if publisher(u)==h and 'comment' not in u.lower()]
+                if not options: raise ValueError('no feed')
+                url=options[entry.get('fails',0)%len(options)]
+            rows=direct_items(read(url),h)
+            entry.update(feed=url,rows=rows,checked=now,fails=0)
+            hours=1 if rows else 8
+        except Exception:
+            entry['rows']=[]
+            entry['fails']=entry.get('fails',0)+1
+            entry.pop('feed',None)
+            hours=min(168,6*2**min(entry['fails'],5))
+        entry['due']=(clock+datetime.timedelta(hours=hours)).isoformat()
+    current['discovery']=sites
+    for host,e in sites.items():
+        if not e['rows'] or e['checked']<(clock-datetime.timedelta(hours=24)).isoformat(): continue
+        current['sources']['Direkte · '+host]=dict(status='ok',provider='Automatisk funnet RSS/Atom',url=e['feed'],updated=e['checked'],articles=e['rows'])
+
 def rss_read(url,source):
     req=urllib.request.Request(url,headers={'User-Agent':'Borsradar KOA RSS/1.1'})
     with urllib.request.urlopen(req,timeout=12) as res:
@@ -62,7 +170,10 @@ def rss_read(url,source):
         except (ValueError,TypeError,OverflowError): continue
         if source in feed_names[:2] and not re.search(r'kongsberg\s*automotive|\bKOA01\b',title,re.I): continue
         if source==feed_names[1] and not re.search(r'warrant(?:ies|y)|recall|lawsuit|litigation|dispute|court|garanti|rettssak',title,re.I): continue
-        rows.append(dict(title=title[:320],url=href,date=x.findtext('pubDate')))
+        origin=x.find('source')
+        domain=publisher(origin.get('url','')) if origin is not None else None
+        if not domain and parts.hostname not in ('news.google.com','www.bing.com','bing.com'): domain=publisher(href)
+        rows.append(dict(publisher=domain,title=title[:320],url=href,date=x.findtext('pubDate')))
         if len(rows)>=40: break
     if not rows and (len(channel.findall('item')) or source!=feed_names[1]):
         raise ValueError('Ingen relevante RSS-treff')
@@ -238,7 +349,7 @@ def news_archive(previous,current):
     stamp=datetime.datetime.fromisoformat(current['attempt'])
     cutoff=stamp-datetime.timedelta(days=32)
     events={a['url']:a for a in previous.get('events',[]) if a['date']>=cutoff.isoformat()}
-    for key in ['Styring','Selskap','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']:
+    for key in ['Styring','Selskap','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']+[k for k in current['sources'] if k.startswith('Direkte · ')]:
         for article in current['sources'].get(key,{}).get('articles',[]):
             title=article.get('title') or ''
             url=article.get('url') or ''
@@ -274,6 +385,7 @@ def news_archive(previous,current):
     return sorted(events.values(),key=lambda a:a['date'],reverse=True)[:500]
 
 local_backup(out)
+discover(old,out)
 out['events']=news_archive(old,out)
 
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
