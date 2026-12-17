@@ -12,6 +12,20 @@ source = Path('index.html').read_text()
 checks = """
 let tests=[]
 function check(ok){tests.push(!!ok)}
+drawDesk(data)
+check($('deskStats').children.length===4)
+check($('desk').scrollWidth<=$('desk').clientWidth+1)
+$('deskRanges').children[1].click()
+check(deskPeriod===24)
+$('deskRanges').children[3].click()
+check(deskPeriod===720)
+{
+ const now=Date.now(),at=new Date(now-600000).toISOString()
+ const rows=['Class 8 orders climb','Class 8 orders rebound','Kongsberg Automotive reports results'].map((title,i)=>({title,url:'https://example.org/'+i,kind:i===2?'Selskap':'Bransje',date:new Date(now-7200000).toISOString(),found:new Date(now-1000).toISOString()}))
+ check(deskRows(rows,0,{at,urls:[rows[2].url]},now).length===1)
+ check(deskRows(rows,24,null,now).length===2)
+ check(!deskRows(rows,24,null,now+86400000).length)
+}
 check($('shortlist').querySelectorAll('tr').length>1)
 check($('feed').children.length>1)
 $('tabs').children[1].click()
