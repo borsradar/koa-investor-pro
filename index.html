@@ -201,6 +201,16 @@ td,th,.entry,details{border-color:var(--rule)}
  #glance button{padding:13px 0;font-size:15px}
  #glance button+button{border-left:none;border-top:1px solid #e6e8ee}
 }
+#readMetric{position:relative}
+#readMetric .estimate{float:right;margin:0 0 6px 6px;padding:8px 10px;background:#efeafd;color:#6139aa;text-align:right;font:600 12px/1.4 system-ui;border-radius:13px}
+#readMetric .estimate b{display:block;font-size:17px;letter-spacing:-.5px}
+#readMetric .model{color:#6037a6;font-size:14px;margin-bottom:6px}
+#points button[data-model=true]{background:#efeafd;color:#6139aa;font-weight:650}
+#points button[data-model=true][aria-pressed=true]{background:#6037a6;color:white}
+#drawing span.dot.future{background:white;border:2px solid #7447bf;box-shadow:none}
+#drawing span.v.future{color:#6037a6}
+@media(max-width:410px){#points button{white-space:normal}#readMetric .estimate{font-size:11px;padding:6px}#readMetric .estimate b{font-size:14px}}
+@media(max-width:350px){#readMetric .estimate{float:none;text-align:left;margin:0 0 8px}#readMetric .estimate b{display:inline;margin-left:8px}}
 </style><main><div id="rail"><a href="#home" id="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="brandGradient" x2=".8" y2="1"><stop stop-color="#4bc0ff"/><stop offset=".55" stop-color="#0670ff"/><stop offset="1" stop-color="#2339c8"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#brandGradient)"/><g stroke="white" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M10 27a13 13 0 1 1 20 0" opacity=".6"/><path d="M14 24a8 8 0 1 1 12 0"/><path d="M20 20 31 9"/></g><circle cx="20" cy="20" r="3" fill="white"/></svg>Børsradar</a><button id="more" aria-expanded="false" aria-controls="sections"><span id="moreLabel">Meny</span><svg viewBox="0 0 24 24"><path d="M5 8h14M5 16h14"/></svg></button><nav id="sections" aria-label="Hovedmeny"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><a href="#industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Marked</a><a href="#stock"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17l6-6 4 3 7-8M15 6h6v6"/></svg>Aksjen</a><a href="#value"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/></svg>Verdsettelse</a><a href="#data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12l3 3 5-6"/></svg>Kilder</a></nav></div><div id="dock" role="navigation" aria-label="Snarveier"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><button id="allPages" aria-expanded="false" aria-controls="sections"><svg viewBox="0 0 24 24"><path d="M4 12h.1m7.9 0h.1m7.9 0h.1" stroke-width="3.5"/></svg>Mer</button></div>
 <div id="titlebar"><div><small id="dayline">KOA · Oslo Børs</small><h1>Kongsberg Automotive</h1></div><a id="ticker" href="#kurs">Henter kurs …</a></div>
 <header id="mast"><a href="#kilder" id="stamp">Kontrollerer kilder …</a></header><div class="page" id="home"><section id="desk" aria-label="Aksjonæroversikt">
@@ -771,39 +781,66 @@ function compareMetric(f,k,id,year=true){
  const text=signed(rel?diff*100/u:diff)+(rel?' %':id==='margin'?' prosentpoeng':' mill. €')
  return '<em class="'+(diff>0?'gain':diff<0?'loss':'')+'">'+text+'</em>'
 }
+function revenueModel(f,keys){
+ if(keys.length!==4)return null
+ const periods=keys.map(k=>Number(k.slice(0,4))*4+Number(k.at(-1))-1)
+ if(periods.some((n,i)=>n!==periods[0]+i))return null
+ const next=periods[3]+1,key=Math.floor(next/4)+'Q'+(next%4+1)
+ if(f[key])return null
+ const base=qValue(f,keys[0],'revenue')
+ const pairs=keys.slice(1).map(k=>f[k]?.values?.revenue)
+ if(![base,...pairs.flatMap(v=>[v?.[0],v?.[1]])].every(n=>Number.isFinite(n)&&n>0))return null
+ const sum=i=>pairs.reduce((s,v)=>s+v[i],0)
+ const rate=sum(0)/sum(1),recent=pairs[2][0]/pairs[2][1]
+ return {key,base,rate,recent,value:Math.round(base*rate),alt:Math.round(base*recent)}
+}
 function renderMetric(){
  if(!chartState)return
- const {f,keys}=chartState,k=keys.at(-1)
+ const {f,keys:actual}=chartState,k=actual.at(-1)
+ const est=picked==='revenue'?revenueModel(f,actual):null
+ const keys=est?[...actual,est.key]:actual
+ chartState.visible=keys
+ const label=i=>periodName(keys[i])+(keys[i]===est?.key?' E':'')
  const [name,to,detail]=tracked[picked]
  const key=keys.includes(quarterChoice)?quarterChoice:k
  const index=keys.indexOf(key)
- const vals=keys.map(x=>qValue(f,x,picked))
+ const vals=keys.map(x=>x===est?.key?est.value:qValue(f,x,picked))
  const unit=picked==='margin'?'%':'mill. €'
  const valid=vals.filter(Number.isFinite)
  const lo=Math.min(...valid,0),hi=Math.max(...valid,0)
  const x=i=>(i+.5)*100/keys.length
  const y=v=>26+64*(hi-v)/(hi-lo||1)
- const coords=vals.map((v,i)=>x(i)+','+y(v)).join(' ')
+ const coords=vals.slice(0,actual.length).map((v,i)=>x(i)+','+y(v)).join(' ')
  const complete=valid.length===keys.length
  const base=y(0)
- const fill=complete&&keys.length>1?'<polygon points="'+x(0)+','+base+' '+coords+' '+x(keys.length-1)+','+base+'" fill="url(#mist)"/><polyline points="'+coords+'" fill="none" stroke="#0878f9" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" vector-effect="non-scaling-stroke"/>':''
- $('drawing').innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#369bff" stop-opacity=".32"/><stop offset="1" stop-color="#76c0ff" stop-opacity=".03"/></linearGradient></defs>'+[26,58,90].map(z=>'<path d="M0 '+z+'H100" stroke="#d4e1f1" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>').join('')+fill+'<path d="M'+x(index)+' 20V98" stroke="#1478ec" stroke-dasharray="3 4" opacity=".5" vector-effect="non-scaling-stroke"/></svg>'+vals.map((v,i)=>Number.isFinite(v)?'<span class="dot '+(index===i?'hot':'')+'" style="left:'+x(i)+'%;top:'+y(v)+'%"></span><span class="v" style="left:'+x(i)+'%;bottom:'+(100-y(v)+9)+'%;transform:translateX(-50%)">'+fmt(v)+'</span>':'').join('')
+ const fill=complete&&keys.length>1?'<polygon points="'+x(0)+','+base+' '+coords+' '+x(actual.length-1)+','+base+'" fill="url(#mist)"/><polyline points="'+coords+'" fill="none" stroke="#0878f9" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" vector-effect="non-scaling-stroke"/>':''
+ const forecastLine=est?'<line x1="'+x(3)+'" y1="'+y(vals[3])+'" x2="'+x(4)+'" y2="'+y(est.value)+'" stroke="#7447bf" stroke-width="2.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>':''
+ $('drawing').innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#369bff" stop-opacity=".32"/><stop offset="1" stop-color="#76c0ff" stop-opacity=".03"/></linearGradient></defs>'+[26,58,90].map(z=>'<path d="M0 '+z+'H100" stroke="#d4e1f1" stroke-dasharray="3 5" vector-effect="non-scaling-stroke"/>').join('')+fill+forecastLine+'<path d="M'+x(index)+' 20V98" stroke="#1478ec" stroke-dasharray="3 4" opacity=".5" vector-effect="non-scaling-stroke"/></svg>'+vals.map((v,i)=>Number.isFinite(v)?'<span class="dot '+(keys[i]===est?.key?'future ':'')+(index===i?'hot':'')+'" style="left:'+x(i)+'%;top:'+y(v)+'%"></span><span class="v '+(keys[i]===est?.key?'future':'')+'" style="left:'+x(i)+'%;bottom:'+(100-y(v)+9)+'%;transform:translateX(-50%)">'+(keys[i]===est?.key?'≈'+v:fmt(v))+'</span>':'').join('')
  $('points').style.gridTemplateColumns='repeat('+keys.length+',1fr)'
  if($('points').children.length!==keys.length)$('points').innerHTML=keys.map(()=>'<button></button>').join('')
  Array.from($('points').children).forEach((btn,i)=>{
-  btn.textContent=periodName(keys[i])
-  btn.setAttribute('aria-label',periodName(keys[i])+' · '+fmt(vals[i])+' '+unit)
+  btn.textContent=label(i)
+  btn.setAttribute('data-model',String(keys[i]===est?.key))
+  btn.setAttribute('aria-label',periodName(keys[i])+(keys[i]===est?.key?' estimat':'')+' · '+fmt(vals[i])+' '+unit)
   btn.setAttribute('aria-pressed',String(index===i))
   btn.onclick=()=>{quarterChoice=keys[i];renderMetric()}
  })
  const yoy=compareMetric(f,key,picked),qoq=compareMetric(f,key,picked,false)
  $('readMetric').innerHTML='<h2>'+name+' · '+periodName(key)+'</h2><div class="number">'+fmt(vals[index])+' <span>'+unit+'</span></div>'+(qoq?'<p>'+qoq+' fra forrige kvartal</p>':'')+(yoy?'<p>'+yoy+' fra samme kvartal året før</p>':'')+'<a href="#'+to+'">'+(picked==='awards'?'Se fordeling på segmenter':'Se regnskapstall')+' ›</a>'
- $('drawing').setAttribute('aria-label',detail+'. '+keys.map((q,i)=>periodName(q)+' '+fmt(vals[i])+' '+unit).join(', '))
+ if(est){
+  if(key===est.key){
+   $('readMetric').innerHTML='<h2>Omsetning · '+label(index)+'</h2><div class="model">Børsradars estimat · Høy usikkerhet</div><div class="number">≈'+est.value+' <span>mill. €</span></div><p>'+periodName(actual[0])+' ('+fmt(est.base)+' mill. €) justert for samlet årsvekst de siste tre kvartalene ('+signed(100*(est.rate-1))+' %).</p><p>Med bare siste kvartals årsvekst ('+signed(100*(est.recent-1))+' %) blir anslaget '+est.alt+' mill. €.</p><p>Begge er regneeksempler. KOA har ikke levert disse anslagene.</p><a href="#regnskap">Se regnskapstall ›</a>'
+  }else{
+   $('readMetric').innerHTML='<button class="estimate" id="openEstimate" aria-label="Vis omsetningsestimat for '+periodName(est.key)+'">'+periodName(est.key)+' · Estimat<b>≈'+est.value+' mill. € ›</b></button>'+$('readMetric').innerHTML
+   $('openEstimate').onclick=()=>{quarterChoice=est.key;renderMetric();$('points').lastElementChild.focus({preventScroll:true})}
+  }
+ }
+ $('drawing').setAttribute('aria-label',detail+'. '+keys.map((q,i)=>periodName(q)+(q===est?.key?' estimat ':' ')+fmt(vals[i])+' '+unit).join(', '))
  for(const btn of $('deskStats').children)btn.setAttribute('aria-pressed',String(btn.dataset.key===picked))
 }
 $('drawing').onclick=e=>{
  if(!chartState)return
- const box=$('drawing').getBoundingClientRect(),keys=chartState.keys
+ const box=$('drawing').getBoundingClientRect(),keys=chartState.visible
  const idx=Math.max(0,Math.min(keys.length-1,Math.floor((e.clientX-box.left)*keys.length/box.width)))
  quarterChoice=keys[idx];renderMetric()
 }
