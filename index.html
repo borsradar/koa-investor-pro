@@ -29,13 +29,13 @@ button.active,button:hover{background:var(--mint)}
 #ticker{display:block;text-align:right;flex:none;color:var(--ink)}
 #ticker b{font-size:32px;line-height:1.1;letter-spacing:-1px}
 #ticker em{font-size:13px;font-style:normal;color:#506872}
-#desk{border:0;border-radius:0;background:transparent;box-shadow:none;margin:0;overflow:visible}
+#desk{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;margin:0;overflow:visible}
 #desk .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:none;border:0}
 #desk .stats a{background:#fff;border:1px solid var(--rule);border-radius:14px;display:block;padding:16px;position:relative;min-width:0}
 #desk .stats a:hover{border-color:#7cb7b2}
 #desk .stats small{display:block;font-size:12px;font-weight:550;color:#4b666f}
 #desk .stats b{display:block;font-size:clamp(20px,1.8vw,28px);margin:7px 0;letter-spacing:-.9px;color:var(--ink)}
-#desk .stats svg{width:32%;max-width:80px;position:absolute;right:12px;top:36px}
+#desk .stats svg{width:29%;max-width:76px;position:absolute;right:12px;top:36px}
 #desk .stats .gain{color:#007764}
 #desk .stats .loss{color:#ad462b}
 #periodLabel{font-size:12px;color:#627a83;margin:0 0 8px;display:flex;justify-content:space-between}
@@ -44,7 +44,7 @@ button.active,button:hover{background:var(--mint)}
 #stream{align-self:start}
 #desk h2{font-size:20px;line-height:1.25;color:var(--ink);letter-spacing:-.6px;margin:0}
 #desk .filters{display:flex;gap:2px;padding:3px;background:#edf2f2;width:fit-content;border-radius:9px}
-#desk button{color:#4a666f;min-height:32px;padding:6px 10px;font-size:12px;flex:none;border-radius:7px}
+#desk button{border:0;background:none;color:#4a666f;min-height:32px;padding:6px 10px;font-size:12px;flex:none;border-radius:7px}
 #desk button[aria-pressed=true]{background:white;color:#075b50;box-shadow:0 1px 4px #13373417}
 #desk .streamtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 #channels{display:flex;gap:20px;margin-top:14px;border-bottom:1px solid var(--rule)}
@@ -82,6 +82,21 @@ button.active,button:hover{background:var(--mint)}
 @media(max-width:1150px){#desk .stats svg{display:none}#work{grid-template-columns:minmax(0,1.5fr) minmax(255px,1fr)}}
 @media(max-width:980px){main{margin:0 auto;padding:0 16px 24px}#rail{position:static;width:auto;margin:0 -16px;overflow:visible;padding:14px 16px 0}#brand{margin:0 0 10px;font-size:18px}#brand svg{width:25px}#rail nav{max-width:100%;flex-direction:row;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;gap:0}#rail nav a,#rail nav a:last-child{font-size:13px;margin:0;border-radius:0;padding:11px 12px}#rail nav a[aria-current]{box-shadow:inset 0 -3px #75edc9}#rail nav svg,.railend,#mast b{display:none}#mast{padding:12px 0}#titlebar{margin:5px 0 16px}#work{gap:12px}}
 @media(max-width:760px){#desk .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#desk .stats a{padding:12px}#desk .stats b{margin:5px 0;font-size:22px}#work{display:block;margin:12px 0}#stream,#focus,#agendaMini{padding:16px}#focus{margin-top:12px}#titlebar{align-items:flex-start;flex-direction:column;gap:12px}#ticker{text-align:left;display:flex;align-items:center;flex-wrap:wrap;gap:7px;flex:none}#ticker b{font-size:24px}#ticker small{font-size:11px;margin:0}#titlebar h1{font-size:26px}#desk .filters{width:100%}#desk button{flex:1;padding:6px 3px}#channels{gap:7px}#desk #channels button{font-size:12px}#periodLabel{font-size:11px}#desk .story:first-child>a{font-size:20px}#desk .story>a{font-size:17px}#desk .stats small{font-size:11px}#desk .story{padding:16px 0}#desk .story small{gap:5px}#desk .stats a{overflow-wrap:anywhere}#stamp{font-size:11px}}
+#desk .story>a{font-weight:650}
+#desk .story summary:hover,#desk #channels button:hover{color:var(--mint)}
+#desk button:disabled{opacity:.5}
+#desk .filters button:not(:disabled):hover{background:#fafdfd}
+#desk .story i{font-style:normal;color:#006857;font-weight:650}
+#desk .story p{margin:6px 0 8px}
+#desk .story details .entry{font-size:13px}
+#desk .stats a:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #32a89a;outline-offset:2px}
+#desk .stats svg{top:34px}
+#titlebar h1{font-weight:720}
+#rail nav{position:relative}
+#rail nav a[aria-current]{font-weight:650}
+#desk .stats a{container-type:inline-size}
+@container (max-width:192px){#desk .stats svg{display:none}}
+@media(max-width:760px){#rail{position:sticky;top:0;padding-top:0}#brand{display:none}#rail nav a{padding:15px 10px}#mast b{display:block;white-space:nowrap}#mast b:before{content:"Børsradar";font-size:17px;color:var(--ink)}#mast b{font-size:0}main [id]{scroll-margin-top:62px}#mast{gap:6px;flex-wrap:nowrap}#stamp{text-align:right;font-size:10px}#desk .filters button{min-height:38px}#desk .stats a{container-type:normal}#titlebar small{margin-top:1px}#desk .stats b{font-size:clamp(17px,5vw,22px)}#periodLabel{flex-wrap:wrap}#stream .streamtop{gap:10px}#channels{margin-top:6px}#ticker small{font-size:11px}#desk .filters button{white-space:nowrap}#deskRanges{overflow:auto}}
 </style><main><div id="rail"><a href="#home" id="brand"><svg viewBox="0 0 36 36" fill="none" stroke="#5ce2ba" stroke-width="2.6"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="8" stroke-opacity=".6"/><path d="M18 18 31 5"/><circle cx="18" cy="18" r="2" fill="#5ce2ba"/></svg>Børsradar</a><nav><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter og radar</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><a href="#industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Marked</a><a href="#stock"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17l6-6 4 3 7-8M15 6h6v6"/></svg>Aksjen</a><a href="#value"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/></svg>Verdsettelse</a><a href="#data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12l3 3 5-6"/></svg>Kilder</a></nav><div class="railend">INVESTOR PRO</div></div>
 <header id="mast"><b>KOA　 /　 Oslo Børs</b><a href="#kilder" id="stamp">Kontrollerer kilder …</a></header>
 <div id="titlebar"><div><h1>Kongsberg Automotive</h1><small id="dayline"></small></div><a id="ticker" href="#kurs">Henter kurs …</a></div>
@@ -565,7 +580,7 @@ function story(g){
  if(/class 8/i.test(t)&&/record/i.test(t)&&/orders/i.test(t)&&/supply chain/i.test(t))heading='Rekordordre på tunge lastebiler setter leverandørene på prøve'
  if(/nexteer/i.test(t)&&/heavy equipment/i.test(t)&&/class 7/i.test(t))heading='Nexteer starter produksjon for autonom tungtransport'
  if(/conditional bond redemption/i.test(t))heading='KOA varsler betinget innløsning av obligasjonslån'
- return '<div class="story '+(g.direct?'':'indirect')+'"><small><span>'+esc(topic==='Andre meldinger'?(g.direct?'KOA':'Marked'):topic)+'</span>'+(g.fresh?'<i>Nyoppdaget</i> ':'')+esc(meta)+'</small>'+link(bank?.url||a.url,heading)+(why?'<p>'+esc(why)+'</p>':'')+(g.items.length>1?'<details><summary>'+ (g.items.length-1)+' andre treff om temaet</summary>'+list(g.items.filter(x=>x!==(bank||a)).map(x=>({...x,date:time(x.date)})))+'</details>':'')+'</div>'
+ return '<div class="story '+(g.direct?'':'indirect')+'"><small><span>'+esc(topic==='Andre meldinger'?(g.direct?'KOA':'Marked'):topic)+'</span>'+(g.fresh?'<i>Nyoppdaget</i> ':'')+esc(meta)+'</small>'+link(bank?.url||a.url,heading)+(why?'<p>'+esc(why)+'</p>':'')+(g.items.length>1?'<details><summary>'+(g.items.length===2?'1 annet treff':(g.items.length-1)+' andre treff')+' om temaet</summary>'+list(g.items.filter(x=>x!==(bank||a)).map(x=>({...x,date:time(x.date)})))+'</details>':'')+'</div>'
 }
 let channel='all'
 function pageView(scroll=false){
@@ -575,6 +590,7 @@ function pageView(scroll=false){
   if(a.hash==='#'+pane.id){a.setAttribute('aria-current','page');a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-12}
   else a.removeAttribute('aria-current')
  }
+ if(scroll&&pane===$('home')&&deskData)drawDesk(deskData)
  if(scroll){
   if(target&&target!==pane&&target!==$('desk')&&target.closest('.page'))target.scrollIntoView({block:'start'})
   else window.scrollTo(0,0)
@@ -600,7 +616,7 @@ function overviewNumbers(s,f,k,r,q,ss){
   return '<a href="#'+to+'"><small>'+name+' ↗</small><b>'+fmt(v)+unit+'</b>'+trend(keys.map(x=>f[x].values?.[key]?.[0]),name)+'<small class="'+(diff>0?'gain':diff<0?'loss':'')+'">'+caption+'</small></a>'
  }
  const award=r?.awards?.total,oldAward=f[prev+'Q'+k?.at(-1)]?.awards?.total??(k==='2026Q3'?33.8:null)
- $('deskStats').innerHTML=metric('Omsetning','revenue',' mill. €','regnskap')+metric('EBIT-margin','margin',' %','rapport')+metric('Kontantstrøm fra drift','ocf',' mill. €','finans')+'<a href="#kontrakter"><small>Kontrakter ↗</small><b>'+fmt(award)+' mill. €</b>'+trend(keys.map(x=>f[x].awards?.total),'Kontrakter')+'<small class="'+(award>oldAward?'gain':'')+'">'+(oldAward>0&&Number.isFinite(award)?signed((award/oldAward-1)*100)+' %':'—')+'</small></a>'
+ $('deskStats').innerHTML=metric('Omsetning','revenue',' mill. €','regnskap')+metric('EBIT-margin','margin',' %','rapport')+metric('Kontantstrøm fra drift','ocf',' mill. €','finans')+'<a href="#kontrakter"><small>Kontrakter ↗</small><b>'+fmt(award)+' mill. €</b>'+trend(keys.map(x=>f[x].awards?.total??(x==='2025Q4'?77.6:null)),'Kontrakter')+'<small class="'+(award>oldAward?'gain':'')+'">'+(oldAward>0&&Number.isFinite(award)?signed((award/oldAward-1)*100)+' %':'—')+'</small></a>'
  $('ticker').innerHTML=q?.quote?'<b>'+fmt(q.quote.price,3)+'</b> <em>NOK ↗</em><small>'+time(q.quote.at)+(q.status==='ok'?' · forsinket':' · eldre kurs')+'</small>':'Åpne kurs ↗'
  const change=(v,up,down,same)=>v>.049?up:v<-.049?down:same
  const storyTitle=change(marginDiff,'Bedre margin','Lavere margin','Stabil margin')+', '+change(cashDiff,'sterkere','svakere','stabil')+' kontantstrøm'
@@ -613,7 +629,7 @@ function stream(rows,now){
  const allowed=(g,id)=>id==='all'||(id==='koa')===g.direct
  const priority=g=>{
   const a=g.items[0],origin=['Selskap','Short','Rapport'].includes(a.kind)
-  return (g.fresh?100:0)+(now-Date.parse(a.date)<86400000?40:0)+(origin?25:g.direct?12:a.kind==='Konkurrent'?8:0)
+  return (now-Date.parse(a.date)<86400000?50:0)+(origin?30:g.direct?15:a.kind==='Konkurrent'?8:0)+(g.fresh?6:0)
  }
  const chosen=rows.filter(g=>allowed(g,channel)).sort((a,b)=>priority(b)-priority(a))
  $('channels').innerHTML=opts.map(([id,label])=>'<button data-mode="'+id+'" aria-pressed="'+(id===channel)+'">'+label+'　'+rows.filter(g=>allowed(g,id)).length+'</button>').join('')
@@ -643,7 +659,7 @@ function drawDesk(data,now=Date.now()){
  const note=health.issues.length?health.issues.join(' · '):health.reserve.length?'Reservekilde aktiv':'Siste kildekontroll'
  const visit=!remember?'Lokal lagring utilgjengelig.':baseline?'Siden sist viser nye treff oppdaget etter '+time(baseline.at)+' fra siste 30 dager.':'Siden sist blir tilgjengelig ved neste besøk i denne nettleseren.'
  $('watch').innerHTML='<small><a href="#kilder" class="'+(health.issues.length?'issue':'')+'">'+esc(note)+' · '+esc(time(data.attempt))+' ↘</a>　'+esc(visit)+'</small>'
- if(remember&&(!baseline||data.attempt>=baseline.at)){
+ if(!$('home').hidden&&remember&&(!baseline||data.attempt>=baseline.at)){
   try{localStorage.setItem(memoryKey,JSON.stringify({at:data.attempt,urls:activity.map(a=>a.url)}))}catch(e){remember=false}
  }
 }
