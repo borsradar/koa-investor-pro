@@ -543,11 +543,38 @@ function drawDesk(data,now=Date.now()){
 }
 
 let lastSnapshot=null,lastRead=''
+let busy=false
+function newest(copies,now=Date.now()){
+ return copies.filter(x=>x?.sources?.Selskap&&x.sources.Shortregister&&Object.keys(x.financials?.reports||{}).length&&Array.isArray(x.events)&&Date.parse(x.attempt)<=now+300000).sort((a,b)=>Date.parse(b.attempt)-Date.parse(a.attempt))[0]
+}
 async function start(){
-for(const url of ['https://raw.githubusercontent.com/borsradar/koa-investor-pro/main/data.json','./data.json']){
-try{let r=await fetch(url+'?slot='+Math.floor(Date.now()/300000),{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});if(!r.ok)continue;let data=await r.json();if(!data.sources||!Number.isFinite(Date.parse(data.attempt))||Date.parse(data.attempt)>Date.now()+300000)continue;if(!Object.keys(data.financials?.reports||{}).length&&url.startsWith('https:'))continue;if(lastRead&&data.attempt<=lastRead){if(url.startsWith('https:')&&Date.now()-Date.parse(lastRead)>1800000)continue;if(lastSnapshot){updateStatus(lastSnapshot);showQuote();drawDesk(lastSnapshot);$('latest').innerHTML=recentBrief()||('Sist i selskapets arkiv'+list(groups[0].slice(0,1)))}return}render(data);lastSnapshot=data;lastRead=data.attempt;drawDesk(data);return}catch(e){console.warn(e)}}
-if(lastRead){$('stamp').className='warning';$('stamp').textContent='Ny sjekk feilet · sist hentet '+time(lastRead);return}
-$('deskHeading').textContent='Ingen nye data kunne hentes';$('stamp').textContent='Kun redaksjonelle data · nettverksfeil'
+ if(busy)return
+ busy=true
+ try{
+  const copies=await Promise.all(['./data.json','https://raw.githubusercontent.com/borsradar/koa-investor-pro/main/data.json'].map(async url=>{
+   const abort=new AbortController(),id=setTimeout(()=>abort.abort(),6500)
+   try{
+    const response=await fetch(url+'?slot='+Math.floor(Date.now()/60000),{cache:'no-store',signal:abort.signal})
+    return response.ok?await response.json():null
+   }catch(e){return null}finally{clearTimeout(id)}
+  }))
+  const data=newest(copies)
+  if(!data)throw Error('Ingen gyldig kopi')
+  if(!lastSnapshot||Date.parse(data.attempt)>Date.parse(lastRead)){
+   render(data)
+   lastSnapshot=data
+   lastRead=data.attempt
+  }else{
+   updateStatus(lastSnapshot)
+   showQuote()
+   $('latest').innerHTML=recentBrief()||('Sist i selskapets arkiv'+list(groups[0].slice(0,1)))
+  }
+  drawDesk(lastSnapshot)
+ }catch(e){
+  $('stamp').className='warning'
+  $('stamp').textContent=lastRead?'Ny sjekk feilet · sist hentet '+time(lastRead):'Ingen bekreftede data · sjekk tilkoblingen'
+  if(!lastRead)$('deskHeading').textContent='Ingen nye data kunne hentes'
+ }finally{busy=false}
 }
 setInterval(()=>{if(!document.hidden){activityView();refreshHighlights();start()}},300000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()})
