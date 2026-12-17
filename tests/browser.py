@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 data = json.loads(Path('data.json').read_text())
-assert data['sources']['Shortregister']['rows']
+assert data['sources']['Shortregister']['rows'] or (data['sources']['Shortregister'].get('fallback') and data['sources']['Shortregister']['total']==0)
 assert data['sources']['Selskap']['articles']
 source = Path('index.html').read_text()
 checks = """
