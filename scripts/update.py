@@ -115,25 +115,42 @@ def reader(host,deadline):
     def read(url):
         if not robots.can_fetch(agent,url) or robots.crawl_delay(agent) or robots.request_rate(agent): raise ValueError('robots')
         return fetch(url)
+    read.maps=[m for m in (robots.site_maps() or []) if 'news' in m.lower() and publisher(m)==host and m.endswith('.xml')]
     return read
 
 def direct_items(raw,host):
     if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper(): raise ValueError('xml')
     root=ET.fromstring(raw)
     for node in root.iter(): node.tag=node.tag.split('}')[-1]
-    if root.tag not in ('feed','rss'): raise ValueError('feed')
+    if root.tag not in ('feed','rss','urlset'): raise ValueError('feed')
     rows={}
-    for item in (root.findall('channel/item')+root.findall('entry'))[:150]:
-        title=' '.join((item.findtext('title') or '').split())
+    for item in (root.findall('channel/item')+root.findall('entry')+root.findall('url'))[:150]:
+        title=' '.join((item.findtext('title') or item.findtext('news/title') or '').split())
         if not re.search(r'\bkongsberg\s*automotive\b|\bsteer.by.wire\b|road wheel actuator|\bnexteer\b.*(?:truck|steering|actuator)',title,re.I): continue
-        href=item.findtext('link') or next((x.get('href') for x in item.findall('link') if x.get('rel','alternate')=='alternate'),'')
+        href=item.findtext('loc') or item.findtext('link') or next((x.get('href') for x in item.findall('link') if x.get('rel','alternate')=='alternate'),'')
         try:
             if not href or publisher(href)!=host or len(href)>1024 or re.search(r'[\s\\]',href): continue
-            date=item.findtext('pubDate') or item.findtext('published') or item.findtext('updated') or ''
+            date=item.findtext('news/publication_date') or item.findtext('pubDate') or item.findtext('published') or item.findtext('updated') or ''
             at=datetime.datetime.fromisoformat(date) if date[:1].isdigit() else parsedate_to_datetime(date)
             if at.tzinfo and clock-datetime.timedelta(days=32)<=at<=clock:
                 rows[href]=dict(title=title[:220],url=href,date=format_datetime(at))
         except (ValueError,TypeError,OverflowError): continue
+    return list(rows.values())[:15]
+
+def dated_links(page,url):
+    rows={}
+    for href,body in re.findall(r'<a\b[^>]*?href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',page,re.I|re.S):
+        link=urllib.parse.urljoin(url,html.unescape(href))
+        if publisher(link)!=publisher(url) or len(link)>1024 or re.search(r'[\\\s]',link): continue
+        plain=' '.join(html.unescape(re.sub(r'<[^>]*>',' ',body)).split())
+        match=re.match(r'([A-Za-z]+ \d{1,2}, 20\d\d) (.+)',plain)
+        if not match: continue
+        try: day=datetime.datetime.strptime(match[1],'%B %d, %Y').replace(tzinfo=datetime.timezone.utc)
+        except ValueError: continue
+        title=re.split(r' (?:[A-Z ]{3,}, |Read More\b)',match[2])[0][:190]
+        if not re.search(r'kongsberg\s*automotive|nexteer|steer.by.wire|road wheel actuator',title,re.I): continue
+        if clock-datetime.timedelta(days=32)<=day<=clock:
+            rows[link]=dict(title=title,url=link,date=format_datetime(day),dayOnly=True)
     return list(rows.values())[:15]
 
 def discover(previous,current):
@@ -150,6 +167,8 @@ def discover(previous,current):
                 candidate['sample']=a['url']
             if re.search(r'steer.by.wire|actuator|nexteer|truck|warranty|contract|litigation',a['title'],re.I):
                 candidate['specialist']=True
+    if 'Styring' in current['sources'] and 'Selskap' in current['sources']:
+        sites.setdefault('www.nexteer.com',dict(due='',rows=[],specialist=True))['seen']=now
     priority=lambda h:(not bool(sites[h]['rows']),not bool(sites[h].get('feed')),not bool(sites[h]['due']),sites[h]['due'])
     # Keep working feeds and rotate failed candidates behind new publishers.
     sites={h:sites[h] for h in sorted(sites,key=lambda h:(not bool(sites[h].get('feed')),bool(sites[h].get('fails')),priority(h)))[:80]}
@@ -163,19 +182,31 @@ def discover(previous,current):
         try:
             read=reader(h,deadline)
             url=entry.get('feed')
+            if entry.get('htmlPage'): url=None
             if not url:
                 home='https://'+h+'/'
                 parser=Links()
                 if entry.get('sample') and entry.get('fails',0)%2: home=entry['sample']
-                parser.feed(read(home).decode(errors='replace'))
+                if h=='www.nexteer.com': home='https://www.nexteer.com/news-releases/'
+                page=read(home).decode(errors='replace')
+                parser.feed(page)
                 options=[urllib.parse.urljoin(home,u) for u in parser.urls if u]
                 options=[u for u in options if publisher(u)==h and 'comment' not in u.lower()]
-                if not options: raise ValueError('no feed')
-                url=options[entry.get('fails',0)%len(options)]
-            rows=direct_items(read(url),h)
+                options+=getattr(read,'maps',[])
+                rows=dated_links(page,home)
+                if rows:
+                    url=home
+                    entry['htmlPage']=True
+                elif options:
+                    entry.pop('htmlPage',None)
+                    url=options[entry.get('fails',0)%len(options)]
+                else: raise ValueError('no feed')
+            if not entry.get('htmlPage'): rows=direct_items(read(url),h)
+            entry.pop('reason',None)
             entry.update(feed=url,rows=rows,checked=now,fails=0)
             hours=1 if rows else 8
-        except Exception:
+        except Exception as error:
+            entry['reason']=str(error)[:55] if isinstance(error,ValueError) else type(error).__name__
             entry['rows']=[]
             entry['fails']=entry.get('fails',0)+1
             entry.pop('feed',None)
@@ -184,7 +215,7 @@ def discover(previous,current):
     current['discovery']=sites
     for host,e in sites.items():
         if not e['rows'] or e['checked']<(clock-datetime.timedelta(hours=24)).isoformat(): continue
-        current['sources']['Direkte · '+host]=dict(status='ok',provider='Automatisk funnet RSS/Atom',url=e['feed'],updated=e['checked'],articles=e['rows'])
+        current['sources']['Direkte · '+host]=dict(status='ok',provider='Daterte nyheter' if e.get('htmlPage') else 'RSS/Atom eller nyhetskart',url=e['feed'],updated=e['checked'],articles=e['rows'])
 
 def rss_read(url,source):
     req=urllib.request.Request(url,headers={'User-Agent':'Borsradar KOA RSS/1.1'})
@@ -468,7 +499,7 @@ def news_archive(previous,current):
             elif re.search(r'\b(nexteer|schaeffler|zf|bosch)\b',title,re.I) and re.search(r'class [78]|heavy equipment|autonomous (?:truck|mobility)|truck program|redundant steering|steer.by.wire|steering actuator',title,re.I): kind='Konkurrent'
             elif re.search(r'(steer.by.wire|road wheel actuator|class 8.*orders?|orders?.*class 8)',title,re.I): kind='Bransje'
             else: continue
-            events[url]=dict(title=title[:240],url=url,date=at.isoformat(),day=day,kind=kind)
+            events[url]=dict(title=title[:240],url=url,date=at.isoformat(),day=day or bool(article.get('dayOnly')),kind=kind)
     prev=previous.get('sources',{}).get('Shortregister',{})
     ss=current['sources'].get('Shortregister',{})
     if ss.get('status')=='ok' and prev.get('total') is not None and ss.get('total') is not None and (ss['total']!=prev['total'] or ss.get('positionDate', '')>prev.get('positionDate','') and prev.get('positionDate') or (not ss.get('fallback') and not prev.get('fallback') and ss.get('rows',[])[:1]!=prev.get('rows',[])[:1])):
