@@ -188,7 +188,7 @@ function showQuote(){
  quote(String(q.price))
  $('lastprice').textContent=fmt(q.price,3)
  $('manual').value=''
- $('asof').textContent='Handel '+time(q.at)+' · Oslo'+(marketQuote.status!=='ok'?' · siste henting feilet':quoteAge(q.at))
+ $('asof').textContent='Handel '+time(q.at)+' · Oslo'+(marketQuote.status==='limited'?' · ingen nyere handel bekreftet':marketQuote.status!=='ok'?' · siste henting feilet':quoteAge(q.at))
  $('asof').className=marketQuote.status!=='ok'?'warn':''
 }
 $('resetquote').onclick=()=>{customPrice=false;showQuote()}
@@ -389,7 +389,7 @@ let s=data.sources,ss=s.Shortregister||{},fx=s.Valuta||{},rate=fx.rates?.['EUR/N
 let stale=v=>v.status!=='ok'||!v.updated||Date.now()-Date.parse(v.updated)>86400000
 updateStatus(data)
 $('pct').textContent=Number.isFinite(ss.total)?fmt(ss.total,2)+' %'+(stale(ss)?' *':''):'—'
-$('shortlist').innerHTML='<p>Finanstilsynet · '+time(ss.updated)+(stale(ss)?' * eldre data':'')+'</p>'+table(['Forvalter','Aksjer','Andel','Dato'],ss.rows||[])
+$('shortlist').innerHTML='<p>Finanstilsynet '+(ss.fallback?'API · kun aktive posisjoner · ':'· ')+time(ss.updated)+(stale(ss)?' * eldre data':'')+'</p>'+table(['Forvalter','Aksjer','Andel','Dato'],ss.fallback&&ss.total===0&&!ss.rows?.length?[['Ingen offentlige aktive posisjoner','—','0,00 %',ss.positionDate]]:ss.rows||[])
 $('eur').textContent=fmt(rate,4)
 $('fx').textContent='ECB · '+(fx.date||'—')+(stale(fx)?' · eldre':'')
 if(!$('f1').value)$('f1').value=rate||''
