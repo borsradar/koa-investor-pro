@@ -614,22 +614,28 @@ function recentBrief(now=Date.now()){
  return '<div class="entry"><small>'+esc(a.kind)+' · '+esc(g.topic)+' · '+esc(new Date(a.date).toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo'}))+'</small><br>'+link(a.url,a.title)+'</div>'
  }).join(''):''
 }
-const basketNames=['KOA','Valeo','Forvia','OPmobility','Renault','Michelin']
-const basketIDs=['NO0003033102','FR0013176526','FR0000121147','FR0000124570','FR0000131906','FR001400AJ45']
+const basketNames=['KOA','Valeo','Forvia','OPmobility','Renault','Michelin','Brembo','Sogefi','Pirelli','Stellantis','Ferrari','Piaggio']
+const basketIDs=['NO0003033102','FR0013176526','FR0000121147','FR0000124570','FR0000131906','FR001400AJ45','NL0015001KT6','IT0000076536','IT0005278236','NL00150001Q9','NL0011585146','IT0003073266']
+const suppliers=[1,2,3,6,7]
+const sector=basketNames.map((_,i)=>i).slice(1)
+const maker=[4,9,10,11],tyres=[5,8]
+function listing(i){
+ return i>=6?'https://www.borsaitaliana.it/borsa/azioni/scheda/'+basketIDs[i]+'-MTAA.html':'https://live.euronext.com/en/product/equities/'+basketIDs[i]+(i?'-XPAR':'-XOSL')
+}
 let spanChoice='Dag'
 function relativeSeries(rows){
  const base=rows[0][1]
  return rows.map(([date,p])=>{
   const ret=p.map((v,i)=>100*(v/base[i]-1))
-  const mean=n=>ret.slice(1,n+1).reduce((a,b)=>a+b,0)/n
-  return {date,ret,lines:[ret[0],mean(3),mean(5)]}
+  const mean=members=>members.reduce((a,i)=>a+ret[i],0)/members.length
+  return {date,ret,lines:[ret[0],mean(suppliers),mean(sector)]}
  })
 }
 function comparison(data){
- const b=data.benchmarks,root=$('relative')
+ const b=data.autoEurope,root=$('relative')
  const valid=b?.ids?.join()===basketIDs.join()&&data.sources['Euronext MiFID II']?.quote?.notice
- const rows=Object.entries(valid?b.rows||{}:{}).filter(([d,p])=>/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(d)&&Array.isArray(p)&&p.length===6&&p.every(x=>Number.isFinite(x)&&x>0)).sort(([a],[b])=>a.localeCompare(b))
- if(rows.length<2){root.textContent='Venter på to felles kurstidspunkter fra Oslo og Paris.';return}
+ const rows=Object.entries(valid?b.rows||{}:{}).filter(([d,p])=>/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(d)&&Array.isArray(p)&&p.length===basketIDs.length&&p.every(x=>Number.isFinite(x)&&x>0)).sort(([a],[b])=>a.localeCompare(b))
+ if(rows.length<2){root.textContent='Venter på to felles kurstidspunkter fra Oslo, Paris og Milano.';return}
  const last=rows.at(-1)[0],day=last.slice(0,10)
  const short=d=>d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4)+' kl. '+d.slice(11)
  const daily=[...new Map(rows.map(r=>[r[0].slice(0,10),r])).values()]
@@ -642,19 +648,23 @@ function comparison(data){
  periods.Alt=daily.length>6?daily:rows
  if(!(periods[spanChoice]?.length>1))spanChoice='Alt'
  const seq=relativeSeries(periods[spanChoice]),end=seq.at(-1)
- const palette=['#0068d9','#7444b9','#08796d'],labels=['KOA','Leverandører','Bilbransje']
+ const palette=['#0068d9','#7444b9','#08796d'],labels=['KOA','Bildeler · 5','Bransje · 11']
  const delta=n=>(n>0?'+':'')+fmt(n,2)
  const limit=Math.max(.1,...seq.flatMap(r=>r.lines.map(Math.abs)))*1.1
  const x=i=>3+94*i/(seq.length-1),y=v=>50-44*v/limit
  const graph=palette.map((c,j)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+(j?2:3)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+seq.map((r,i)=>x(i)+','+y(r.lines[j])).join(' ')+'"/>').reverse().join('')
  const gap=end.lines[0]-end.lines[1]
+ const behind=sector.filter(i=>end.ret[0]-end.ret[i]>1e-8).length
+ const group=(name,indices)=>'<h4>'+name+'</h4>'+indices.slice().sort((a,b)=>end.ret[b]-end.ret[a]).map(i=>'<div class="split"><a target="_blank" rel="noopener noreferrer" href="'+listing(i)+'">'+basketNames[i]+' ↗</a><b>'+delta(end.ret[i])+' %</b></div>').join('')
+ const opened=root.querySelector('details')?.open
+
  root.innerHTML='<div class="row"><b>KOA mot bilbransjen</b><div id="benchTabs">'+Object.keys(periods).filter(k=>periods[k].length>1).map(k=>'<button aria-pressed="'+(spanChoice===k)+'">'+k+'</button>').join('')+'</div></div><small>'+short(seq[0].date)+' – '+short(last)+' · Oslo-tid · Euronext</small>'+
  '<div class="returns">'+labels.map((a,i)=>'<div style="color:'+palette[i]+'">'+a+'<b>'+delta(end.lines[i])+' %</b></div>').join('')+'</div>'+
  '<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Prosentvis kursendring fra samme starttidspunkt"><path d="M0 50H100" stroke="#9ba9bf" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'+graph+'</svg>'+
- '<p>KOA ligger <b>'+fmt(Math.abs(gap),2)+' prosentpoeng '+(gap>=0?'foran':'bak')+'</b> leverandørene og '+fmt(Math.abs(end.lines[0]-end.lines[2]),2)+' prosentpoeng '+(end.lines[0]>=end.lines[2]?'foran':'bak')+' bransjeutvalget.</p>'+
+ '<p>KOA ligger <b>'+fmt(Math.abs(gap),2)+' prosentpoeng '+(gap>=0?'foran':'bak')+'</b> bildelindeksen og '+fmt(Math.abs(end.lines[0]-end.lines[2]),2)+' prosentpoeng '+(end.lines[0]>=end.lines[2]?'foran':'bak')+' bransjeutvalget.</p>'+
  (b.errors?.length?'<p class="warn">Ufullstendig oppdatering. Viser siste felles målinger.</p>':'')+
- '<details><summary>Se selskapene og beregningen</summary>'+basketNames.map((name,i)=>'<div class="split"><a target="_blank" rel="noopener noreferrer" href="https://live.euronext.com/en/product/equities/'+basketIDs[i]+(i?'-XPAR':'-XOSL')+'">'+name+' ↗</a><b>'+delta(end.ret[i])+' %</b></div>').join('')+
- '<p>Børsradars egne likevektede kursindekser starter på 100. Grafen viser endring fra start i prosent. Valeo, Forvia og OPmobility er sammenlignbare leverandører. Bilutvalget inkluderer også Renault og Michelin. KOA inngår ikke i indeksene.</p><p>Dag starter ved forrige handelsdags siste felles måling når den finnes. Siste handel innen 30 minutter før hvert målepunkt. Punktene har lik avstand i grafen. Inntil fem målinger per dag frem til 16.25. Lengre perioder bruker siste felles måling per dag. Lokal valuta (NOK og EUR), uten justering for utbytte, valuta eller aksjesplitt. Manuell kurs påvirker ikke grafen.</p></details>'
+ '<details '+(opened?'open':'')+'><summary>KOA slo '+behind+' av '+sector.length+' aksjer · Se utvalget</summary>'+group('Bildeler',suppliers)+group('Dekk',tyres)+group('Kjøretøy',maker)+
+ '<p>Børsradars egne likevektede kursindekser starter på 100. Grafen viser endringen i prosent. Bildeler gir hver av de fem komponentleverandørene 20 % vekt. Bransje omfatter alle elleve, med ca. 9,1 % hver. Utvalget er begrenset til Paris og Milano og dekker også andre kjøretøysegmenter enn KOAs. KOA inngår ikke i indeksene.</p><p>Dag starter ved forrige handelsdags siste felles måling når den finnes. Siste handel innen 30 minutter før hvert målepunkt. Punktene har lik avstand i grafen. Inntil fem målinger per dag frem til 16.25. Lengre perioder bruker siste felles måling per dag. Lokal valuta (NOK og EUR), uten justering for utbytte, valuta eller aksjesplitt. Manuell kurs påvirker ikke grafen.</p></details>'
  for(const btn of $('benchTabs').children)btn.onclick=()=>{spanChoice=btn.textContent;comparison(data)}
 }
 
