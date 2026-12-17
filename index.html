@@ -250,7 +250,7 @@ function eventGroups(items,hours,now){
   if(!Number.isFinite(age)||age<0||age>=hours*3600000||seen.has(a.url))continue
   seen.add(a.url)
   const [topic,why]=eventInfo(a)
-  const key=a.kind==='Konkurrent'&&/nexteer/i.test(a.title)&&/heavy equipment|class 7|truck program/i.test(a.title)?'nx'+a.date.slice(0,7):a.kind==='Bransje'?'br'+topic:topic==='Finansiering'?'finance'+a.date.slice(0,7):a.url
+  const key=a.kind==='Konkurrent'&&/nexteer/i.test(a.title)&&/heavy equipment/i.test(a.title)&&/class 7|truck program/i.test(a.title)?'nx'+a.date.slice(0,7):a.kind==='Bransje'?'br'+topic:topic==='Finansiering'?'finance'+a.date.slice(0,7):a.url
   if(!groups.has(key))groups.set(key,{topic,why,items:[],priority:({Selskap:0,Short:0,Konkurrent:0,Medier:1,Bransje:2})[a.kind]??3})
   if(a.kind==='Selskap'){groups.get(key).priority=0;groups.get(key).items.splice(groups.get(key).items.filter(x=>x.kind==='Selskap').length,0,a)}else groups.get(key).items.push(a)
  }
@@ -360,7 +360,9 @@ function updateStatus(data){
  })
  const sites=Object.values(data.discovery||{})
  const summary=sites.length?'<p><b>Automatisk kildesøk</b> · '+sites.length+' utgivere registrert · '+sites.filter(x=>x.feed).length+' lesbare strømmer · '+Object.keys(s).filter(k=>k.startsWith('Direkte · ')).length+' med ferske treff · '+sites.filter(x=>x.fails).length+' i pause. Kun relevante overskrifter fra siste 32 dager tas med.</p>':''
- $('sources').innerHTML=summary+rows.join('')+'<p>ECB · USD/NOK '+fmt(s.Valuta?.rates?.['USD/NOK'],4)+' · PLN/NOK '+fmt(s.Valuta?.rates?.['PLN/NOK'],4)+'</p>'
+ const searches=Object.entries(data.searchLog||{}).sort((a,b)=>b[1].at.localeCompare(a[1].at))
+ const trail=searches.length?'<details><summary>Automatiske oppfølgingssøk</summary><p>Nye saker og temaer med få treff prioriteres. Antallet gjelder relevante treff fra de siste 30 dagene og kan inkludere tidligere omtalte saker.</p>'+searches.map(([k,v])=>'<div class="entry">'+esc(k)+' · '+esc(String(v.count))+' treff · '+esc(time(v.at))+'</div>').join('')+'</details>':''
+ $('sources').innerHTML=summary+trail+rows.join('')+'<p>ECB · USD/NOK '+fmt(s.Valuta?.rates?.['USD/NOK'],4)+' · PLN/NOK '+fmt(s.Valuta?.rates?.['PLN/NOK'],4)+'</p>'
  const notes=Object.entries(s).filter(([k,v])=>v.status==='limited').map(([k,v])=>k+' → '+v.provider)
  $('feednote').textContent=notes.length?'Midlertidig begrenset søk. '+notes.join(' · '):health.reserve.length?'Alternativt nyhetssøk aktivt for '+health.reserve.join(', '):''
 }
@@ -371,17 +373,33 @@ function quoteAge(at,now=Date.now()){
  if(weekend||minute<555||minute>=1020)return ' · sist registrert'
  return now-Date.parse(at)>3600000?' · eldre enn én time':''
 }
+const originalNexteer=$('nx').innerHTML.split('<div id="competitorupdates">')[0]
+function refreshHighlights(now=Date.now()){
+ const card=$('nx'),cutoff=Date.parse('2026-12-08T00:00:00+01:00')
+ const competitors=eventGroups(activity,720,now).filter(g=>g.items[0].kind==='Konkurrent')
+ const leads=competitors.map(g=>g.items[0]).filter(a=>!(/nexteer/i.test(a.title)&&/heavy equipment/i.test(a.title)&&/class 7|truck program/i.test(a.title)&&a.date.startsWith('2026-12')))
+ leads.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
+ const current=now>=cutoff&&now-cutoff<30*86400000
+ card.hidden=!current&&!leads.length
+ if(card.hidden){card.innerHTML='';return}
+ const top=leads[0],newer=top&&(!current||Date.parse(top.date)>cutoff)
+ const story=newer?'<small>KONKURRENTNYTT · '+esc(time(top.date))+'</small><h2>'+link(top.url,top.title)+'</h2><p>'+esc(eventInfo(top)[1])+' En konkurrentmelding sier i seg selv ingenting om KOAs ordreinngang.</p>':originalNexteer
+ const more=leads.slice(newer?1:0,4).map(a=>({...a,date:time(a.date)}))
+ card.innerHTML=story+(newer&&current?'<details><summary>Bakgrunn · Nexteer 8. desember</summary>'+originalNexteer+'</details>':'')+(more.length?'<h3>Andre aktuelle konkurrentsaker</h3>'+list(more):'')
+}
+function recentBrief(now=Date.now()){
+ const selected=eventGroups(activity,168,now).filter(g=>g.priority<2&&g.topic!=='Andre meldinger').slice(0,3)
+ return selected.length?'<h3>Viktige saker siste uke</h3>'+selected.map(g=>{
+ const a=g.items[0]
+ return '<div class="entry"><small>'+esc(a.kind)+' · '+esc(g.topic)+' · '+esc(new Date(a.date).toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo'}))+'</small><br>'+link(a.url,a.title)+'</div>'
+ }).join(''):''
+}
 function render(data){
 marketFeed(data.sources)
 marketQuote=data.sources['Euronext MiFID II']
-activity=data.events||[]
+activity=(data.events||[]).map(a=>a.kind==='Bransje'&&/\b(nexteer|schaeffler|zf|bosch)\b/i.test(a.title)&&/steer.by.wire|steering actuator/i.test(a.title)?{...a,kind:'Konkurrent'}:a)
 renderAwards(data)
-let leads=activity.filter(a=>a.kind==='Konkurrent'&&Date.now()-Date.parse(a.date)<30*86400000&&!(/nexteer/i.test(a.title)&&/heavy equipment|class 7|truck program/i.test(a.title)&&a.date.startsWith('2026-12')))
-$('competitorupdates').innerHTML=leads.length?'<h3>Andre aktuelle konkurrentsaker</h3>'+list(leads.slice(0,3)):''
-if(Date.now()>Date.parse('2027-01-07T00:00:00+01:00')){
- $('nx').classList.add('older')
- $('nx').innerHTML='<small>KONKURRENTNYTT · STYRING OG TUNGE KJØRETØY</small>'+(leads.length?list(leads.slice(0,3)):'<p>Ingen nye utvalgte konkurrentsaker siste 30 dager.</p>')+'<a href="#marked">Se bransjeoversikten ↓</a>'
-}
+refreshHighlights()
 activityView()
 $('eventstatus').textContent='Sist kontrollert '+time(data.attempt)+(['Selskap','Nyheter','Shortregister'].some(k=>data.sources[k]?.status!=='ok')?' · ufullstendig søk':'')
 showQuote()
@@ -395,7 +413,7 @@ $('fx').textContent='ECB · '+(fx.date||'—')+(stale(fx)?' · eldre':'')
 if(!$('f1').value)$('f1').value=rate||''
 calc()
 const get=k=>(s[k]?.status==='ok'?s[k].articles||[]:[]).filter(v=>v.title&&v.url)
-const direct=Object.keys(s).filter(k=>k.startsWith('Direkte · ')).flatMap(get)
+const direct=Object.keys(s).filter(k=>k.startsWith('Direkte · ')||k==='Oppfølging').flatMap(get)
 groups=[get('Selskap'),Array.from(new Map([...get('Nyheter'),...get('Garantier og rettstvister'),...direct].filter(v=>/kongsberg automotive|kongsbergautomotive/i.test(v.title)&&!/KOAO.ST|seasonal returns/i.test(v.title)).map(v=>[v.url,v])).values()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)),[...get('Bransjenyheter'),...direct.filter(a=>!/kongsberg\s*automotive/i.test(a.title))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))]
 if(!groups[1].length&&s.Nyheter?.status!=='ok')groups[1]=groups[0].map(a=>({...a,title:'Kongsberg Automotive · '+a.title}))
 if(!get('Garantier og rettstvister').length){
@@ -407,16 +425,17 @@ if(!get('Garantier og rettstvister').length){
 }
 feed()
 reportView(data)
-$('latest').innerHTML='Sist i selskapets arkiv'+list(groups[0].slice(0,1))
+$('latest').innerHTML=recentBrief()||('Sist i selskapets arkiv'+list(groups[0].slice(0,1)))
 $('topics').innerHTML=themes.map(([t,re,n],i)=>'<details><summary>'+t+'</summary><p>'+n+'</p>'+(i===0?link(s[t]?.url,'Produktside')+' · Siste tekstendring '+time(s[t]?.last_change):'')+list(groups.slice(0,2).flat().filter(a=>re.test(a.title)).slice(0,5))+'</details>').join('')
 
 }
 let lastSnapshot=null,lastRead=''
 async function start(){
 for(const url of ['https://raw.githubusercontent.com/borsradar/koa-investor-pro/main/data.json','./data.json']){
-try{let r=await fetch(url+'?slot='+Math.floor(Date.now()/300000),{cache:'no-store'});if(!r.ok)continue;let data=await r.json();if(!data.sources||!data.attempt)continue;if(!data.financials?.reports?.['2026Q3']&&url.startsWith('https:'))continue;if(lastRead&&data.attempt<=lastRead){if(lastSnapshot)updateStatus(lastSnapshot);return}lastSnapshot=data;render(data);lastRead=data.attempt;return}catch(e){console.warn(e)}}
+try{let r=await fetch(url+'?slot='+Math.floor(Date.now()/300000),{cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(12000):undefined});if(!r.ok)continue;let data=await r.json();if(!data.sources||!Number.isFinite(Date.parse(data.attempt))||Date.parse(data.attempt)>Date.now()+300000)continue;if(!Object.keys(data.financials?.reports||{}).length&&url.startsWith('https:'))continue;if(lastRead&&data.attempt<=lastRead){if(url.startsWith('https:')&&Date.now()-Date.parse(lastRead)>1800000)continue;if(lastSnapshot){updateStatus(lastSnapshot);showQuote();$('latest').innerHTML=recentBrief()||('Sist i selskapets arkiv'+list(groups[0].slice(0,1)))}return}render(data);lastSnapshot=data;lastRead=data.attempt;return}catch(e){console.warn(e)}}
 if(lastRead){$('stamp').className='warning';$('stamp').textContent='Ny sjekk feilet · sist hentet '+time(lastRead);return}
 render({sources:{}});$('stamp').textContent='Kun redaksjonelle data · nettverksfeil'
 }
-setInterval(()=>{if(!document.hidden){activityView();start()}},300000)
+setInterval(()=>{if(!document.hidden){activityView();refreshHighlights();start()}},300000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()})
 start()</script></html>
