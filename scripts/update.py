@@ -393,33 +393,50 @@ def exchange_update(previous):
     quote=previous.get('quote')
     local=asof.astimezone(OSLO)
     base={**previous,'url':EXCHANGE,'quote':quote}
+    expected=local.date()
+    if (local.hour,local.minute)<(9,15): expected-=datetime.timedelta(days=1)
+    while expected.weekday()>4: expected-=datetime.timedelta(days=1)
+    current_day=expected==local.date()
     if quote and previous.get('status')=='ok':
         day=datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()
-        expected=local.date()
-        if local.hour<9: expected-=datetime.timedelta(days=1)
-        while expected.weekday()>4: expected-=datetime.timedelta(days=1)
-        if day>=expected and (local.weekday()>4 or local.hour<9 or local.hour>=18): return base
+        if day>=expected and (not current_day or local.hour>=18): return base
     errors=[]
-    for span in ['CURRENT_TRADING_DAY','PREVIOUS_TRADING_DAY']:
-        if span=='PREVIOUS_TRADING_DAY' and quote and datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()==local.date(): break
+    windows=['CURRENT_TRADING_DAY','SINCE_PREVIOUS_TRADING_DAY','PREVIOUS_TRADING_DAY']
+    if not current_day: windows=['PREVIOUS_TRADING_DAY','SINCE_PREVIOUS_TRADING_DAY','CURRENT_TRADING_DAY']
+    for span in windows:
+        if span=='PREVIOUS_TRADING_DAY' and quote and datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()==local.date(): continue
         try:
             req=urllib.request.Request(EXCHANGE+'/download/EQUITIES/'+span+'/OSL',headers={'User-Agent':'Borsradar KOA delayed data/1.0'})
             with urllib.request.urlopen(req,timeout=70) as response:
-                fresh=trades(response.read(65000000),asof)
+                fresh=trades(response.read(110000000 if span=='SINCE_PREVIOUS_TRADING_DAY' else 65000000),asof)
             if quote and fresh['at']<quote['at']: raise ValueError('Eldre enn lagret handel')
             quote=fresh
-            today=datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()==local.date()
-            if not today and local.weekday()<5 and (local.hour,local.minute)>=(9,15):
-                return dict(url=EXCHANGE,quote=quote,updated=asof.isoformat(),status='limited',window=span,
+            day=datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()
+            if day<expected:
+                errors.append(span+': ingen nyere handel')
+                continue
+            result=dict(url=EXCHANGE,quote=quote,updated=asof.isoformat(),status='ok',window=span)
+            if span=='SINCE_PREVIOUS_TRADING_DAY':
+                result.update(provider='Euronext · fra forrige handelsdag',fallback=True)
+            return result
+        except Exception as e:
+            errors.append(span+': '+str(e)[:185])
+            if getattr(e,'code',None) in (403,429): break
+    if quote and any('ingen nyere handel' in e for e in errors):
+        return dict(url=EXCHANGE,quote=quote,updated=asof.isoformat(),status='limited',
                     provider='Sist bekreftede handel',note='Ingen nyere handel bekreftet')
-            if span=='PREVIOUS_TRADING_DAY':
-                return dict(url=EXCHANGE,quote=quote,updated=asof.isoformat(),status='ok',window=span,
-                    provider='Forrige handelsdag',fallback=True)
-            return dict(url=EXCHANGE,quote=quote,updated=asof.isoformat(),status='ok',window=span)
-        except Exception as e: errors.append(span+': '+str(e)[:185])
     return {**base,'status':'error','error':' / '.join(errors)}
 
 out["sources"]["Euronext MiFID II"]=exchange_update(old.get("sources",{}).get("Euronext MiFID II",{}))
+market=out['sources']['Euronext MiFID II']
+# Test the alternate file once outside market hours, without changing the published trade.
+if not market.get('probe') and clock.astimezone(OSLO).hour<9 and market.get('status')=='ok':
+    try:
+        req=urllib.request.Request(EXCHANGE+'/download/EQUITIES/SINCE_PREVIOUS_TRADING_DAY/OSL',headers={'User-Agent':'Borsradar KOA delayed data/1.0'})
+        with urllib.request.urlopen(req,timeout=70) as response:
+            comparison=trades(response.read(110000000),clock)
+        market['probe']=dict(at=now,ok=comparison['at']==market['quote']['at'] and comparison['price']==market['quote']['price'])
+    except Exception as error: market['probe']=dict(at=now,ok=False,reason=str(error)[:110])
 from email.utils import parsedate_to_datetime
 
 def news_archive(previous,current):
