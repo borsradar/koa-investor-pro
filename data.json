@@ -1,5 +1,5 @@
 {
-  "attempt": "2026-12-17T06:50:50.750081+00:00",
+  "attempt": "2026-12-17T06:52:04.801708+00:00",
   "sources": {
     "Nyheter": {
       "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22&hl=en&gl=GB&ceid=GB:en",
@@ -958,7 +958,7 @@
     "Børsmeldinger": {
       "url": "https://live.euronext.com/en/listview/company-press-release/59247",
       "status": "ok",
-      "updated": "2026-12-17T06:50:50.750081+00:00",
+      "updated": "2026-12-17T06:52:04.801708+00:00",
       "fingerprint": "96fd061e757ef1c5856d0c9625f50fd07cf81935f152e8822960250486869a6d",
       "changed": false,
       "last_change": null,
@@ -966,17 +966,18 @@
     },
     "Investor Relations": {
       "url": "https://www.kongsbergautomotive.com/investor-relations/",
-      "status": "ok",
+      "status": "error",
       "updated": "2026-12-17T06:50:50.750081+00:00",
       "fingerprint": "8817fabcd8a16c681d7d99774b08edbf226b8db6205a270e9175a32545bc01ec",
       "changed": false,
       "last_change": null,
-      "changes": []
+      "changes": [],
+      "error": "<urlopen error timed out>"
     },
     "Shortregister": {
       "url": "https://ssr.finanstilsynet.no/Home/Details/NO0003033102",
       "status": "ok",
-      "updated": "2026-12-17T06:50:50.750081+00:00",
+      "updated": "2026-12-17T06:52:04.801708+00:00",
       "total": 0.0,
       "rows": [
         [
@@ -1343,17 +1344,18 @@
     },
     "Steer By Wire": {
       "url": "https://www.kongsbergautomotive.com/products-services/commercial-vehicles/steer-by-wire/road-wheel-actuator-5000/",
-      "status": "ok",
+      "status": "error",
       "updated": "2026-12-17T06:50:50.750081+00:00",
       "fingerprint": "05d394b9e3d0f22b683ac57e70558c59619e27c399190b67da47cc521c29751f",
       "changed": false,
       "last_change": null,
-      "changes": []
+      "changes": [],
+      "error": "<urlopen error timed out>"
     },
     "Valuta": {
       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
       "status": "ok",
-      "updated": "2026-12-17T06:50:50.750081+00:00",
+      "updated": "2026-12-17T06:52:04.801708+00:00",
       "rates": {
         "EUR/NOK": 10.8365,
         "USD/NOK": 10.123785500747383,
@@ -1363,7 +1365,7 @@
     },
     "Selskap": {
       "url": "https://www.kongsbergautomotive.com/media-news/press-releases/",
-      "status": "ok",
+      "status": "error",
       "updated": "2026-12-17T06:50:50.750081+00:00",
       "articles": [
         {
@@ -1478,7 +1480,8 @@
           "title": "January 21, 2026 Invitation to Kongsberg Automotive's Q4 2025 Earnings Call",
           "url": "https://www.kongsbergautomotive.com/media-news/press-releases/2026/invitation-to-kongsberg-automotives-q4-2025-earnings-call/"
         }
-      ]
+      ],
+      "error": "<urlopen error timed out>"
     },
     "Rapporter": {
       "url": "https://www.kongsbergautomotive.com/media-news/press-releases/",
@@ -2082,42 +2085,20 @@
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-asa-annual-report-2025/": "2026-12-17",
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive--strong-earnings-momentum-and-cash-generation-in-a-stabilizing-market/": "2026-12-17"
     },
-    "attempt": "2026-12-17T06:50:50.750081+00:00"
+    "attempt": "2026-12-17T06:52:04.801708+00:00"
   },
   "discovery": {
-    "uk.finance.yahoo.com": {
-      "due": "2026-12-17T18:50:50.750081+00:00",
-      "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00",
-      "fails": 1
-    },
-    "app.dealroom.co": {
-      "due": "2026-12-17T18:50:50.750081+00:00",
-      "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00",
-      "fails": 1
-    },
-    "www.tradingview.com": {
-      "due": "2026-12-17T18:50:50.750081+00:00",
-      "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00",
-      "fails": 1
-    },
-    "www.marketscreener.com": {
-      "due": "2026-12-17T18:50:50.750081+00:00",
-      "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00",
-      "fails": 1
-    },
     "www.automotiveworld.com": {
-      "due": "",
+      "due": "2026-12-17T18:52:04.801708+00:00",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00",
+      "specialist": true,
+      "fails": 1
     },
     "www.reveliolabs.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "sg.finance.yahoo.com": {
       "due": "",
@@ -2127,67 +2108,95 @@
     "simplywall.st": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "ca.finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "www.jpmorgan.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "www.mayerbrown.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "www.consultancy.eu": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "news.cision.com": {
-      "due": "",
+      "due": "2026-12-17T18:52:04.801708+00:00",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00",
+      "specialist": true,
+      "fails": 1
     },
     "www.investing.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "themachinemaker.com": {
-      "due": "",
+      "due": "2026-12-17T18:52:04.801708+00:00",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00",
+      "fails": 1
     },
     "www.autonews.com": {
-      "due": "",
+      "due": "2026-12-17T18:52:04.801708+00:00",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00",
+      "fails": 1
     },
     "mexico-now.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "www.cbia.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
     },
     "www.barrons.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T06:50:50.750081+00:00"
+      "seen": "2026-12-17T06:52:04.801708+00:00"
+    },
+    "uk.finance.yahoo.com": {
+      "due": "2026-12-17T18:50:50.750081+00:00",
+      "rows": [],
+      "seen": "2026-12-17T06:52:04.801708+00:00",
+      "fails": 1
+    },
+    "app.dealroom.co": {
+      "due": "2026-12-17T18:50:50.750081+00:00",
+      "rows": [],
+      "seen": "2026-12-17T06:52:04.801708+00:00",
+      "fails": 1
+    },
+    "www.tradingview.com": {
+      "due": "2026-12-17T18:50:50.750081+00:00",
+      "rows": [],
+      "seen": "2026-12-17T06:52:04.801708+00:00",
+      "fails": 1
+    },
+    "www.marketscreener.com": {
+      "due": "2026-12-17T18:50:50.750081+00:00",
+      "rows": [],
+      "seen": "2026-12-17T06:52:04.801708+00:00",
+      "fails": 1
     }
   },
   "events": [
