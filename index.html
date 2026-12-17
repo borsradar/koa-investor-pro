@@ -5,56 +5,93 @@
 body{background:#f3f6fa;color:#132541;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1240px;padding:0 32px 30px}header{padding:21px 0;border-color:#dce4ed}header b{display:flex;gap:10px;align-items:center;font-size:19px;letter-spacing:-.6px}header svg{width:34px}header em{font:600 11px system-ui;letter-spacing:.6px;background:#dfebff;color:#2254bc;padding:4px 8px;border-radius:6px}#stamp:before{content:"";display:inline-block;width:7px;height:7px;background:#169b81;border-radius:50%;margin-right:7px}h1{margin:28px 0 16px;font-weight:750;letter-spacing:-.045em}h1 small{display:inline-block;letter-spacing:.5px;margin-left:8px;font-size:11px;padding:5px 9px;background:#e5ebf4;border-radius:5px;vertical-align:middle}nav{gap:26px;margin-bottom:24px}nav a{color:#455978;font-size:14px;font-weight:550}nav a:hover,a{color:#235bd4}p,small,label,th,footer{color:#536681}strong{color:#007963}section,article{background:white;border-color:#e0e6ef;border-radius:18px;box-shadow:0 4px 14px #15367205;padding:24px}article{font-weight:550;color:#546881;padding:19px;font-size:14px}article .big{font-size:30px;letter-spacing:-1px;color:#132541;margin:4px 0}h2{letter-spacing:-.6px}td,th,.entry,details{border-color:#e4eaf1}.entry a,summary{color:#1a395e}summary{font-weight:600;padding:15px 0}input,button{background:#f5f8fc;color:#162d4d;border-color:#dce5f0}button.active,button:hover{background:#255ce3;color:white}.warn{color:#a34608}
 .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin:16px 0}.hero section{margin:0}.hero svg{width:100%;display:block}.hero h2{margin:0}.hero .row{margin-bottom:20px}#brief{background:radial-gradient(ellipse at right top,#21478a,transparent 67%),#10274b;color:white;border:0;display:flex;flex-direction:column;justify-content:space-between;padding:27px}#brief h2{font-size:12px;letter-spacing:1.6px;color:#8ae5d7;text-transform:uppercase}#brief b{font-size:23px;line-height:1.2;letter-spacing:-.65px}#brief small{font-size:11px;color:#c4d8f8}#brief p{color:#dbe8fa;line-height:1.6}#latest{font-size:13px;color:#95caff}#latest .entry{border:0;padding:4px 0}#latest a{color:white}.pair{gap:16px}.bar{border-radius:8px}#regnskap{margin-top:0}#regnskap+section{margin-top:0}#metrics{display:flex;gap:3px}#metrics button{font-size:12px;padding:6px 9px}
 @media(max-width:950px){.hero{grid-template-columns:1fr}.pair{display:block}#regnskap+section{margin-top:14px}main{padding:0 16px 24px}nav{gap:14px}}
-@media(max-width:620px){main{padding:0 12px 20px}header{padding:13px 0}header b{font-size:17px}header small{font-size:11px}h1{margin:17px 0 10px;font-size:25px}h1 small{margin:5px 0}nav{gap:8px 15px;margin-bottom:15px}nav a{font-size:13px}article{padding:12px;font-size:12px}article .big{font-size:22px}article small{font-size:11px}section{padding:15px}#brief{padding:20px}.hero .row{margin-bottom:12px}.hero h2{font-size:17px}.hero svg{margin:8px 0}#brief b{font-size:21px}.hero{gap:12px}}#kurs{padding:15px 22px}#kurs details{margin-top:10px}#kurs summary{padding:9px 0 0;font-size:13px}#manual{margin:0 0 3px;width:165px}#kurs a{font-size:14px}#agenda span{text-align:right;flex:1}#kurs button:disabled{opacity:.55}#kurs code{overflow-wrap:anywhere}@media(max-width:620px){#kurs{padding:13px}#kurs>.row>div:nth-child(2){order:3}#manual{width:135px}} .marketgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}.track{background:#edf3fc;border-radius:8px;margin:6px 0 20px}.track div{height:14px;background:#3869df;border-radius:8px}.readout{padding:18px;background:#edf4ff;border-radius:14px}.readout p:last-child{margin-bottom:0}#marketfeed{max-height:350px;overflow:auto}#marked h3{margin:20px 0 8px}#marketbuttons{display:flex;flex-wrap:wrap;gap:6px}@media(max-width:820px){.marketgrid{grid-template-columns:1fr}#marked .scroll{margin-right:-10px}#marketbuttons button{font-size:13px}} #hendelser{border-top:4px solid #2662df}#hendelser h2{margin:2px 0 0}#hendelser .row small{color:#265cc5;font-size:11px;letter-spacing:1.4px;font-weight:700}#ranges{display:flex;gap:5px}#ranges button,#resetquote{font-size:13px;padding:8px 12px}#eventsummary{margin:14px 0;font-weight:600}#eventitems{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:400px;overflow:auto}#eventitems .event{background:#f3f7fe;border-radius:12px;padding:15px;min-width:0}#eventitems b{display:block;margin:6px 0}#eventitems b a{color:#152f58}#eventitems p{margin:4px 0;font-size:14px}#eventitems summary{padding:6px 0;font-size:13px}#eventstatus{display:block;margin-top:12px}#priceline{border-top:1px solid #dce5f0;margin:10px 0;padding-top:10px}#lastprice{color:#164ca7;font-size:34px}.terms{font-size:13px;color:#41536c;line-height:1.45}#disclaimer{font-size:12px;margin-top:4px}#asof{display:block;max-width:280px}@media(max-width:770px){#eventitems{grid-template-columns:1fr}#ranges button{padding:8px}#asof{max-width:175px}#kurs>.row>div:nth-child(2){width:100%}} #nx{padding:19px 22px;background:#fff6e4;border-left:4px solid #dc9623;border-radius:12px;margin:15px 0}#nx small{color:#8c5510;font-weight:bold}#nx h2{margin:6px 0}#nx p{margin:8px 0;color:#3d4553}#nx.older{background:#f4f7fc;border-color:#8298b7}#awardtop{margin:14px 0 0;padding:12px 16px;background:#e0ebff;border-radius:10px;font-weight:650}#awardtop a{color:#19489c}.awardgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin:18px 0}.awardrow{display:grid;grid-template-columns:72px 1fr 52px;gap:10px;align-items:center;margin:14px 0;font-size:14px}.awardrow b{text-align:right}.awardtrack{display:flex;height:17px;border-radius:5px;overflow:hidden;background:#ecf2fa}.awardtrack div:first-child,#kontrakter i{background:#285fdb}.awardtrack div:last-child,#kontrakter i.green{background:#118576}#kontrakter i{display:inline-block;width:10px;height:10px;border-radius:3px}#awardtabs button{padding:7px 11px;font-size:14px}#kontrakter .readout p{margin-top:10px}#kontrakter h2{margin:0}@media(max-width:780px){.awardgrid{display:block}.awardgrid .readout{margin-top:16px}#nx{padding:14px}#nx h2{font-size:18px}.awardrow{gap:4px;grid-template-columns:63px 1fr 45px}} #stamp{font-size:13px;color:#536681}#stamp.warning:before{background:#c66a14}#stamp.backup:before{background:#265fe6}#stamp.warning{color:#904209}#feednote{display:block;margin:6px 0}#stamp{overflow-wrap:anywhere}#desk{padding:0;overflow:hidden;border:1px solid #d9e2ee;border-radius:20px;background:white;box-shadow:0 6px 25px #19386508;margin:16px 0}
-#desk .cap{background:linear-gradient(110deg,#102441,#163b71);color:white;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-#desk .cap small{color:#b9d8ff;font-size:11px;font-weight:750;letter-spacing:1.5px}
-#desk h2{color:white;font-size:clamp(21px,3vw,29px);margin:4px 0 0;line-height:1.22}
-#desk .filters{display:flex;border-radius:12px;background:#071c3880;padding:4px;gap:2px}
-#desk button{color:#d0e4fc;background:none;box-shadow:none;padding:9px 12px;font-size:13px;border:0;border-radius:9px;white-space:nowrap;min-height:36px}
-#desk button[aria-pressed=true]{color:#123560;background:#fff}
-#desk button:disabled{opacity:.55;cursor:default}
-#desk .stats{display:grid;grid-template-columns:repeat(4,1fr);background:#f5f8fd;border-bottom:1px solid #e1e8f2}
-#desk .stats a{padding:14px 22px;color:#152e53;display:grid;gap:2px;border-right:1px solid #e1e8f2;text-decoration:none}
-#desk .stats b{font-size:22px;line-height:1.25;letter-spacing:-.6px}
-#desk .stats small,#desk .story small,#watch small{color:#556b88;font-size:12px}
-#desk .lanes{display:grid;grid-template-columns:1fr 1fr}
-#desk .lane{min-width:0;padding:20px 24px}
-#desk .lane+.lane{border-left:1px solid #e2e9f2}
-#desk .lane h3{margin:0;color:#174fb4;font-size:16px}
-#desk .lane+.lane h3{color:#087668}
-#desk .story{padding:14px 0;border-bottom:1px solid #e2e9f2;overflow-wrap:anywhere}
-#desk .story>a{display:block;color:#112842;font-size:17px;font-weight:720;line-height:1.35;margin:4px 0}
-#desk .story>a:hover{text-decoration:underline}
-#desk p{margin:6px 0;color:#4c617d;font-size:14px;line-height:1.5}
-#desk details{margin-top:10px;font-size:13px}
-#desk summary{cursor:pointer;color:#235ab6;font-weight:600}
-#watch{padding:12px 24px 16px;background:#f8fafc;border-top:1px solid #e2e9f2}
-#watch a{font-weight:650}
-#desk .story i{font-style:normal;background:#dcf7ec;color:#09634c;font-size:11px;border-radius:5px;padding:3px 6px;font-weight:700}
-#desk .issue{color:#914d08}
-@media(max-width:740px){#desk .cap{padding:16px;gap:14px}#desk .filters{width:100%}#desk button{padding:7px 3px;flex:1;font-size:12px}#desk .lanes{grid-template-columns:1fr}#desk .stats{grid-template-columns:1fr 1fr}#desk .stats a{padding:10px 14px;border-bottom:1px solid #e1e8f2}#desk .stats b{font-size:19px}#desk .lane{padding:15px 16px}#desk .lane+.lane{border-left:0;border-top:1px solid #e2e9f2}#watch{padding:12px 16px}#desk .story>a{font-size:16px}nav{flex-wrap:nowrap;overflow:auto;white-space:nowrap;padding:6px 0 10px}}
-</style><main>
-<header><b><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#235be0"/><path d="M7 25L15 16L20 20L29 9M21 9H29V17" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Børsradar <em>INVESTOR PRO</em></b><a href="#kilder" id="stamp">Kontrollerer kilder …</a></header>
-<h1>Kongsberg Automotive <small>KOA · OSLO BØRS</small></h1>
-<nav><a href="#desk">Oversikt</a><a href="#hendelser">Siste nytt</a><a href="#kontrakter">Kontrakter</a><a href="#kurs">Kurs</a><a href="#marked">Marked</a><a href="#finans">Finans og kalender</a><a href="#rapport">Rapportnytt</a><a href="#regnskap">Regnskap</a><a href="#radar">Radar</a><a href="#meldinger">Meldinger</a><a href="#analyse">Verdsettelse og utbytte</a><a href="#short">Short</a><a href="#eiere">Eiere</a><a href="#kilder">Kilder</a></nav>
-<section id="desk" aria-label="Aksjonæroversikt">
-<div class="cap"><div><small>AKSJONÆROVERSIKT　 /　 KOA</small><h2 id="deskHeading">Henter siste oppdatering …</h2></div>
-<div class="filters" id="deskRanges"><button data-h="0" disabled>Siden sist</button><button data-h="24">24 t</button><button data-h="168" aria-pressed="true">7 dager</button><button data-h="720">30 dager</button></div></div>
-<div class="stats" id="deskStats"></div>
-<div class="lanes"><div class="lane"><h3>Direkte om KOA</h3><div id="directNews"></div></div><div class="lane"><h3>Marked og konkurrenter</h3><div id="otherNews"></div></div></div>
-<div id="watch"></div></section>
-<section id="kurs"><div class="row"><div><small>KOA · NOK · EURONEXT OSLO</small><div class="big" id="lastprice">—</div><small id="asof">Henter forsinket kurs …</small></div><div style="display:grid;gap:4px"><a target="_blank" rel="noopener noreferrer" href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL">Euronext Oslo ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.tradingview.com/symbols/OSL-KOA/">KOA · 15 min forsinket hos TradingView ↗</a></div><div><input aria-label="Egen KOA-kurs" placeholder="Egen kurs i NOK" id="manual" inputmode="decimal"><a href="#analyse">Se verdsettelse ↓</a></div></div>
-<div class="row" id="priceline"><small id="exchangeprice"></small><button id="resetquote">Bruk børskurs</button></div>
-<div class="terms"><a href="https://marketdata.euronext.com/data-reporting-service/trades-file" target="_blank" rel="noopener noreferrer">Euronext · MiFID II ↗</a> · Minst 15 minutter forsinket. Sist registrerte handel i filen kan avvike fra offisiell sluttkurs.<div id="disclaimer"></div></div>
-<details><summary>Koble til egen kursfil</summary><p>Har du en dataleverandør som oppdaterer en lokal CSV-fil? Velg filen i Chrome eller Edge på datamaskin. Siden leser siste rad hvert 15. sekund mens fanen er aktiv. Bare kursen fra din fil brukes her og i kalkulatoren. Filen blir på maskinen din. Du må koble til på nytt ved omlasting.</p>
-<p>Format per linje med tidspunkt og tidssone, symbol og NOK-kurs, for eksempel <code>2026-12-16T15:35:00+01:00;KOA;2,50</code>. Eksempelet er fiktivt. Forsinkelse avhenger av kilden.</p>
-<button id="connect">Velg CSV-fil</button> <button id="disconnect" disabled>Koble fra</button><p id="connection" role="status"></p></details></section>
-<div class="grid"><article id="salesbox">Inntekter · Q3 26<div class="big">185,2 <small>MEUR</small></div><strong>+13,7 %</strong> <small>mot Q3 25</small></article><article id="ebitbox">EBIT · Q3 26<div class="big">9,0 <small>MEUR</small></div><strong>4,8 %</strong> <small>rapportert margin</small></article><article>Offentlig short<div class="big" id="pct">—</div><a href="#short">Se posisjoner ↓</a></article><article>EUR / NOK<div class="big" id="eur">—</div><small id="fx">ECB</small></article></div>
-<div id="awardtop"></div><div class="hero"><section><div class="row"><h2>Kvartalsutvikling</h2><div id="metrics"><button class="active">EBIT</button><button>Margin</button><button>ROCE</button></div></div><div id="plot"></div><small id="legend"></small></section><section id="brief"><div class="row"><h2>Investorbrief</h2><small>Redaksjonell vurdering · 16.12.2026</small></div>
-<b>Bedre drift, men svakere kontantstrøm i tredje kvartal</b>
-<p>EBIT økte med 4,1 mill. euro fra året før. Netto kontantstrøm falt samtidig fra 6,6 til 2,2 mill. euro. Se særlig etter kontantutbetalinger knyttet til garantier og kostnadene ved omstillingen i Frankrike i neste rapport.</p>
-<div id="latest"></div></section></div>
-<aside id="nx"><small>KONKURRENTNYTT　 /　 8. DESEMBER 2026</small><h2>Nexteer starter produksjon for autonom tungtransport</h2><p>Nexteers første program for lastebiler i klasse 7 og 8 er i produksjon. En redundant styreaktuator gjør det mulig å automatisere styringen og beholde hydraulikken. Nexteer har også vunnet et program for autonomt tungt utstyr.</p><p><b>Hvorfor det betyr noe for KOA</b>　Produsenter kan automatisere deler av styringen uten å bytte hele systemet. Meldingen bekrefter verken full Steer By Wire eller at KOA har mistet en ordre.</p><a href="https://www.nexteer.com/release/nexteer-enters-new-autonomous-mobility-markets-with-class-7-8-production-launch-and-heavy-equipment-program-award/">Les Nexteers melding ↗</a><div id="competitorupdates"></div></aside><section id="hendelser"><div class="row"><div><small>AKSJONÆROVERSIKT</small><h2>Dette bør du få med deg</h2></div><div id="ranges"><button>24 timer</button><button class="active">7 dager</button><button>30 dager</button></div></div><div id="eventsummary"></div><div id="eventitems" aria-live="polite"></div><small id="eventstatus"></small><small>Automatisk utvalg fra selskapet, shortregisteret og nyhetskilder. Meldinger uten klokkeslett regnes fra midnatt norsk tid. Shortendringer dateres når de oppdages.</small></section><section id="kontrakter"><div class="row"><h2>Kontrakter per kvartal</h2><div id="awardtabs"><button class="active">Samlet</button> <button>DCS</button> <button>FCS</button></div></div>
+@media(max-width:620px){main{padding:0 12px 20px}header{padding:13px 0}header b{font-size:17px}header small{font-size:11px}h1{margin:17px 0 10px;font-size:25px}h1 small{margin:5px 0}nav{gap:8px 15px;margin-bottom:15px}nav a{font-size:13px}article{padding:12px;font-size:12px}article .big{font-size:22px}article small{font-size:11px}section{padding:15px}#brief{padding:20px}.hero .row{margin-bottom:12px}.hero h2{font-size:17px}.hero svg{margin:8px 0}#brief b{font-size:21px}.hero{gap:12px}}#kurs{padding:15px 22px}#kurs details{margin-top:10px}#kurs summary{padding:9px 0 0;font-size:13px}#manual{margin:0 0 3px;width:165px}#kurs a{font-size:14px}#agenda span{text-align:right;flex:1}#kurs button:disabled{opacity:.55}#kurs code{overflow-wrap:anywhere}@media(max-width:620px){#kurs{padding:13px}#kurs>.row>div:nth-child(2){order:3}#manual{width:135px}} .marketgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}.track{background:#edf3fc;border-radius:8px;margin:6px 0 20px}.track div{height:14px;background:#3869df;border-radius:8px}.readout{padding:18px;background:#edf4ff;border-radius:14px}.readout p:last-child{margin-bottom:0}#marketfeed{max-height:350px;overflow:auto}#marked h3{margin:20px 0 8px}#marketbuttons{display:flex;flex-wrap:wrap;gap:6px}@media(max-width:820px){.marketgrid{grid-template-columns:1fr}#marked .scroll{margin-right:-10px}#marketbuttons button{font-size:13px}} #hendelser{border-top:4px solid #2662df}#hendelser h2{margin:2px 0 0}#hendelser .row small{color:#265cc5;font-size:11px;letter-spacing:1.4px;font-weight:700}#ranges{display:flex;gap:5px}#ranges button,#resetquote{font-size:13px;padding:8px 12px}#eventsummary{margin:14px 0;font-weight:600}#eventitems{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-height:400px;overflow:auto}#eventitems .event{background:#f3f7fe;border-radius:12px;padding:15px;min-width:0}#eventitems b{display:block;margin:6px 0}#eventitems b a{color:#152f58}#eventitems p{margin:4px 0;font-size:14px}#eventitems summary{padding:6px 0;font-size:13px}#eventstatus{display:block;margin-top:12px}#priceline{border-top:1px solid #dce5f0;margin:10px 0;padding-top:10px}#lastprice{color:#164ca7;font-size:34px}.terms{font-size:13px;color:#41536c;line-height:1.45}#disclaimer{font-size:12px;margin-top:4px}#asof{display:block;max-width:280px}@media(max-width:770px){#eventitems{grid-template-columns:1fr}#ranges button{padding:8px}#asof{max-width:175px}#kurs>.row>div:nth-child(2){width:100%}} #nx{padding:19px 22px;background:#fff6e4;border-left:4px solid #dc9623;border-radius:12px;margin:15px 0}#nx small{color:#8c5510;font-weight:bold}#nx h2{margin:6px 0}#nx p{margin:8px 0;color:#3d4553}#nx.older{background:#f4f7fc;border-color:#8298b7}#awardtop{margin:14px 0 0;padding:12px 16px;background:#e0ebff;border-radius:10px;font-weight:650}#awardtop a{color:#19489c}.awardgrid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;margin:18px 0}.awardrow{display:grid;grid-template-columns:72px 1fr 52px;gap:10px;align-items:center;margin:14px 0;font-size:14px}.awardrow b{text-align:right}.awardtrack{display:flex;height:17px;border-radius:5px;overflow:hidden;background:#ecf2fa}.awardtrack div:first-child,#kontrakter i{background:#285fdb}.awardtrack div:last-child,#kontrakter i.green{background:#118576}#kontrakter i{display:inline-block;width:10px;height:10px;border-radius:3px}#awardtabs button{padding:7px 11px;font-size:14px}#kontrakter .readout p{margin-top:10px}#kontrakter h2{margin:0}@media(max-width:780px){.awardgrid{display:block}.awardgrid .readout{margin-top:16px}#nx{padding:14px}#nx h2{font-size:18px}.awardrow{gap:4px;grid-template-columns:63px 1fr 45px}} #stamp{font-size:13px;color:#536681}#stamp.warning:before{background:#c66a14}#stamp.backup:before{background:#265fe6}#stamp.warning{color:#904209}#feednote{display:block;margin:6px 0}#stamp{overflow-wrap:anywhere}:root{--ink:#122d38;--mint:#007663;--rule:#dee6e6;--pale:#f2f6f6}
+body{background:var(--pale);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:auto;max-width:1440px;padding:0 clamp(22px,3vw,50px) 28px;margin:0 auto 0 max(208px,calc(50% - 560px))}
+a,summary,.entry a{color:#006c61}a:hover{text-decoration:underline}
+section,article,#nx{border-radius:14px;box-shadow:none;border-color:var(--rule)}
+button.active,button:hover{background:var(--mint)}
+#rail{position:fixed;inset:0 auto 0 0;background:#0c2832;color:#fff;width:208px;display:flex;flex-direction:column;z-index:4;padding:28px 14px 16px;overflow:auto}
+#brand{font-size:21px;letter-spacing:-.9px;font-weight:750;display:flex;align-items:center;gap:10px;color:white;margin:0 9px 38px}
+#brand svg{width:32px;flex:none}
+#rail nav{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:0}
+#rail nav a{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:9px;color:#bed0d4;letter-spacing:0;font-size:14px;white-space:nowrap}
+#rail nav a:hover{background:#1b3a44;text-decoration:none}
+#rail nav a[aria-current]{background:#17474a;color:#80f1ce}
+#rail nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#rail .railend{margin-top:auto;color:#9cb8bc;letter-spacing:2px;font-weight:650;font-size:10px;padding:24px 12px}
+#mast{display:flex;justify-content:space-between;align-items:center;padding:21px 0;border:0;gap:12px}
+#mast b{color:#4a6770;font-size:13px;letter-spacing:0}
+#stamp{font-size:12px}
+#titlebar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:6px 0 24px}
+#titlebar h1{font-size:clamp(26px,3vw,40px);margin:0;line-height:1.16}
+#titlebar small{display:block;font-size:13px;margin-top:6px;color:#527079}
+#ticker{display:block;text-align:right;flex:none;color:var(--ink)}
+#ticker b{font-size:32px;line-height:1.1;letter-spacing:-1px}
+#ticker em{font-size:13px;font-style:normal;color:#506872}
+#desk{border:0;border-radius:0;background:transparent;box-shadow:none;margin:0;overflow:visible}
+#desk .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:none;border:0}
+#desk .stats a{background:#fff;border:1px solid var(--rule);border-radius:14px;display:block;padding:16px;position:relative;min-width:0}
+#desk .stats a:hover{border-color:#7cb7b2}
+#desk .stats small{display:block;font-size:12px;font-weight:550;color:#4b666f}
+#desk .stats b{display:block;font-size:clamp(20px,1.8vw,28px);margin:7px 0;letter-spacing:-.9px;color:var(--ink)}
+#desk .stats svg{width:32%;max-width:80px;position:absolute;right:12px;top:36px}
+#desk .stats .gain{color:#007764}
+#desk .stats .loss{color:#ad462b}
+#periodLabel{font-size:12px;color:#627a83;margin:0 0 8px;display:flex;justify-content:space-between}
+#work{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(280px,1fr);gap:18px;margin:20px 0}
+#stream,#focus,#agendaMini{background:white;border-radius:15px;border:1px solid var(--rule);min-width:0;padding:21px}
+#stream{align-self:start}
+#desk h2{font-size:20px;line-height:1.25;color:var(--ink);letter-spacing:-.6px;margin:0}
+#desk .filters{display:flex;gap:2px;padding:3px;background:#edf2f2;width:fit-content;border-radius:9px}
+#desk button{color:#4a666f;min-height:32px;padding:6px 10px;font-size:12px;flex:none;border-radius:7px}
+#desk button[aria-pressed=true]{background:white;color:#075b50;box-shadow:0 1px 4px #13373417}
+#desk .streamtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#channels{display:flex;gap:20px;margin-top:14px;border-bottom:1px solid var(--rule)}
+#desk #channels button{padding:10px 0;font-size:13px;box-shadow:none;background:none;border-radius:0;border-bottom:2px solid transparent}
+#desk #channels button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#desk .story{padding:20px 0;border-color:var(--rule)}
+#desk .story:last-child{border:0;padding-bottom:0}
+#desk .story>a{font-size:18px;letter-spacing:-.4px;line-height:1.3;margin:10px 0 6px;color:#122d38}
+#desk .story:first-child>a{font-size:clamp(21px,1.9vw,26px);letter-spacing:-.65px}
+#desk .story small{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#687984;font-size:12px}
+#desk .story small span{border-radius:5px;background:#ddf4ec;color:#006452;padding:3px 7px;font-weight:650}
+#desk .story.indirect small span{background:#e9eefa;color:#405894}
+#desk .story p{color:#405b64;line-height:1.55;font-size:14px}
+#desk .story summary,#desk summary{padding:3px 0;font-weight:550;color:#40606b;font-size:13px}
+#desk details{margin:9px 0 0;border:none}
+#focus{background:linear-gradient(135deg,#092a35,#11434a);color:#fff;border:0}
+#focus .eyebrow,#agendaMini .eyebrow{font-size:11px;letter-spacing:1.5px;font-weight:700;color:#84e3c7}
+#desk #focus h2{color:white;font-size:23px;margin:13px 0}
+#desk #focus p{color:#d2e2e6}
+#focus a{color:#8ef3d5;font-size:13px;display:block;margin-top:16px;font-weight:600}
+#focus .split{display:flex;justify-content:space-between;gap:6px;font-size:13px;padding:9px 0;border-top:1px solid #ffffff25}
+#agendaMini{margin-top:16px}
+#agendaMini a{padding:13px 0;display:block;border-bottom:1px solid var(--rule);font-weight:600;color:#163844;font-size:14px}
+#agendaMini a:last-child{border:0;padding-bottom:0}
+#agendaMini small{display:block;font-weight:400;font-size:12px;color:#526e79;margin-top:3px}
+#desk #watch{border-radius:9px;background:none;padding:10px 0 0;border:0}
+#desk #watch small{font-size:12px}
+#desk .rest summary{padding:10px;text-align:center;background:#edf5f3;border-radius:8px;color:var(--mint)}
+[hidden],main [hidden]{display:none!important}
+.page{min-width:0}
+.page>section:first-child{margin-top:0}
+#brief a{color:#acf4ed}
+#brief small{color:#c5e4f2}
+#rail nav a:last-child{margin-top:18px}
+@media(max-width:1150px){#desk .stats svg{display:none}#work{grid-template-columns:minmax(0,1.5fr) minmax(255px,1fr)}}
+@media(max-width:980px){main{margin:0 auto;padding:0 16px 24px}#rail{position:static;width:auto;margin:0 -16px;overflow:visible;padding:14px 16px 0}#brand{margin:0 0 10px;font-size:18px}#brand svg{width:25px}#rail nav{max-width:100%;flex-direction:row;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;gap:0}#rail nav a,#rail nav a:last-child{font-size:13px;margin:0;border-radius:0;padding:11px 12px}#rail nav a[aria-current]{box-shadow:inset 0 -3px #75edc9}#rail nav svg,.railend,#mast b{display:none}#mast{padding:12px 0}#titlebar{margin:5px 0 16px}#work{gap:12px}}
+@media(max-width:760px){#desk .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#desk .stats a{padding:12px}#desk .stats b{margin:5px 0;font-size:22px}#work{display:block;margin:12px 0}#stream,#focus,#agendaMini{padding:16px}#focus{margin-top:12px}#titlebar{align-items:flex-start;flex-direction:column;gap:12px}#ticker{text-align:left;display:flex;align-items:center;flex-wrap:wrap;gap:7px;flex:none}#ticker b{font-size:24px}#ticker small{font-size:11px;margin:0}#titlebar h1{font-size:26px}#desk .filters{width:100%}#desk button{flex:1;padding:6px 3px}#channels{gap:7px}#desk #channels button{font-size:12px}#periodLabel{font-size:11px}#desk .story:first-child>a{font-size:20px}#desk .story>a{font-size:17px}#desk .stats small{font-size:11px}#desk .story{padding:16px 0}#desk .story small{gap:5px}#desk .stats a{overflow-wrap:anywhere}#stamp{font-size:11px}}
+</style><main><div id="rail"><a href="#home" id="brand"><svg viewBox="0 0 36 36" fill="none" stroke="#5ce2ba" stroke-width="2.6"><circle cx="18" cy="18" r="15"/><circle cx="18" cy="18" r="8" stroke-opacity=".6"/><path d="M18 18 31 5"/><circle cx="18" cy="18" r="2" fill="#5ce2ba"/></svg>Børsradar</a><nav><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter og radar</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><a href="#industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Marked</a><a href="#stock"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17l6-6 4 3 7-8M15 6h6v6"/></svg>Aksjen</a><a href="#value"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/></svg>Verdsettelse</a><a href="#data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12l3 3 5-6"/></svg>Kilder</a></nav><div class="railend">INVESTOR PRO</div></div>
+<header id="mast"><b>KOA　 /　 Oslo Børs</b><a href="#kilder" id="stamp">Kontrollerer kilder …</a></header>
+<div id="titlebar"><div><h1>Kongsberg Automotive</h1><small id="dayline"></small></div><a id="ticker" href="#kurs">Henter kurs …</a></div>
+<div class="page" id="home"><section id="desk" aria-label="Aksjonæroversikt">
+<div id="periodLabel"></div><div class="stats" id="deskStats"></div>
+<div id="work"><div id="stream"><div class="streamtop"><h2 id="deskHeading">Siste nytt</h2><div class="filters" id="deskRanges"><button data-h="0" disabled>Siden sist</button><button data-h="24">24 t</button><button data-h="168" aria-pressed="true">7 dager</button><button data-h="720">30 dager</button></div></div>
+<div id="channels"></div><div id="feedStream"></div><div id="watch"></div></div><div><div id="focus"></div><div id="agendaMini"></div></div></div></section></div><div hidden class="page" id="news"><section id="hendelser"><div class="row"><div><small>AKSJONÆROVERSIKT</small><h2>Dette bør du få med deg</h2></div><div id="ranges"><button>24 timer</button><button class="active">7 dager</button><button>30 dager</button></div></div><div id="eventsummary"></div><div id="eventitems" aria-live="polite"></div><small id="eventstatus"></small><small>Automatisk utvalg fra selskapet, shortregisteret og nyhetskilder. Meldinger uten klokkeslett regnes fra midnatt norsk tid. Shortendringer dateres når de oppdages.</small></section><div class="pair"><section id="radar"><h2>Investorens radar</h2><p>Vurderinger per 16.12.2026. Åpne temaene for kontrollpunkter og relaterte treff.</p><div id="topics"></div></section>
+<section id="meldinger"><h2>Børsmeldinger og nyheter</h2><p><a href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL/company-information">Alle meldinger hos Euronext ↗</a></p>
+<div id="tabs"><button class="active">Selskap</button> <button>Nyheter</button> <button>Bransje</button></div><input id="search" type="search" placeholder="Søk i overskrifter" aria-label="Søk i overskrifter"><small id="feednote"></small><div id="feed">Henter …</div></section></div>
+</div><div hidden class="page" id="business"><section id="kontrakter"><div class="row"><h2>Kontrakter per kvartal</h2><div id="awardtabs"><button class="active">Samlet</button> <button>DCS</button> <button>FCS</button></div></div>
 <p>Forventet omsetning over hele kontraktsperioden i mill. euro. Tallene inkluderer forlengelser. De viser verken årlig omsetning, ren nyvekst eller ordrereserve.</p>
 <div id="awardwarn" class="warn"></div><div class="awardgrid"><div><div id="awardchart"></div><small><i></i> Drive Control Systems　<i class="green"></i> Flow Control Systems</small></div><div class="readout" id="awardread" aria-live="polite"></div></div>
 <div id="awardtable" class="scroll"></div>
@@ -67,10 +104,19 @@ body{background:#f3f6fa;color:#132541;font-family:-apple-system,BlinkMacSystemFo
 <tr><td>Kjølevæskeslanger</td><td>Autonomt kjøretøy</td><td>Ny</td><td>24</td></tr>
 <tr><td>ABC-koblinger</td><td>Mellomtung lastebil</td><td>Ny</td><td>20</td></tr>
 <tr><td>Girvelger</td><td>Personbil</td><td>Forlengelse</td><td>15</td></tr></table></div>
-<p>Av disse er 44 mill. euro nye avtaler og 49 mill. forlengelser. Fordelingen for de resterende 49 mill. fremgår ikke av utvalget. Avtalen på 24 mill. gjelder kjølesystemet i et autonomt kjøretøy, og gir ingen bekreftelse på en styringskontrakt.</p><a href="https://storage.mfn.se/a1265111-e50a-41fe-92e1-3d7f1dd24f41/koa-q3-2026-ec-presentation.pdf#page=9">KOAs presentasjon, side 9 ↗</a></details></section><section id="rapport"><h2>Hva har endret seg?</h2><p id="reportstatus">Henter rapportstatus …</p><div id="deltas" class="scroll"></div><p id="signals"></p><details><summary>Garantier, kontrakter og andre endringer i rapporten</summary><p>Tekstsøk i alle PDF-sider sammenlignet med forrige kvartal. Endret ordlyd kan skyldes nye datoer eller tall. Manglende treff betyr ikke at en sak er avsluttet. Åpne sidene for å kontrollere sammenhengen.</p><div id="findings"></div></details></section><div class="pair"><section id="regnskap"><h2>Regnskap · mill. euro</h2><div class="scroll" id="accounts"></div><p>Siste 12 måneder er siste hele år pluss årets tall hittil minus samme periode i fjor. Marginer beregnet fra avrundede tall.</p>
+<p>Av disse er 44 mill. euro nye avtaler og 49 mill. forlengelser. Fordelingen for de resterende 49 mill. fremgår ikke av utvalget. Avtalen på 24 mill. gjelder kjølesystemet i et autonomt kjøretøy, og gir ingen bekreftelse på en styringskontrakt.</p><a href="https://storage.mfn.se/a1265111-e50a-41fe-92e1-3d7f1dd24f41/koa-q3-2026-ec-presentation.pdf#page=9">KOAs presentasjon, side 9 ↗</a></details></section></div><div hidden class="page" id="results"><div class="grid"><article id="salesbox">Inntekter · Q3 26<div class="big">185,2 <small>MEUR</small></div><strong>+13,7 %</strong> <small>mot Q3 25</small></article><article id="ebitbox">EBIT · Q3 26<div class="big">9,0 <small>MEUR</small></div><strong>4,8 %</strong> <small>rapportert margin</small></article><article>Offentlig short<div class="big" id="pct">—</div><a href="#short">Se posisjoner ↓</a></article><article>EUR / NOK<div class="big" id="eur">—</div><small id="fx">ECB</small></article></div>
+<div hidden id="awardtop"></div><div class="hero"><section><div class="row"><h2>Kvartalsutvikling</h2><div id="metrics"><button class="active">EBIT</button><button>Margin</button><button>ROCE</button></div></div><div id="plot"></div><small id="legend"></small></section><section id="brief"><div class="row"><h2>Investorbrief</h2><small>Redaksjonell vurdering · 16.12.2026</small></div>
+<b>Bedre drift, men svakere kontantstrøm i tredje kvartal</b>
+<p>EBIT økte med 4,1 mill. euro fra året før. Netto kontantstrøm falt samtidig fra 6,6 til 2,2 mill. euro. Se særlig etter kontantutbetalinger knyttet til garantier og kostnadene ved omstillingen i Frankrike i neste rapport.</p>
+<div id="latest"></div></section></div>
+<section id="rapport"><h2>Hva har endret seg?</h2><p id="reportstatus">Henter rapportstatus …</p><div id="deltas" class="scroll"></div><p id="signals"></p><details><summary>Garantier, kontrakter og andre endringer i rapporten</summary><p>Tekstsøk i alle PDF-sider sammenlignet med forrige kvartal. Endret ordlyd kan skyldes nye datoer eller tall. Manglende treff betyr ikke at en sak er avsluttet. Åpne sidene for å kontrollere sammenhengen.</p><div id="findings"></div></details></section><div class="pair"><section id="regnskap"><h2>Regnskap · mill. euro</h2><div class="scroll" id="accounts"></div><p>Siste 12 måneder er siste hele år pluss årets tall hittil minus samme periode i fjor. Marginer beregnet fra avrundede tall.</p>
 <div id="archive"><a href="https://www.kongsbergautomotive.com/globalassets/investor-relations/financial-reports/financial-reports-2025/koa_q4-2025_report.pdf#page=6">Q4 2025 ↗</a>　<a href="https://storage.mfn.se/ddfb7c59-9cbe-4a0b-84c2-8235f96c3172/koa-q3-2026-report.pdf">Q3 2026 ↗</a></div></section>
 <section><h2 id="bartitle">Utvikling januar–september</h2><div id="bars"></div><small>Hvert nøkkeltall har egen skala. Blå viser fjoråret, grønn viser rapportåret. Negative verdier vises i rødt.</small></section></div>
-<section id="marked"><div class="row"><h2>Marked og konkurrenter</h2><small>Analyse · 16.12.2026</small></div>
+<div class="pair" id="finans"><section><h2>Gjeld og kontantstrøm</h2><div class="scroll" id="cash"></div><div id="cashnote"><p>Kontantstrømmen fra drift falt med 8,6 mill. euro fra Q3 i fjor. Høyere aktivitet bandt mer arbeidskapital. Netto rentebærende gjeld var samtidig 16 mill. euro lavere enn året før.</p><small>Mill. euro med mindre annet er oppgitt · Q3 2026, s. 4 og 7</small></div></section>
+<section><h2>Finanskalender 2027</h2><div id="agenda"></div><p><a href="https://www.mfn.se/ob/a/kongsberg-automotive/koa-financial-calendar-11b45418">Selskapets kalender ↗</a></p><small>Datoer meldt 19.10.2026. Endringer kan forekomme.</small></section></div>
+<div class="pair"><section><h2>Hvor kom veksten fra?</h2><p>Omsetningsendring fra Q3 2025 til Q3 2026 i mill. euro</p><div id="segment"></div><p>Tunge kjøretøy i Nord-Amerika sto alene for 15,8 mill. euro av konsernets samlede vekst på 22,3 mill. euro. Personbiler trakk i motsatt retning.</p><small>Q3 2026, s. 5 · Avrunding gir et avvik på 0,1 mill. euro.</small></section>
+<section><h2>Ny finansiering</h2><strong>3,5 mill. euro i anslått årlig rentebesparelse</strong><p>KOA har signert en femårig avtale med DNB og Danske Bank om 100 mill. euro i lån og 75 mill. i trekkramme. Planlagt gjennomføring 29.12.2026. Innløsningspremien på obligasjonen er 3,7 mill. euro.</p>
+<details><summary>Lånevilkår og utbytterom</summary><p>Årlige avdrag er 10 mill. euro. Likviditeten må være minst 25 mill. euro inkludert tilgjengelig, ubrukt trekkramme. Maksimal netto gjeld/EBITDA starter på 3,75 og faller i trinn til 3,00 fra Q4 2028.</p><p>Styrets mål om sikkerhetsmargin etter utbytte kommer i tillegg. Rapportert gjeldsgrad kan ha en annen definisjon enn bankenes beregning.</p></details><a href="https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-signs-new-five-year-bank-financing-with-dnb-and-danske-bank-improving-credit-terms/">Finansieringsmelding 10.12.26 ↗</a></section></div></div><div hidden class="page" id="industry"><aside id="nx"><small>KONKURRENTNYTT　 /　 8. DESEMBER 2026</small><h2>Nexteer starter produksjon for autonom tungtransport</h2><p>Nexteers første program for lastebiler i klasse 7 og 8 er i produksjon. En redundant styreaktuator gjør det mulig å automatisere styringen og beholde hydraulikken. Nexteer har også vunnet et program for autonomt tungt utstyr.</p><p><b>Hvorfor det betyr noe for KOA</b>　Produsenter kan automatisere deler av styringen uten å bytte hele systemet. Meldingen bekrefter verken full Steer By Wire eller at KOA har mistet en ordre.</p><a href="https://www.nexteer.com/release/nexteer-enters-new-autonomous-mobility-markets-with-class-7-8-production-launch-and-heavy-equipment-program-award/">Les Nexteers melding ↗</a><div id="competitorupdates"></div></aside><section id="marked"><div class="row"><h2>Marked og konkurrenter</h2><small>Analyse · 16.12.2026</small></div>
 <div class="marketgrid"><div><h3>Nord-Amerika · tunge lastebiler</h3><p>Nettoordre for Class 8, antall kjøretøy</p>
 <div class="row">Oktober 2026 <b>13 755 · −44 %</b></div><div class="track"><div style="width:24.09%"></div></div>
 <div class="row">November 2026¹ <b>57 100 · +192 %</b></div><div class="track"><div style="width:100%;background:#138576"></div></div>
@@ -86,23 +132,22 @@ body{background:#f3f6fa;color:#132541;font-family:-apple-system,BlinkMacSystemFo
 <tr><td><a href="https://www.nexteer.com/release/nexteer-reports-record-first-half-2026-results/" target="_blank" rel="noopener noreferrer">Nexteer · konsern ↗</a></td><td>H1 2026</td><td>Omsetning i USD</td><td>+4 %</td></tr></tbody></table></div>
 <p>KOAs omsetning fra tunge kjøretøy vokste fra 305,9 til 329,1 mill. euro på ni måneder. Det er 1,8 prosentpoeng høyere vekst enn hos Knorr-Bremses nyttekjøretøydivisjon. Ulik produktmiks, valuta og ettermarked gjør at tallene alene ikke viser hvem som vinner markedsandeler.</p>
 <div class="readout"><b>Steer By Wire · Nexteer</b><p><a href="https://www.nexteer.com/release/nexteer-reports-record-first-half-2026-results/" target="_blank" rel="noopener noreferrer">Nexteer ↗</a> rapporterte sine to første produksjonsstarter i Kina og Mexico i første halvår. For KOA er neste konkrete signal en navngitt plattform, produksjonskontrakt eller bekreftet seriestart. Bruksområde og kjøretøyklasse må sammenlignes før man kan trekke konklusjoner om konkurransen.</p></div>
-<h3>Bransjenyheter</h3><div id="marketbuttons"><button class="active">Lastebilmarked</button> <button>Leverandører</button></div><p id="marketdate"></p><div id="marketfeed"></div></section><div class="pair" id="finans"><section><h2>Gjeld og kontantstrøm</h2><div class="scroll" id="cash"></div><div id="cashnote"><p>Kontantstrømmen fra drift falt med 8,6 mill. euro fra Q3 i fjor. Høyere aktivitet bandt mer arbeidskapital. Netto rentebærende gjeld var samtidig 16 mill. euro lavere enn året før.</p><small>Mill. euro med mindre annet er oppgitt · Q3 2026, s. 4 og 7</small></div></section>
-<section><h2>Finanskalender 2027</h2><div id="agenda"></div><p><a href="https://www.mfn.se/ob/a/kongsberg-automotive/koa-financial-calendar-11b45418">Selskapets kalender ↗</a></p><small>Datoer meldt 19.10.2026. Endringer kan forekomme.</small></section></div>
-<div class="pair"><section><h2>Hvor kom veksten fra?</h2><p>Omsetningsendring fra Q3 2025 til Q3 2026 i mill. euro</p><div id="segment"></div><p>Tunge kjøretøy i Nord-Amerika sto alene for 15,8 mill. euro av konsernets samlede vekst på 22,3 mill. euro. Personbiler trakk i motsatt retning.</p><small>Q3 2026, s. 5 · Avrunding gir et avvik på 0,1 mill. euro.</small></section>
-<section><h2>Ny finansiering</h2><strong>3,5 mill. euro i anslått årlig rentebesparelse</strong><p>KOA har signert en femårig avtale med DNB og Danske Bank om 100 mill. euro i lån og 75 mill. i trekkramme. Planlagt gjennomføring 29.12.2026. Innløsningspremien på obligasjonen er 3,7 mill. euro.</p>
-<details><summary>Lånevilkår og utbytterom</summary><p>Årlige avdrag er 10 mill. euro. Likviditeten må være minst 25 mill. euro inkludert tilgjengelig, ubrukt trekkramme. Maksimal netto gjeld/EBITDA starter på 3,75 og faller i trinn til 3,00 fra Q4 2028.</p><p>Styrets mål om sikkerhetsmargin etter utbytte kommer i tillegg. Rapportert gjeldsgrad kan ha en annen definisjon enn bankenes beregning.</p></details><a href="https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-signs-new-five-year-bank-financing-with-dnb-and-danske-bank-improving-credit-terms/">Finansieringsmelding 10.12.26 ↗</a></section></div><div class="pair"><section id="radar"><h2>Investorens radar</h2><p>Vurderinger per 16.12.2026. Åpne temaene for kontrollpunkter og relaterte treff.</p><div id="topics"></div></section>
-<section id="meldinger"><h2>Børsmeldinger og nyheter</h2><p><a href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL/company-information">Alle meldinger hos Euronext ↗</a></p>
-<div id="tabs"><button class="active">Selskap</button> <button>Nyheter</button> <button>Bransje</button></div><input id="search" type="search" placeholder="Søk i overskrifter" aria-label="Søk i overskrifter"><small id="feednote"></small><div id="feed">Henter …</div></section></div>
-<section id="analyse"><div class="row"><h2>Verdsettelse og utbytte</h2><a href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL">Finn kurs på Euronext ↗</a></div>
+<h3>Bransjenyheter</h3><div id="marketbuttons"><button class="active">Lastebilmarked</button> <button>Leverandører</button></div><p id="marketdate"></p><div id="marketfeed"></div></section></div><div hidden class="page" id="stock"><section id="kurs"><div class="row"><div><small>KOA · NOK · EURONEXT OSLO</small><div class="big" id="lastprice">—</div><small id="asof">Henter forsinket kurs …</small></div><div style="display:grid;gap:4px"><a target="_blank" rel="noopener noreferrer" href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL">Euronext Oslo ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.tradingview.com/symbols/OSL-KOA/">KOA · 15 min forsinket hos TradingView ↗</a></div><div><input aria-label="Egen KOA-kurs" placeholder="Egen kurs i NOK" id="manual" inputmode="decimal"><a href="#analyse">Se verdsettelse ↓</a></div></div>
+<div class="row" id="priceline"><small id="exchangeprice"></small><button id="resetquote">Bruk børskurs</button></div>
+<div class="terms"><a href="https://marketdata.euronext.com/data-reporting-service/trades-file" target="_blank" rel="noopener noreferrer">Euronext · MiFID II ↗</a> · Minst 15 minutter forsinket. Sist registrerte handel i filen kan avvike fra offisiell sluttkurs.<div id="disclaimer"></div></div>
+<details><summary>Koble til egen kursfil</summary><p>Har du en dataleverandør som oppdaterer en lokal CSV-fil? Velg filen i Chrome eller Edge på datamaskin. Siden leser siste rad hvert 15. sekund mens fanen er aktiv. Bare kursen fra din fil brukes her og i kalkulatoren. Filen blir på maskinen din. Du må koble til på nytt ved omlasting.</p>
+<p>Format per linje med tidspunkt og tidssone, symbol og NOK-kurs, for eksempel <code>2026-12-16T15:35:00+01:00;KOA;2,50</code>. Eksempelet er fiktivt. Forsinkelse avhenger av kilden.</p>
+<button id="connect">Velg CSV-fil</button> <button id="disconnect" disabled>Koble fra</button><p id="connection" role="status"></p></details></section>
+<section id="short"><div class="row"><h2>Offentlig short · posisjonshistorikk</h2><a href="https://ssr.finanstilsynet.no/Home/Details/NO0003033102">Finanstilsynet ↗</a></div><p>Registeret viser posisjoner fra 0,5 %. Summen kan derfor være null selv om aksjer er shortet. Under terskelen er eksakt størrelse ukjent.</p><div class="scroll" id="shortlist"></div></section>
+<section id="eiere"><h2>Aksjonærhistorikk · utvalgte kontoer</h2><div class="scroll" id="holders"></div><p>Forvalterkontoer kan representere flere eiere. Endringer i registrert beholdning sier ikke hvem som har handlet.</p>
+<a href="https://www.kongsbergautomotive.com/globalassets/investor-relations/debt-financing-document/kongsberg-automotive-asa---registration-document---13-december-2024.pdf#page=26">Registreringsdokument 2024 ↗</a>　<a href="https://storage.mfn.se/a/kongsberg-automotive/3b2399b4-eae2-428f-90d1-40fe279108c4/pdf.pdf#page=142">Årsrapport 2025, note 18 ↗</a></section>
+</div><div hidden class="page" id="value"><section id="analyse"><div class="row"><h2>Verdsettelse og utbytte</h2><a href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL">Finn kurs på Euronext ↗</a></div>
 <p>Prøv egne forutsetninger. Startverdiene bruker siste tolv måneders resultat, netto rentebærende gjeld fra siste viste kvartal og aksjetall ved utgangen av 2025. Ingen prognose.</p>
 <p id="modelperiod"></p><div class="grid" id="fields"></div><div id="result" aria-live="polite"></div>
 <p><a href="https://www.kongsbergautomotive.com/globalassets/company/corporate-governance/dividend-policy-for-kongsberg-automotive-asa_2026.pdf#page=1">Utbyttepolitikk 21.10.26 ↗</a> · Langsiktig mål om inntil 50 % av årsresultatet over en konjunktursyklus. Styret skal normalt ha minst 30 % margin til lånevilkårene etter utbetaling. Likviditet, investeringer og generalforsamlingens godkjenning avgjør.</p>
 <small>Markedsverdi og utbytte bruker utstedte aksjer fratrukket egne aksjer. EV inkluderer netto rentebærende gjeld. P/E bygger på valgt årsresultat, EV/EBIT på siste tolv måneder. Før skatt for aksjonæren.</small></section>
-<section id="short"><div class="row"><h2>Offentlig short · posisjonshistorikk</h2><a href="https://ssr.finanstilsynet.no/Home/Details/NO0003033102">Finanstilsynet ↗</a></div><p>Registeret viser posisjoner fra 0,5 %. Summen kan derfor være null selv om aksjer er shortet. Under terskelen er eksakt størrelse ukjent.</p><div class="scroll" id="shortlist"></div></section>
-<section id="eiere"><h2>Aksjonærhistorikk · utvalgte kontoer</h2><div class="scroll" id="holders"></div><p>Forvalterkontoer kan representere flere eiere. Endringer i registrert beholdning sier ikke hvem som har handlet.</p>
-<a href="https://www.kongsbergautomotive.com/globalassets/investor-relations/debt-financing-document/kongsberg-automotive-asa---registration-document---13-december-2024.pdf#page=26">Registreringsdokument 2024 ↗</a>　<a href="https://storage.mfn.se/a/kongsberg-automotive/3b2399b4-eae2-428f-90d1-40fe279108c4/pdf.pdf#page=142">Årsrapport 2025, note 18 ↗</a></section>
-<section id="kilder"><h2>Kildestatus</h2><p>Planlagt kildekontroll hvert 15. minutt kl. 06.00–22.00 norsk tid, alle dager. GitHub kan forsinke kjøringer. Temasøk kjøres normalt én gang i timen. Ved kapasitetsgrenser tar søket pause og prøver en reservekilde. Rapportnoter dekker ikke nye rettssaker mellom rapportene. En åpen, aktiv fane ser etter nye data hvert femte minutt. Tidene viser siste vellykkede henting i norsk tid. Rapporttall og investorbrief oppdateres ved gjenkjent kvartalsrapport. Eierhistorikk, bransjetall og daterte vurderinger oppdateres redaksjonelt. Nyhetstreff er automatiske og kan være irrelevante.</p><div id="sources"></div></section>
-<footer>Uavhengig analyse · Ingen investeringsanbefaling · KOA / NO0003033102</footer></main><script>const $=id=>document.getElementById(id), fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('nb-NO',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
+</div><div hidden class="page" id="data"><section id="kilder"><h2>Kildestatus</h2><p>Planlagt kildekontroll hvert 15. minutt kl. 06.00–22.00 norsk tid, alle dager. GitHub kan forsinke kjøringer. Temasøk kjøres normalt én gang i timen. Ved kapasitetsgrenser tar søket pause og prøver en reservekilde. Rapportnoter dekker ikke nye rettssaker mellom rapportene. En åpen, aktiv fane ser etter nye data hvert femte minutt. Tidene viser siste vellykkede henting i norsk tid. Rapporttall og investorbrief oppdateres ved gjenkjent kvartalsrapport. Eierhistorikk, bransjetall og daterte vurderinger oppdateres redaksjonelt. Nyhetstreff er automatiske og kan være irrelevante.</p><div id="sources"></div></section>
+</div><footer>Uavhengig analyse · Ingen investeringsanbefaling · KOA / NO0003033102</footer></main><script>const $=id=>document.getElementById(id), fmt=(n,d=1)=>Number.isFinite(n)?n.toLocaleString('nb-NO',{minimumFractionDigits:d,maximumFractionDigits:d}):'—'
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const link=(u,t)=>/^https:\/\//i.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>':esc(t)
 const table=(heads,rows)=>'<table>'+[heads,...rows].map((r,i)=>'<tr>'+r.map(v=>i?'<td>'+esc(v)+'</td>':'<th>'+esc(v)+'</th>').join('')+'</tr>').join('')+'</table>'
@@ -477,7 +522,7 @@ function deskKey(a){
  if(/class 8/i.test(t)&&/orders?/i.test(t))return 'class8'+a.date.slice(0,7)
  if(/nexteer/.test(t)&&/heavy equipment/.test(t)&&/class 7|truck program/.test(t))return 'nx'+a.date.slice(0,7)
  if(/bond redemption|exercise of call option/.test(t))return 'bond'+a.date.slice(0,7)
- if(/bank financ|bank facilit/.test(t))return 'bank'+a.date.slice(0,7)
+ if(/bank financ|bank facilit|refinances with €175|3.5m annual interest/.test(t))return 'bank'+a.date.slice(0,7)
  return t.replace(/ - [^-]+$/,'').replace(/[^a-z0-9æøå]/g,'')||a.url
 }
 function deskRows(items,hours,since,now){
@@ -495,6 +540,12 @@ function deskRows(items,hours,since,now){
   else g.items.push(a)
   g.fresh=g.fresh||fresh
  }
+ for(const g of groups.values()){
+  const head=g.items[0]
+  if(head.kind!=='Medier'||!/^bank|^bond/.test(deskKey(head)))continue
+  const issuer=items.find(x=>x.kind==='Selskap'&&deskKey(x)===deskKey(head)&&Math.abs(Date.parse(x.date)-Date.parse(head.date))<5*86400000)
+  if(issuer&&!g.items.some(x=>x.url===issuer.url))g.items.push(issuer)
+ }
  return [...groups.values()].sort((a,b)=>Number(b.fresh)-Number(a.fresh)||Date.parse(b.items[0].date)-Date.parse(a.items[0].date))
 }
 function story(g){
@@ -508,24 +559,79 @@ function story(g){
  else if(!g.direct&&a.kind==='Bransje'&&!/steer.by.wire|road wheel actuator/i.test(t)){topic='Bil og tungtransport';why='Endret produksjon hos bilprodusenter kan påvirke etterspørselen etter komponenter. Effekten for KOA er ukjent.'}
  else if(a.kind==='Konkurrent'){why='Følg teknologi, kjøretøyklasse og seriestart. Dette dokumenterer ingen endring i KOAs kontrakter.'}
  const date=a.day?new Date(a.date).toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo'}):time(a.date)
- const meta=[a.kind,a.publisher,topic==='Andre meldinger'?'':topic,date].filter(Boolean).join(' · ')
- return '<div class="story">'+(g.fresh?'<i>Nytt siden sist</i> ':'')+'<small>'+esc(meta)+'</small>'+link(a.url,heading)+(why?'<p>'+esc(why)+'</p>':'')+(g.items.length>1?'<details><summary>'+ (g.items.length-1)+' andre treff om temaet</summary>'+list(g.items.slice(1).map(x=>({...x,date:time(x.date)})))+'</details>':'')+'</div>'
+ const bank=g.items.find(x=>x.kind==='Selskap'&&x.url.includes('/2026/')&&/signs new five-year bank financing/i.test(x.title))
+ if(bank){heading='KOA inngår femårig bankavtale med DNB og Danske Bank';why='Rammen er 175 mill. euro. KOA anslår en årlig rentebesparelse på 3,5 mill. euro ved gjeldsnivået da avtalen ble inngått.'}
+ const meta=(bank&&bank!==a?['Selskap · '+new Date(bank.date).toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo'}),'Ny omtale '+date]:[a.publisher||a.kind,date]).filter(Boolean).join(' · ')
+ if(/class 8/i.test(t)&&/record/i.test(t)&&/orders/i.test(t)&&/supply chain/i.test(t))heading='Rekordordre på tunge lastebiler setter leverandørene på prøve'
+ if(/nexteer/i.test(t)&&/heavy equipment/i.test(t)&&/class 7/i.test(t))heading='Nexteer starter produksjon for autonom tungtransport'
+ if(/conditional bond redemption/i.test(t))heading='KOA varsler betinget innløsning av obligasjonslån'
+ return '<div class="story '+(g.direct?'':'indirect')+'"><small><span>'+esc(topic==='Andre meldinger'?(g.direct?'KOA':'Marked'):topic)+'</span>'+(g.fresh?'<i>Nyoppdaget</i> ':'')+esc(meta)+'</small>'+link(bank?.url||a.url,heading)+(why?'<p>'+esc(why)+'</p>':'')+(g.items.length>1?'<details><summary>'+ (g.items.length-1)+' andre treff om temaet</summary>'+list(g.items.filter(x=>x!==(bank||a)).map(x=>({...x,date:time(x.date)})))+'</details>':'')+'</div>'
 }
+let channel='all'
+function pageView(scroll=false){
+ const target=$(location.hash.slice(1)),pane=target?.closest('.page')||$('home')
+ for(const el of document.querySelectorAll('.page'))el.hidden=el!==pane
+ for(const a of document.querySelectorAll('#rail nav a')){
+  if(a.hash==='#'+pane.id){a.setAttribute('aria-current','page');a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-12}
+  else a.removeAttribute('aria-current')
+ }
+ if(scroll){
+  if(target&&target!==pane&&target!==$('desk')&&target.closest('.page'))target.scrollIntoView({block:'start'})
+  else window.scrollTo(0,0)
+ }
+}
+window.addEventListener('hashchange',()=>pageView(true))
+pageView()
+function trend(data,name){
+ if(data.length<2||!data.every(Number.isFinite))return ''
+ const lo=Math.min(...data,0),hi=Math.max(...data,0),y=v=>3+32*(hi-v)/(hi-lo||1)
+ return '<svg viewBox="0 0 80 40" role="img" aria-label="'+esc(name)+' per kvartal · '+data.map(x=>fmt(x)).join(' / ')+'">'+data.map((v,i)=>'<rect width="12" rx="2" x="'+(6+i*18)+'" y="'+Math.min(y(v),y(0))+'" height="'+Math.max(1,Math.abs(y(v)-y(0)))+'" fill="'+(i===data.length-1?'#09816e':'#c3e0dc')+'"/>').join('')+'</svg>'
+}
+function overviewNumbers(s,f,k,r,q,ss){
+ const keys=Object.keys(f).sort().slice(-4)
+ const last=k?periodName(k):'Ingen rapport'
+ const prev=k?+k.slice(0,4)-1:''
+ $('periodLabel').innerHTML='<b>'+last+' · konsernet</b><span>Mot samme kvartal '+prev+'</span>'
+ const val=(key,i=0)=>r?.values?.[key]?.[i]
+ const earnings=val('margin'),flow=val('ocf'),cashDiff=flow-val('ocf',1),marginDiff=earnings-val('margin',1)
+ function metric(name,key,unit,to){
+  const v=val(key),prior=val(key,1),diff=v-prior,rel=key==='revenue'
+  const caption=Number.isFinite(diff)&&(!rel||prior>0)?signed(rel?100*diff/prior:diff)+(rel?' %':key==='margin'?' prosentpoeng':' mill. €'):'—'
+  return '<a href="#'+to+'"><small>'+name+' ↗</small><b>'+fmt(v)+unit+'</b>'+trend(keys.map(x=>f[x].values?.[key]?.[0]),name)+'<small class="'+(diff>0?'gain':diff<0?'loss':'')+'">'+caption+'</small></a>'
+ }
+ const award=r?.awards?.total,oldAward=f[prev+'Q'+k?.at(-1)]?.awards?.total??(k==='2026Q3'?33.8:null)
+ $('deskStats').innerHTML=metric('Omsetning','revenue',' mill. €','regnskap')+metric('EBIT-margin','margin',' %','rapport')+metric('Kontantstrøm fra drift','ocf',' mill. €','finans')+'<a href="#kontrakter"><small>Kontrakter ↗</small><b>'+fmt(award)+' mill. €</b>'+trend(keys.map(x=>f[x].awards?.total),'Kontrakter')+'<small class="'+(award>oldAward?'gain':'')+'">'+(oldAward>0&&Number.isFinite(award)?signed((award/oldAward-1)*100)+' %':'—')+'</small></a>'
+ $('ticker').innerHTML=q?.quote?'<b>'+fmt(q.quote.price,3)+'</b> <em>NOK ↗</em><small>'+time(q.quote.at)+(q.status==='ok'?' · forsinket':' · eldre kurs')+'</small>':'Åpne kurs ↗'
+ const change=(v,up,down,same)=>v>.049?up:v<-.049?down:same
+ const storyTitle=change(marginDiff,'Bedre margin','Lavere margin','Stabil margin')+', '+change(cashDiff,'sterkere','svakere','stabil')+' kontantstrøm'
+ $('focus').innerHTML='<div class="eyebrow">INVESTORBRIEF　 /　 '+last+'</div>'+(Number.isFinite(marginDiff+cashDiff)?'<h2>'+storyTitle+'</h2><p>Driftsmarginen gikk fra '+fmt(val('margin',1))+' til '+fmt(earnings)+' %. Kontantstrømmen fra drift gikk fra '+fmt(val('ocf',1))+' til '+fmt(flow)+' mill. euro.</p><div class="split">EBIT <b>'+fmt(val('ebit'))+' mill. €</b></div><div class="split">Netto rentebærende gjeld <b>'+fmt(val('debt'))+' mill. €</b></div>':'<p>Mangler sammenlignbare tall.</p>')+'<a href="#rapport">Se rapport og risikofaktorer →</a>'
+ const next=$('agenda').querySelector('strong')?.closest('.row')
+ $('agendaMini').innerHTML='<h2>Følg med på</h2>'+(next?'<a href="#agenda">'+esc(next.querySelector('span').textContent.replace('Neste · ',''))+'<small>'+esc(next.querySelector('b').textContent)+'.2027 · Finanskalender →</small></a>':'')+'<a href="#short">Offentlig short　'+fmt(ss?.total,2)+' %<small>'+(ss?.status==='ok'?'Kontrollert ':'Eldre tall · ')+time(ss?.updated)+'</small></a><a href="#kontrakter">Kontrakter fordelt på segmenter<small>DCS '+fmt(r?.awards?.dcs)+' · FCS '+fmt(r?.awards?.fcs)+' mill. €</small></a><a href="#radar">Steer By Wire og garantier<small>Kontrollpunkter og kilder →</small></a>'
+}
+function stream(rows,now){
+ const opts=[['all','Alle'],['koa','KOA'],['market','Bransje']]
+ const allowed=(g,id)=>id==='all'||(id==='koa')===g.direct
+ const priority=g=>{
+  const a=g.items[0],origin=['Selskap','Short','Rapport'].includes(a.kind)
+  return (g.fresh?100:0)+(now-Date.parse(a.date)<86400000?40:0)+(origin?25:g.direct?12:a.kind==='Konkurrent'?8:0)
+ }
+ const chosen=rows.filter(g=>allowed(g,channel)).sort((a,b)=>priority(b)-priority(a))
+ $('channels').innerHTML=opts.map(([id,label])=>'<button data-mode="'+id+'" aria-pressed="'+(id===channel)+'">'+label+'　'+rows.filter(g=>allowed(g,id)).length+'</button>').join('')
+ for(const btn of $('channels').children)btn.onclick=()=>{channel=btn.dataset.mode;stream(rows,now)}
+ $('deskHeading').textContent='Siste nytt'
+ const root=$('feedStream'),opened=root.querySelector('.rest')?.open
+ root.innerHTML=chosen.length?chosen.slice(0,5).map(story).join('')+(chosen.length>5?'<details class="rest" '+(opened?'open':'')+'><summary>Vis '+(chosen.length-5)+' flere saker</summary>'+chosen.slice(5).map(story).join('')+'</details>':''):'<p>Ingen treff for dette utvalget. Se andre perioder eller sjekk kildestatus.</p>'
+}
+
 function drawDesk(data,now=Date.now()){
  if(!data?.attempt)return
  deskData=data
  const rows=deskRows(activity,deskPeriod,baseline,now)
  const s=data.sources,health=sourceHealth(s,data.attempt,now)
  const q=s['Euronext MiFID II'],ss=s.Shortregister,f=data.financials?.reports||{},k=Object.keys(f).sort().at(-1),r=f[k]
- const stat=(name,value,sub,to)=>'<a href="#'+to+'"><small>'+esc(name)+' ↘</small><b>'+esc(value)+'</b><small>'+esc(sub)+'</small></a>'
- const label=k?periodName(k):'Ikke tilgjengelig'
- $('deskStats').innerHTML=stat('KOA · NOK',fmt(q?.quote?.price,3),q?.quote?time(q.quote.at)+(q.status==='ok'?' · forsinket':' · eldre kurs'):'Mangler kurs','kurs')+stat('Offentlig short',Number.isFinite(ss?.total)?fmt(ss.total,2)+' %':'—',ss?.status==='ok'?'Sjekket '+time(ss.updated):'Ubekreftet','short')+stat('EBIT-margin',r?.values?.margin?fmt(r.values.margin[0])+' %':'—',label,'rapport')+stat('Kontrakter',r?.awards?fmt(r.awards.total)+' MEUR':'—',label,'kontrakter')
- $('deskHeading').textContent=rows.length?(rows.length===1?'Én sak å følge':rows.length+' saker å følge'):'Ingen nye treff i utvalget'
- for(const direct of [true,false]){
-  const gs=rows.filter(x=>x.direct===direct),el=$(direct?'directNews':'otherNews')
-  const open=el.querySelector('details.rest')?.open
-  el.innerHTML=gs.slice(0,2).map(story).join('')+(gs.length>2?'<details class="rest" '+(open?'open':'')+'><summary>Vis '+(gs.length-2)+' flere</summary>'+gs.slice(2).map(story).join('')+'</details>':'')||'<p>Ingen treff i perioden fra kontrollerte kilder.</p>'
- }
+ $('dayline').textContent=new Date(now).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Oslo'})
+ overviewNumbers(s,f,k,r,q,ss)
+ stream(rows,now)
  const n=deskRows(activity,0,baseline,now).length
  for(const btn of $('deskRanges').children){
   const h=Number(btn.dataset.h)
@@ -562,6 +668,7 @@ async function start(){
   if(!data)throw Error('Ingen gyldig kopi')
   if(!lastSnapshot||Date.parse(data.attempt)>Date.parse(lastRead)){
    render(data)
+   if(!lastSnapshot&&location.hash)pageView(true)
    lastSnapshot=data
    lastRead=data.attempt
   }else{
