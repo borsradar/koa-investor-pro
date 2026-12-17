@@ -294,6 +294,7 @@ def news_sources(prior):
             continue
         term=urllib.parse.parse_qs(urllib.parse.urlsplit(sources[name]).query)['q'][0]
         term=re.sub(r' when:\d+d','',term)
+        term={'Styring':'Nexteer steer by wire','Lastebilmarked':'Class 8 truck orders','Leverandører':'automotive suppliers steering Nexteer OR Schaeffler OR Bosch'}.get(name,term)
         backup='https://www.bing.com/news/search?'+urlencode({'q':term,'format':'rss','setlang':'en-US'})
         notes=[]
         for provider,url in [('Google News',sources[name]),('Bing News',backup)]:
@@ -406,6 +407,31 @@ def expand(prior,current):
     if empty is not None:
         scan[topic]=dict(at=now,count=len(empty['articles']))
     current['sources']['Utvidet søk']=empty or dict(url=choices['Google News'],status='error',articles=[],error=topic+' · søket er midlertidig utilgjengelig',nextCheck=(clock+datetime.timedelta(minutes=30)).isoformat())
+
+def cross_check(previous,current):
+    active=current['sources']
+    patterns={'Lastebilmarked':r'class [78]|daimler truck|volvo trucks|volvo group|traton|scania|paccar|iveco|heavy.truck',
+              'Styring':r'steer.by.wire|steering actuator|road wheel actuator|redundant steering|nexteer',
+              'Leverandører':r'nexteer|schaeffler|knorr.bremse|\bzf\b|bosch mobility',
+              'Bransjenyheter':r'steer.by.wire|automotive supplier|steering actuator'}
+    pool=[(a,v['updated']) for k,v in active.items() if k!='Selskap' and v.get('status')=='ok' and v.get('updated') for a in v.get('articles',[])]
+    for name,pattern in patterns.items():
+        source=active.get(name,{})
+        if source.get('status')!='error':continue
+        rows={}
+        for a,check in pool:
+            try:
+                if not re.search(pattern,a['title'],re.I) or not a['url'].startswith('https://'): continue
+                date=parsedate_to_datetime(a['date'])
+                if clock-datetime.timedelta(days=30)<=date<=clock: rows[a['url']]=(a,date,check)
+            except (KeyError,TypeError,ValueError,OverflowError):continue
+        if rows:
+            source.update(status='limited',provider='Andre temasøk og nyhetsstrømmer',updated=max(t[2] for t in rows.values()),
+                          articles=[t[0] for t in sorted(rows.values(),key=lambda t:t[1],reverse=True)[:20]])
+        else:
+            saved=[a for a in previous.get('events',[]) if a.get('kind') in ('Bransje','Konkurrent') and re.search(pattern,a['title'],re.I) and a['date']>=(clock-datetime.timedelta(days=30)).isoformat()]
+            if saved:
+                source.update(status='limited',provider='Kun tidligere registrerte saker',articles=[dict(title=a['title'],url=a['url'],date=format_datetime(datetime.datetime.fromisoformat(a['date']))) for a in saved[:12]])
 
 def local_backup(data):
     src=data['sources']
@@ -639,5 +665,6 @@ follow(old,out)
 expand(old,out)
 discover(old,out)
 out['events']=news_archive(old,out)
+cross_check(old,out)
 
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
