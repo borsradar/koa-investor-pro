@@ -14,6 +14,18 @@ let tests=[]
 function check(ok){tests.push(!!ok)}
 drawDesk(data)
 check($('deskStats').children.length===4)
+check($('focus').innerText.includes('Investorbrief'.toUpperCase()))
+check($('home').hidden===false)
+$('channels').children[1].click()
+check(!document.querySelector('#feedStream .indirect'))
+$('channels').children[0].click()
+for(const a of document.querySelectorAll('#rail nav a')){
+ history.replaceState(null,'',a.hash)
+ pageView()
+ check(!document.querySelector(a.hash).hidden && document.querySelectorAll('.page:not([hidden])').length===1)
+}
+history.replaceState(null,'','#home')
+pageView()
 check($('desk').scrollWidth<=$('desk').clientWidth+1)
 $('deskRanges').children[1].click()
 check(deskPeriod===24)
