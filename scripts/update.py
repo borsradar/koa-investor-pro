@@ -38,8 +38,105 @@ def releases(page):
     if not items: raise ValueError("Mangler meldingslenker")
     return [{"title":v,"url":k} for k,v in list(items.items())[:30]]
 
+from email.utils import parsedate_to_datetime
+from urllib.error import HTTPError
+clock=datetime.datetime.fromisoformat(now)
+feed_names=['Nyheter','Garantier og rettstvister','Styring','Lastebilmarked','Leverandører','Bransjenyheter']
+def rss_read(url,source):
+    req=urllib.request.Request(url,headers={'User-Agent':'Borsradar KOA RSS/1.1'})
+    with urllib.request.urlopen(req,timeout=12) as res:
+        channel=ET.fromstring(res.read(4000000)).find('channel')
+    if channel is None: raise ValueError('Ugyldig RSS')
+    rows=[]
+    for x in channel.findall('item'):
+        title=(x.findtext('title') or '').strip()
+        href=x.findtext('link') or ''
+        try:
+            pub=parsedate_to_datetime(x.findtext('pubDate') or '')
+            if not pub.tzinfo or pub>clock+datetime.timedelta(minutes=5): continue
+            parts=urllib.parse.urlsplit(href)
+            if parts.hostname in ('www.bing.com','bing.com'):
+                href=urllib.parse.parse_qs(parts.query).get('url',[href])[0]
+                parts=urllib.parse.urlsplit(href)
+            if not title or parts.scheme!='https' or not parts.hostname: continue
+        except (ValueError,TypeError,OverflowError): continue
+        if source in feed_names[:2] and not re.search(r'kongsberg\s*automotive|\bKOA01\b',title,re.I): continue
+        if source==feed_names[1] and not re.search(r'warrant(?:ies|y)|recall|lawsuit|litigation|dispute|court|garanti|rettssak',title,re.I): continue
+        rows.append(dict(title=title[:320],url=href,date=x.findtext('pubDate')))
+        if len(rows)>=40: break
+    if not rows and (len(channel.findall('item')) or source!=feed_names[1]):
+        raise ValueError('Ingen relevante RSS-treff')
+    if not rows and not channel.findtext('title'): raise ValueError('Tom kanal')
+    return rows
+
+def pause_until(error,failures):
+    minutes=min(360,30*2**min(failures-1,4))
+    end=clock+datetime.timedelta(minutes=minutes)
+    retry=(getattr(error,'headers',None) or {}).get('Retry-After','')
+    if retry:
+        try:
+            until=clock+datetime.timedelta(seconds=int(retry)) if retry.isdigit() else parsedate_to_datetime(retry)
+            end=max(end,until)
+        except (ValueError,TypeError,OverflowError): pass
+    return end.isoformat()
+
+def news_sources(prior):
+    state=dict(prior.get('feedState',{}))
+    result={}
+    def due(n):
+        v=prior.get('sources',{}).get(n,{})
+        if v.get('nextCheck'): return v['nextCheck']
+        if v.get('status')=='ok' and v.get('updated'):
+            return (datetime.datetime.fromisoformat(v['updated'])+datetime.timedelta(minutes=15 if n=='Nyheter' else 60)).isoformat()
+        return ''
+    for name in sorted(feed_names,key=due):
+        olditem=prior.get('sources',{}).get(name,{})
+        if due(name)>now and olditem.get('status')=='ok':
+            result[name]=olditem
+            continue
+        term=urllib.parse.parse_qs(urllib.parse.urlsplit(sources[name]).query)['q'][0]
+        term=re.sub(r' when:\d+d','',term)
+        backup='https://www.bing.com/news/search?'+urlencode({'q':term,'format':'rss','setlang':'en-US'})
+        notes=[]
+        for provider,url in [('Google News',sources[name]),('Bing News',backup)]:
+            meta=state.get(provider,{})
+            if meta.get('retry','')>now:
+                notes.append(provider+' i pause')
+                continue
+            try:
+                rows=rss_read(url,name)
+                state[provider]={}
+                delay=15 if name=='Nyheter' else 60
+                result[name]=dict(url=url,status='ok',updated=now,articles=rows,provider=provider,
+                    nextCheck=(clock+datetime.timedelta(minutes=delay)).isoformat(),
+                    fallback=provider!='Google News',note=' · '.join(notes))
+                break
+            except Exception as exc:
+                code=getattr(exc,'code',None)
+                notes.append(provider+' '+str(code or 'utilgjengelig'))
+                if code in (403,429,503):
+                    failures=meta.get('failures',0)+1
+                    state[provider]=dict(retry=pause_until(exc,failures),failures=failures,code=code)
+        if name not in result:
+            result[name]=dict(url=sources[name],status='error',error=' · '.join(notes),updated=olditem.get('updated'),articles=[])
+    return result,state
+
+def local_backup(data):
+    src=data['sources']
+    company=src.get('Selskap',{})
+    if src['Nyheter']['status']=='error' and company.get('status')=='ok' and company.get('articles'):
+        src['Nyheter'].update(status='limited',provider='KOA-meldinger',updated=company['updated'],url=company['url'],fallback=True)
+    fin=data.get('financials',{})
+    if src[feed_names[1]]['status']=='error' and fin.get('reports'):
+        p=max(fin['reports'])
+        r=fin['reports'][p]
+        src[feed_names[1]].update(status='limited',provider='Rapportnoter '+p,updated=r['verified'],url=r['url'],fallback=True)
+
 out={"attempt":now,"sources":{}}
+feeds,out["feedState"]=news_sources(old)
+out["sources"].update(feeds)
 for name,url in sources.items():
+    if name in feed_names: continue
     prev=old.get("sources",{}).get(name,{})
     try:
         req=urllib.request.Request(url,headers={"User-Agent":"Borsradar research dashboard/1.0"})
@@ -49,12 +146,6 @@ for name,url in sources.items():
             item["total"],item["rows"]=parse_short(raw.decode("utf8"))
         elif name=="Selskap":
             item["articles"]=releases(raw.decode("utf8"))
-        elif name in market_queries or name in ("Nyheter","Bransjenyheter","Garantier og rettstvister"):
-            root=ET.fromstring(raw)
-            item["articles"]=[{"title":x.findtext("title"),"url":x.findtext("link"),"date":x.findtext("pubDate")} for x in root.findall(".//item")[:40]]
-            if name in market_queries:
-                item["articles"]=[a for a in item["articles"] if a.get("title") and (a.get("url") or "").startswith("https://news.google.com/")]
-                if not item["articles"]: raise ValueError("Ingen gyldige bransjetreff")
         elif name=="Valuta":
             root=ET.fromstring(raw)
             rates={x.attrib["currency"]:float(x.attrib["rate"]) for x in root.iter() if "currency" in x.attrib and "rate" in x.attrib}
@@ -182,6 +273,7 @@ def news_archive(previous,current):
         events[url]=dict(title=title,url=url,date=stamp.isoformat(),kind='Short',day=False)
     return sorted(events.values(),key=lambda a:a['date'],reverse=True)[:500]
 
+local_backup(out)
 out['events']=news_archive(old,out)
 
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
