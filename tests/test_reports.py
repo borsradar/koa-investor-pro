@@ -57,8 +57,18 @@ for broken in (text.replace('185.2','1.0'),text.replace('Net income','Unknown'),
 pdf='https://storage.mfn.se/a/KOA_q4-2026_report.pdf'
 assert dict(reports.attachments(f'<a href="{pdf}">KOA Q4 2026 REPORT</a>',reports.BASE))=={'2026Q4':pdf}
 assert not list(reports.attachments('<a href="https://example.org/q4-2026-report.pdf">Report</a>',reports.BASE))
+reports.read=lambda *_: b''
 reports.extract=lambda _: 'Failed'
 cache={'reports':{'2026Q3':{'url':reports.SEEDS['2026Q3'],'verified':'2026-11-01'}}}
 out=reports.update(cache,[],'2026-12-16')
 assert out['reports']==cache['reports'] and '2026Q3' in out['errors']
 print('4 historical quarters, bad inputs, discovery and fallback OK')
+
+for k,sample in samples.items():
+    import re
+    changed=re.sub(r'Q(\d) (20\d\d)',r'\2-Q\1',sample).replace('Operating revenues ','Operating revenue\n')
+    assert reports.parse(changed,k)['values']==reports.parse(sample,k)['values']
+assert dict(reports.attachments(f'<a href="{reports.BASE}2026-Q4-report.pdf">Report</a>',reports.BASE)).get('2026Q4')
+reports.extract=lambda url,mode='-layout': samples['2026Q3'] if mode=='-raw' else 'unknown'
+assert reports.update({},[],'2026-12-17')['reports']['2026Q3']['mode']=='raw'
+print('Alternative layouts and attachment labels OK')
