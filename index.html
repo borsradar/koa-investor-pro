@@ -307,7 +307,7 @@ function activityView(){
   const a=items[0],date=a.day?new Date(a.date).toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo'}):time(a.date)
   let title=a.title
   if(a.kind==='Selskap'&&/2026\/koa01--exercise-of-call-option/.test(a.url))title='KOA01 · Varsel om innløsning av obligasjonslånet'
-  if(a.kind==='Selskap'&&/signs-new-five-year-bank-financing/.test(a.url)){title='KOA inngår femårig bankavtale med DNB og Danske Bank';why='Låneramme på 175 mill. euro. KOA anslår 3,5 mill. euro i årlig rentebesparelse ved daværende gjeldsnivå.'}
+  if(a.kind==='Selskap'&&/2026\/.*signs-new-five-year-bank-financing/.test(a.url)){title='KOA inngår femårig bankavtale med DNB og Danske Bank';why='Låneramme på 175 mill. euro. KOA anslår 3,5 mill. euro i årlig rentebesparelse ved daværende gjeldsnivå.'}
   return '<div class="event"><small>'+esc(a.kind)+' · '+esc(date)+' · '+esc(topic)+'</small><b>'+link(a.url,title)+'</b>'+(why?'<p>'+why+'</p>':'')+(items.length>1?'<details><summary>Flere treff om temaet ('+(items.length-1)+')</summary>'+list(items.slice(1).map(x=>({...x,date:time(x.date)})))+'</details>':'')+'</div>'
  }).join('')||'<p>Ingen relevante treff i de overvåkede kildene. Velg en lengre periode for å se tidligere saker.</p>'
  $('eventitems').scrollTop=0
@@ -365,8 +365,8 @@ Array.from($('tabs').children).forEach((btn,i)=>btn.onclick=()=>{tab=i;for(let b
 const time=v=>v?new Date(v).toLocaleString('nb-NO',{timeZone:'Europe/Oslo',dateStyle:'short',timeStyle:'short'}):'—'
 function marketFeed(s,index=0){
 let key=['Lastebilmarked','Leverandører'][index],v=s[key]||{}
-let rows=(v.status==='ok'?v.articles||[]:[]).filter(a=>a.title&&a.url&&Number.isFinite(Date.parse(a.date))&&(index?/nexteer|schaeffler|knorr.bremse|\bzf\b|bosch/i:/class 8|daimler truck|volvo trucks|traton/i).test(a.title)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
-$('marketdate').textContent=(v.status==='ok'?'Kildesøk · ':'Siste tilgjengelige søk · ')+time(v.updated)+' · Automatisk utvalg'
+let rows=(['ok','limited'].includes(v.status)?v.articles||[]:[]).filter(a=>a.title&&a.url&&Number.isFinite(Date.parse(a.date))&&(index?/nexteer|schaeffler|knorr.bremse|\bzf\b|bosch/i:/class [78]|daimler truck|volvo trucks|volvo group|traton|scania|paccar|iveco|heavy.truck/i).test(a.title)).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))
+$('marketdate').textContent=(v.status==='ok'?'Kildesøk · ':v.status==='limited'?'Begrenset dekning · '+v.provider+' · ':'Siste tilgjengelige søk · ')+time(v.updated)+' · Automatisk utvalg'
 $('marketfeed').innerHTML=list(rows.slice(0,10).map(a=>({...a,date:time(a.date)})))
 Array.from($('marketbuttons').children).forEach((b,i)=>{b.classList.toggle('active',i===index);b.onclick=()=>marketFeed(s,i)})
 }
@@ -449,7 +449,7 @@ $('eur').textContent=fmt(rate,4)
 $('fx').textContent='ECB · '+(fx.date||'—')+(stale(fx)?' · eldre':'')
 if(!$('f1').value)$('f1').value=rate||''
 calc()
-const get=k=>(s[k]?.status==='ok'?s[k].articles||[]:[]).filter(v=>v.title&&v.url)
+const get=k=>(['ok','limited'].includes(s[k]?.status)?s[k].articles||[]:[]).filter(v=>v.title&&v.url)
 const direct=Object.keys(s).filter(k=>k.startsWith('Direkte · ')||k==='Oppfølging').flatMap(get)
 groups=[get('Selskap'),Array.from(new Map([...get('Nyheter'),...get('Garantier og rettstvister'),...direct].filter(v=>/kongsberg automotive|kongsbergautomotive/i.test(v.title)&&!/KOAO.ST|seasonal returns/i.test(v.title)).map(v=>[v.url,v])).values()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)),[...get('Bransjenyheter'),...direct.filter(a=>!/kongsberg\s*automotive/i.test(a.title))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))]
 if(!groups[1].length&&s.Nyheter?.status!=='ok')groups[1]=groups[0].map(a=>({...a,title:'Kongsberg Automotive · '+a.title}))
@@ -502,8 +502,8 @@ function story(g){
  let [topic,why]=eventInfo(a),heading=t
  if(a.kind==='Rapport'){topic='Kvartalstall';why='Kontroller EBIT, kontantstrøm og kontrakter per segment i rapportdelen.'}
  else if(a.kind==='Nettside'){topic='Endring oppdaget';why='Tekstendringen alene bekrefter ingen godkjenning, kontrakt eller produksjonsstart.'}
- else if(/exercise of call option/i.test(t)&&a.kind==='Selskap'){heading='KOA varsler innløsning av obligasjonslånet KOA01'}
- else if(/signs new five-year bank financing/i.test(t)&&a.kind==='Selskap'){heading='KOA inngår femårig bankavtale med DNB og Danske Bank';why='Selskapet anslår årlige rentebesparelser på 3,5 mill. euro ved gjeldsnivået da avtalen ble inngått.'}
+ else if(/exercise of call option/i.test(t)&&a.kind==='Selskap'&&/koa01/i.test(t)){heading='KOA varsler innløsning av obligasjonslånet KOA01'}
+ else if(/signs new five-year bank financing/i.test(t)&&a.kind==='Selskap'&&a.url.includes('/2026/')&&/DNB.*Danske/i.test(t)){heading='KOA inngår femårig bankavtale med DNB og Danske Bank';why='Selskapet anslår årlige rentebesparelser på 3,5 mill. euro ved gjeldsnivået da avtalen ble inngått.'}
  else if(!g.direct&&/class 8/i.test(t)&&/orders?/i.test(t)){topic='Lastebilordrer i USA';why='Ordreinngang kan påvirke fremtidig komponentbehov. Se etter om ordre følges av økt produksjon.'}
  else if(!g.direct&&a.kind==='Bransje'&&!/steer.by.wire|road wheel actuator/i.test(t)){topic='Bil og tungtransport';why='Endret produksjon hos bilprodusenter kan påvirke etterspørselen etter komponenter. Effekten for KOA er ukjent.'}
  else if(a.kind==='Konkurrent'){why='Følg teknologi, kjøretøyklasse og seriestart. Dette dokumenterer ingen endring i KOAs kontrakter.'}
