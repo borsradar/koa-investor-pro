@@ -117,6 +117,21 @@ if(typeof sourceHealth==='function'){
  refreshHighlights(t+31*86400000)
  check($('nx').hidden && !recentBrief(t+31*86400000))
 }
+{
+ const t=Date.now()
+ activity=['Nexteer steering','KOA garanti','Sector update'].map((title,i)=>({kind:i===1?'Selskap':'Bransje',title,date:new Date(t-3600000+i).toISOString(),url:'https://example.org/'+i}))
+ drawDesk(data,t)
+ const cards=$('glance').children
+ check(cards.length===2 && cards[0].innerText.includes('KOA garanti') && cards[1].innerText.includes('Nexteer'))
+ cards[1].click()
+ check(channel==='market' && $('feedStream').querySelector('.spotlight')?.textContent.includes('Nexteer'))
+ cards[0].click()
+ check(channel==='koa' && !$('feedStream').querySelector('.indirect'))
+ activity=[]
+ drawDesk(data,t)
+ cards[1].click()
+ check(deskPeriod===720 && !spotlight)
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
