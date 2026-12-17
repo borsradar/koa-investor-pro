@@ -52,11 +52,16 @@ def attachments(page,url):
         if 'presentat' in text or 'report' not in text: continue
         m=re.search(r'q([1-4])[\s_-]*(20\d\d)',text) or re.search(r'q([1-4]).{1,20}?(20\d\d)',text)
         if m: yield m[2]+'Q'+m[1],target
+        else:
+            reverse=re.search(r'(20\d\d)[ _.-]*q([1-4])',text)
+            if reverse: yield reverse[1]+'Q'+reverse[2],target
+            spelled=re.search(r'(first|second|third|fourth)[ -]+quarter.{0,22}?(20\d\d)',text)
+            if spelled: yield spelled[2]+'Q'+str(['first','second','third','fourth'].index(spelled[1])+1),target
 
-def extract(url):
+def extract(url,mode="-layout"):
     raw=read(url,35000000)
     if not raw.startswith(b'%PDF-'): raise ValueError('Ikke PDF')
-    pdf=subprocess.run(['pdftotext','-layout','-enc','UTF-8','-','-'],input=raw,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=True)
+    pdf=subprocess.run(['pdftotext',mode,'-enc','UTF-8','-','-'],input=raw,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=30,check=True)
     return pdf.stdout.decode().replace('\u00ad','').replace('−','-').replace('–','-')
 
 def contract_awards(pages,period):
@@ -83,12 +88,19 @@ def contract_awards(pages,period):
     return {**numbers,'refs':refs}
 
 def parse(text,period):
+    # Normalize common label and period variations without guessing column positions.
+    text=re.sub(r'\b(20\d{2})[ /-]+Q([1-4])\s+(20\d{2})[ /-]+Q\2\b',r'Q\2 \1 Q\2 \3',text,flags=re.I)
+    text=re.sub(r'\b([1-4])Q[ /-]*(20\d{2})\b',r'Q\1 \2',text,flags=re.I)
+    text=re.sub(r'\bQ([1-4])[-/](20\d{2})\b',r'Q\1 \2',text,flags=re.I)
+    for pattern,label in [(r'\boperating revenue\b','Operating revenues'),(r'\bnet (?:profit|income)/\(loss\)','Net income'),(r'\bnet interest bearing debt','Net interest-bearing debt')]:
+        text=re.sub(pattern,label,text,flags=re.I)
+    text=re.sub(r'(?im)^(\s*(?:\d+\s+)?(?:Operating revenues|Net income|Net interest-bearing debt|EBIT margin(?:\s*\(%\))?|Operating profit.*?\(EBIT\)|Cash flow from[^\n]*operating activities))[ \t]*\n[ \t]*(?=[(-]?\d+[.,])',r'\1 ',text)
     pages=text.split('\f')
     y,q=int(period[:4]),int(period[-1])
     compact=' '.join(text.lower().split())
     if not re.search('kongsberg automotive',compact): raise ValueError('Ukjent utsteder')
     header=rf'Q{q}\s*{y}\s+Q{q}\s*{y-1}'
-    page=next((p for p in pages[:10] if re.search(header,' '.join(p.split()),re.I) and re.search('operating revenues',p,re.I) and re.search('net income',p,re.I)),None)
+    page=next((p for p in pages[:20] if re.search(header,' '.join(p.split()),re.I) and re.search('operating revenues',p,re.I) and re.search('net income',p,re.I)),None)
     if not page: raise ValueError('Ukjent periode eller tabell')
     lines=[' '.join(l.split()) for l in page.splitlines()]
     values={}
@@ -127,6 +139,14 @@ def update(previous,articles,now):
     checked=dict(previous.get('checked',{}))
     errors={}
     today=now[:10]
+    archive='https://www.kongsbergautomotive.com/investor-relations/financial-reports/'
+    alternate=dict(previous.get('alternate',{}))
+    if (previous.get('archiveAt','')[:13]!=now[:13] or previous.get('errors')):
+        try:
+            archive_page=read(archive).decode('utf-8','replace')
+            for key,url in attachments(archive_page,archive):
+                if key>='2025Q4' and '.pdf' in url.lower(): alternate[key]=url
+        except Exception: pass
     for item in articles[:30]:
         url=item.get('url','')
         title=item.get('title','')
@@ -144,10 +164,23 @@ def update(previous,articles,now):
     for key,url in previous.get('links',{}).items():
         links.setdefault(key,url)
         if key in SEEDS and links[key]==SEEDS[key]: links[key]=url
+    for key,url in alternate.items(): links.setdefault(key,url)
     for key,url in sorted(links.items()):
         if 'awards' in reports.get(key,{}) and reports.get(key,{}).get('url')==url and (key!=max(links) or reports[key].get('verified','')[:10]==today): continue
-        try:
-            result=parse(extract(url),key)
-            reports[key]=dict(result,url=url,verified=now)
-        except Exception as e: errors[key]=str(e)[:110]
-    return dict(reports=reports,links=links,errors=errors,checked={k:v for k,v in checked.items() if v==today},attempt=now)
+        for candidate in dict.fromkeys([url,alternate.get(key),SEEDS.get(key)]):
+            if not candidate: continue
+            try:
+                try:
+                    result=parse(extract(candidate),key)
+                    mode='layout'
+                except ValueError:
+                    result=parse(extract(candidate,'-raw'),key)
+                    mode='raw'
+                if reports.get(key,{}).get('awards') and not result.get('awards'):
+                    raise ValueError('Tidligere kontraktstall kunne ikke avstemmes')
+                reports[key]=dict(result,url=candidate,verified=now,mode=mode)
+                errors.pop(key,None)
+                break
+            except Exception as e: errors[key]=str(e)[:110]
+    return dict(archiveAt=now,alternate=alternate,reports=reports,links=links,errors=errors,checked={k:v for k,v in checked.items() if v==today},attempt=now)
+
