@@ -358,7 +358,9 @@ function updateStatus(data){
  const why=v.error||v.note||''
  return '<div class="row entry">'+(missing?esc(k):link(v.url,k))+'<small class="'+(missing||partial?'warn':'')+'">'+esc(desc)+(v.provider&&v.articles?.length===0&&!partial?' · ingen treff':'')+(v.updated?' · '+time(v.updated):'')+(why?' · '+esc(why):'')+'</small></div>'
  })
- $('sources').innerHTML=rows.join('')+'<p>ECB · USD/NOK '+fmt(s.Valuta?.rates?.['USD/NOK'],4)+' · PLN/NOK '+fmt(s.Valuta?.rates?.['PLN/NOK'],4)+'</p>'
+ const sites=Object.values(data.discovery||{})
+ const summary=sites.length?'<p><b>Automatisk kildesøk</b> · '+sites.length+' utgivere registrert · '+sites.filter(x=>x.feed).length+' lesbare strømmer · '+Object.keys(s).filter(k=>k.startsWith('Direkte · ')).length+' med ferske treff · '+sites.filter(x=>x.fails).length+' i pause. Kun relevante overskrifter fra siste 32 dager tas med.</p>':''
+ $('sources').innerHTML=summary+rows.join('')+'<p>ECB · USD/NOK '+fmt(s.Valuta?.rates?.['USD/NOK'],4)+' · PLN/NOK '+fmt(s.Valuta?.rates?.['PLN/NOK'],4)+'</p>'
  const notes=Object.entries(s).filter(([k,v])=>v.status==='limited').map(([k,v])=>k+' → '+v.provider)
  $('feednote').textContent=notes.length?'Midlertidig begrenset søk. '+notes.join(' · '):health.reserve.length?'Alternativt nyhetssøk aktivt for '+health.reserve.join(', '):''
 }
@@ -393,7 +395,8 @@ $('fx').textContent='ECB · '+(fx.date||'—')+(stale(fx)?' · eldre':'')
 if(!$('f1').value)$('f1').value=rate||''
 calc()
 const get=k=>(s[k]?.status==='ok'?s[k].articles||[]:[]).filter(v=>v.title&&v.url)
-groups=[get('Selskap'),Array.from(new Map([...get('Nyheter'),...get('Garantier og rettstvister')].filter(v=>/kongsberg automotive|kongsbergautomotive/i.test(v.title)&&!/KOAO.ST|seasonal returns/i.test(v.title)).map(v=>[v.url,v])).values()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)),get('Bransjenyheter')]
+const direct=Object.keys(s).filter(k=>k.startsWith('Direkte · ')).flatMap(get)
+groups=[get('Selskap'),Array.from(new Map([...get('Nyheter'),...get('Garantier og rettstvister'),...direct].filter(v=>/kongsberg automotive|kongsbergautomotive/i.test(v.title)&&!/KOAO.ST|seasonal returns/i.test(v.title)).map(v=>[v.url,v])).values()).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)),[...get('Bransjenyheter'),...direct.filter(a=>!/kongsberg\s*automotive/i.test(a.title))].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))]
 if(!groups[1].length&&s.Nyheter?.status!=='ok')groups[1]=groups[0].map(a=>({...a,title:'Kongsberg Automotive · '+a.title}))
 if(!get('Garantier og rettstvister').length){
  const last=Object.keys(data.financials?.reports||{}).sort().at(-1),rep=data.financials?.reports?.[last]
