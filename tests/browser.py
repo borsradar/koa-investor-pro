@@ -14,6 +14,25 @@ let tests=[]
 function check(ok){tests.push(!!ok)}
 drawDesk(data)
 check($('deskStats').children.length===4)
+{
+ const keys=['2025Q4','2026Q1','2026Q2','2026Q3']
+ const f=Object.fromEntries(keys.map((k,i)=>[k,{values:{revenue:[[167.5],[179.6,190],[193.8,192.4],[185.2,162.9]][i]}}]))
+ const m=revenueModel(f,keys)
+ check(m.key==='2026Q4' && m.value===172 && m.alt===190)
+ check(!revenueModel({...f,'2026Q4':{}},keys))
+ check(!revenueModel({...f,'2026Q1':{}},keys))
+ check(revenueModel(Object.fromEntries(['2026Q1','2026Q2','2026Q3','2026Q4'].map((k,i)=>[k,f[keys[i]]])),['2026Q1','2026Q2','2026Q3','2026Q4']).key==='2027Q1')
+ prepareMetrics(f,keys,keys[3])
+ $('deskStats').children[1].click()
+ check($('points').children.length===5 && $('drawing').querySelector('.future'))
+ $('openEstimate').click()
+ check($('readMetric').innerText.includes('≈172') && $('readMetric').innerText.includes('190 mill.'))
+ check($('financial').scrollWidth<=$('financial').clientWidth+1)
+ $('points').children[3].click()
+ check($('readMetric').innerText.includes('185,2'))
+ $('deskStats').children[0].click()
+ drawDesk(data)
+}
 check($('points').children.length===4)
 for(const metric of $('deskStats').children){
  metric.click()
