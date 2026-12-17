@@ -667,4 +667,76 @@ discover(old,out)
 out['events']=news_archive(old,out)
 cross_check(old,out)
 
+# Common Oslo / Paris snapshots. Order is part of the persisted data schema.
+BASKET=['NO0003033102','FR0013176526','FR0000121147','FR0000124570','FR0000131906','FR001400AJ45']
+def basket_file(loc,span,asof):
+    req=urllib.request.Request(EXCHANGE+'/download/EQUITIES/'+span+'/'+loc,headers={'User-Agent':'Borsradar delayed comparison/1.0'})
+    with urllib.request.urlopen(req,timeout=65) as response:
+        payload=response.read(240000000)
+    venue,currency,ids=('XOSL','NOK',BASKET[:1]) if loc=='OSL' else ('XPAR','EUR',BASKET[1:])
+    pattern=re.compile(b'|'.join(x.encode() for x in ids))
+    ticks={}
+    with zipfile.ZipFile(io.BytesIO(payload)) as z:
+        member=next(m for m in z.infolist() if m.filename.lower().endswith('.csv') and m.file_size<1800000000)
+        with z.open(member) as f:
+            for _ in range(8):
+                header=f.readline(16000).decode('utf-8-sig','replace').strip()
+                sep=max([',',';','\t'],key=header.count)
+                names=[re.sub('[^a-z0-9]','',x.lower()) for x in next(csv.reader([header],delimiter=sep))]
+                if 'mifidinstrumentid' in names and 'publicationdatetime' in names: break
+            else: raise ValueError('header')
+            for line in f:
+                if not pattern.search(line): continue
+                row=dict(zip(names,next(csv.reader([line.decode('utf8')],delimiter=sep))))
+                isin=row.get('mifidinstrumentid')
+                if isin not in ids or row.get('mifidcurrency')!=currency or row.get('venue')!=venue: continue
+                if any(v.upper() in ('CANC','CANCEL','BENC','NPFT','TNCP','XFPH') for v in row.values()): continue
+                def stamp(key):
+                    t=datetime.datetime.fromisoformat(row[key].strip().replace('Z','+00:00'))
+                    return t.astimezone(UTC) if t.tzinfo else t.replace(tzinfo=UTC)
+                try:
+                    t,pub=stamp('tradingdatetime'),stamp('publicationdatetime')
+                    price=decimal.Decimal(row['mifidprice'].replace(',','.'))
+                except (ValueError,decimal.InvalidOperation): continue
+                if max(t,pub)>asof-datetime.timedelta(minutes=15) or not price.is_finite() or price<=0: continue
+                local=t.astimezone(OSLO)
+                minute=local.hour*60+local.minute
+                if not 540<=minute<=985: continue
+                bucket=next(m for m in (599,719,839,959,985) if minute<=m)
+                end=local.replace(hour=bucket//60,minute=bucket%60,second=59,microsecond=0)
+                if end>asof.astimezone(OSLO)-datetime.timedelta(minutes=15) or bucket-minute>30: continue
+                key=end.strftime('%Y-%m-%d %H:%M')
+                items=ticks.setdefault(key,{})
+                if isin not in items or (t,pub)>=items[isin][:2]: items[isin]=(t,pub,float(price))
+    if not ticks: raise ValueError('empty '+venue)
+    return ticks
+
+def benchmarks(previous,asof):
+    local=asof.astimezone(OSLO)
+    rows=dict(previous.get('rows',{})) if previous.get('ids')==BASKET else {}
+    if previous.get('checked'):
+        elapsed=(asof-datetime.datetime.fromisoformat(previous['checked'])).total_seconds()
+        if elapsed<3600 or (rows and (local.weekday()>=5 or local.hour<10 or max(rows)>=local.strftime('%Y-%m-%d 16:25'))): return previous
+    errors=[]
+    spans=['CURRENT_TRADING_DAY']
+    if len(rows)<2: spans.append('PREVIOUS_TRADING_DAY')
+    for span in spans:
+        try:
+            oslo=basket_file('OSL',span,asof)
+            paris=basket_file('PAR',span,asof)
+            common=0
+            for key in oslo.keys() & paris.keys():
+                items={**oslo[key],**paris[key]}
+                if all(i in items for i in BASKET):
+                    rows[key]=[items[i][2] for i in BASKET]
+                    common+=1
+            if not common: errors.append('no overlap '+str([len(oslo),len(paris),len(set().union(*paris.values()))]))
+        except Exception as e:
+            errors.append(str(e)[:95])
+            if getattr(e,'code',0) in (403,429): break
+    return dict(ids=BASKET,checked=asof.isoformat(),rows={k:rows[k] for k in sorted(rows)[-1400:]},errors=errors)
+
+if market.get('quote',{} ) and market['quote'].get('notice'):
+    out['benchmarks']=benchmarks(old.get('benchmarks',{}),datetime.datetime.now(UTC))
+
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
