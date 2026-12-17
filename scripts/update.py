@@ -74,6 +74,11 @@ import http.client, ipaddress, socket, ssl, time, urllib.robotparser
 from html.parser import HTMLParser
 from email.utils import format_datetime
 
+INDUSTRY=r'\b(?:paccar|daimler truck|volvo trucks|volvo group|traton|scania|iveco|class [78]|acea|EU car|European (?:car|vehicle|truck)|heavy.truck|commercial vehicle|knorr.bremse|schaeffler|nexteer|bosch mobility|zf friedrichshafen)\b'
+IMPACT=r'orders?|output|production|registration|demand|deliveries|outlook|guidance|forecast|tariff|plant closure|shut.?down|layoffs?|sales|earnings|profit warning|steering|actuator|results|restructur'
+def sector(title):
+    return bool(re.search(INDUSTRY,title,re.I) and re.search(IMPACT,title,re.I) and not re.search(r'stock price|price target|analyst rating|market size|stock forecast|shares of|stock market',title,re.I))
+
 def publisher(url):
     p=urllib.parse.urlsplit(url)
     if p.scheme=='https' and re.fullmatch(r'(?:[a-z0-9-]{1,63}\.)+[a-z]{2,24}',p.netloc.lower()) and len(p.netloc)<254:
@@ -137,7 +142,7 @@ def direct_items(raw,host):
     rows={}
     for item in (root.findall('channel/item')+root.findall('entry')+root.findall('url'))[:150]:
         title=' '.join((item.findtext('title') or item.findtext('news/title') or '').split())
-        if not re.search(r'\bkongsberg\s*automotive\b|\bsteer.by.wire\b|road wheel actuator|\bnexteer\b.*(?:truck|steering|actuator)',title,re.I): continue
+        if not sector(title) and not re.search(r'\bkongsberg\s*automotive\b|\bsteer.by.wire\b|road wheel actuator|\bnexteer\b.*(?:truck|steering|actuator)',title,re.I): continue
         href=item.findtext('loc') or item.findtext('link') or next((x.get('href') for x in item.findall('link') if x.get('rel','alternate')=='alternate'),'')
         try:
             if not href or publisher(href)!=host or len(href)>1024 or re.search(r'[\s\\]',href): continue
@@ -159,7 +164,7 @@ def dated_links(page,url):
         try: day=datetime.datetime.strptime(match[1],'%B %d, %Y').replace(tzinfo=datetime.timezone.utc)
         except ValueError: continue
         title=re.split(r' (?:[A-Z ]{3,}, |Read More\b)',match[2])[0][:190]
-        if not re.search(r'kongsberg\s*automotive|nexteer|steer.by.wire|road wheel actuator',title,re.I): continue
+        if not sector(title) and not re.search(r'kongsberg\s*automotive|nexteer|steer.by.wire|road wheel actuator',title,re.I): continue
         if clock-datetime.timedelta(days=32)<=day<=clock:
             rows[link]=dict(title=title,url=link,date=format_datetime(day),dayOnly=True)
     return list(rows.values())[:15]
@@ -171,10 +176,10 @@ def discover(previous,current):
         if entry.get('feed','').endswith('/sitemap.xml') and not entry.get('rows'):
             entry.pop('feed')
             entry['due']=''
-    for name in feed_names+['Oppfølging']:
+    for name in feed_names+['Oppfølging','Utvidet søk']:
         for a in current['sources'].get(name,{}).get('articles',[]):
             h=a.get('publisher')
-            if not h or not re.search(r'kongsberg\s*automotive|nexteer|steer.by.wire|road wheel actuator',a['title'],re.I): continue
+            if not h or not sector(a['title']) and not re.search(r'kongsberg\s*automotive|nexteer|steer.by.wire|road wheel actuator',a['title'],re.I): continue
             if re.search(r'seasonal returns|price target|stock forecast|KOAO.ST',a['title'],re.I): continue
             candidate=sites.setdefault(h,dict(due='',rows=[]))
             candidate['seen']=now
@@ -257,7 +262,7 @@ def rss_read(url,source):
         if not domain and parts.hostname not in ('news.google.com','www.bing.com','bing.com'): domain=publisher(href)
         rows.append(dict(publisher=domain,title=title[:320],url=href,date=x.findtext('pubDate')))
         if len(rows)>=40: break
-    if not rows and source!='Oppfølging' and (len(channel.findall('item')) or source!=feed_names[1]):
+    if not rows and source not in ('Oppfølging','Utvidet søk') and (len(channel.findall('item')) or source!=feed_names[1]):
         raise ValueError('Ingen relevante RSS-treff')
     if not rows and not channel.findtext('title'): raise ValueError('Tom kanal')
     return rows
@@ -364,6 +369,43 @@ def follow(previous,current):
                 n=state.get(provider,{}).get('failures',0)+1
                 state[provider]=dict(retry=pause_until(exc,n),failures=n,code=code)
     current['sources']['Oppfølging']=dict(status='error',url=urls['Google News'],articles=[],updated=prior.get('updated'),error=topic+' · søk i pause',nextCheck=(clock+datetime.timedelta(minutes=30)).isoformat())
+
+SCANS=[
+    ('Europeisk bilproduksjon','(ACEA OR "European car" OR "commercial vehicle") (registrations OR production OR demand OR tariffs)','en','GB'),
+    ('Norske medier','"Kongsberg Automotive" (kontrakt OR utbytte OR resultat OR fabrikk OR nedbemanning OR refinansiering)','no','NO'),
+    ('Lastebilprodusenter','(Scania OR PACCAR OR Iveco OR TRATON OR "Volvo Group") (orders OR deliveries OR production OR guidance)','en','US'),
+    ('Frankrike','"Kongsberg Automotive" (Cluses OR fermeture OR grève OR emplois OR usine)','fr','FR'),
+    ('Polen','"Kongsberg Automotive" (produkcja OR fabryka OR zwolnienia OR zakład)','pl','PL'),
+    ('Tyskland','"Kongsberg Automotive" (Werk OR Stellenabbau OR Lenkung OR Auftrag)','de','DE'),
+    ('Leverandørkjeden','("Knorr-Bremse" OR "ZF Friedrichshafen" OR Schaeffler OR Nexteer) (forecast OR steering OR restructuring OR layoffs)','en','GB')]
+def expand(prior,current):
+    scan=dict(prior.get('scan',{}))
+    current['scan']=scan
+    previous=prior.get('sources',{}).get('Utvidet søk',{})
+    if previous.get('nextCheck','')>now:
+        current['sources']['Utvidet søk']=previous
+        return
+    topic,query,lang,region=min(SCANS,key=lambda x:scan.get(x[0],{}).get('at',''))
+    choices={'Google News':'https://news.google.com/rss/search?'+urlencode(dict(q=query+' when:30d',hl=lang,gl=region,ceid=region+':'+lang)),
+             'Bing News':'https://www.bing.com/news/search?'+urlencode(dict(q=query,format='rss',setlang=lang))}
+    state=current['feedState']
+    empty=None
+    for provider,url in choices.items():
+        if state.get(provider,{}).get('retry','')>now: continue
+        try:
+            rows=[a for a in rss_read(url,'Utvidet søk') if parsedate_to_datetime(a['date'])>=clock-datetime.timedelta(days=30) and (sector(a['title']) or re.search(r'kongsberg\s*automotive',a['title'],re.I))]
+            result=dict(status='ok',updated=now,provider=provider,url=url,note=topic,articles=rows,nextCheck=(clock+datetime.timedelta(minutes=30)).isoformat())
+            state[provider]={}
+            empty=result
+            if rows: break
+        except Exception as e:
+            code=getattr(e,'code',None)
+            if code in (429,503,403):
+                n=state.get(provider,{}).get('failures',0)+1
+                state[provider]=dict(retry=pause_until(e,n),failures=n,code=code)
+    if empty is not None:
+        scan[topic]=dict(at=now,count=len(empty['articles']))
+    current['sources']['Utvidet søk']=empty or dict(url=choices['Google News'],status='error',articles=[],error=topic+' · søket er midlertidig utilgjengelig',nextCheck=(clock+datetime.timedelta(minutes=30)).isoformat())
 
 def local_backup(data):
     src=data['sources']
@@ -543,7 +585,7 @@ def news_archive(previous,current):
     for a in events.values():
         if a['kind']=='Bransje' and re.search(r'\b(nexteer|schaeffler|zf|bosch)\b',a['title'],re.I) and re.search(r'steer.by.wire|steering actuator',a['title'],re.I):
             a['kind']='Konkurrent'
-    for key in ['Oppfølging','Styring','Selskap','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']+[k for k in current['sources'] if k.startswith('Direkte · ')]:
+    for key in ['Selskap','Utvidet søk','Oppfølging','Styring','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']+[k for k in current['sources'] if k.startswith('Direkte · ')]:
         for article in current['sources'].get(key,{}).get('articles',[]):
             title=article.get('title') or ''
             url=article.get('url') or ''
@@ -566,9 +608,9 @@ def news_archive(previous,current):
                 if re.search(r'seasonal returns|price target|stock forecast|earnings call transcript|KOAO\.ST',title,re.I): continue
                 kind='Medier'
             elif re.search(r'\b(nexteer|schaeffler|zf|bosch)\b',title,re.I) and re.search(r'class [78]|heavy equipment|autonomous (?:truck|mobility)|truck program|redundant steering|steer.by.wire|steering actuator',title,re.I): kind='Konkurrent'
-            elif re.search(r'(steer.by.wire|road wheel actuator|class 8.*orders?|orders?.*class 8)',title,re.I): kind='Bransje'
+            elif sector(title) or re.search(r'(steer.by.wire|road wheel actuator|class 8.*orders?|orders?.*class 8)',title,re.I): kind='Bransje'
             else: continue
-            events[url]=dict(title=title[:240],url=url,date=at.isoformat(),day=day or bool(article.get('dayOnly')),kind=kind)
+            events[url]=dict(title=title[:240],url=url,date=at.isoformat(),day=day or bool(article.get('dayOnly')),kind=kind,found=stamp.isoformat(),publisher=article.get('publisher'))
     prev=previous.get('sources',{}).get('Shortregister',{})
     ss=current['sources'].get('Shortregister',{})
     if ss.get('status')=='ok' and prev.get('total') is not None and ss.get('total') is not None and (ss['total']!=prev['total'] or ss.get('positionDate', '')>prev.get('positionDate','') and prev.get('positionDate') or (not ss.get('fallback') and not prev.get('fallback') and ss.get('rows',[])[:1]!=prev.get('rows',[])[:1])):
@@ -576,10 +618,25 @@ def news_archive(previous,current):
         title=('Offentlig short: %.2f %% → %.2f %%' % (prev['total'],ss['total'])).replace('.',',')
         if ss['total']==prev['total']: title='Ny posisjonsrad i shortregisteret · uendret offentlig sum'
         events[url]=dict(title=title,url=url,date=stamp.isoformat(),kind='Short',day=False)
+    if previous.get('attempt'):
+        monitored=current['sources'].get('Steer By Wire',{})
+        if monitored.get('status')=='ok' and monitored.get('changed'):
+            u=monitored['url']+'#'+stamp.strftime('%Y%m%d%H%M%S')
+            events[u]=dict(url=u,title='Steer By Wire · endret tekst på KOAs produktside',kind='Nettside',day=False,date=stamp.isoformat())
+        before=previous.get('financials',{}).get('reports',{})
+        after=current.get('financials',{}).get('reports',{})
+        if before and after and max(after)>=max(before):
+            k=max(after)
+            r=after[k]
+            if k not in before or any(r.get(x)!=before[k].get(x) for x in ('values','awards')):
+                u=r['url']+'#'+stamp.strftime('%Y%m%d%H%M%S')
+                title=('Ny rapport lest' if k not in before else 'Endrede tall i rapportleseren')+' · '+k[4:]+' '+k[:4]
+                events[u]=dict(url=u,title=title,kind='Rapport',day=False,date=stamp.isoformat())
     return sorted(events.values(),key=lambda a:a['date'],reverse=True)[:500]
 
 local_backup(out)
 follow(old,out)
+expand(old,out)
 discover(old,out)
 out['events']=news_archive(old,out)
 
