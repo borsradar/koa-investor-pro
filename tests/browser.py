@@ -59,6 +59,15 @@ if(typeof renderAwards==='function'){
  renderAwards(fixture)
  check($('awardwarn').innerText.includes('Q4 2026')&&!$('awardtable').innerText.includes('900,0'))
 }
+if(typeof sourceHealth==='function'){
+ const t=Date.parse('2026-12-17T06:26:00Z'),at=new Date(t).toISOString()
+ check(quoteAge('2026-12-16T15:25:00Z',t).includes('sist registrert'))
+ check(quoteAge('2026-12-16T15:25:00Z',t+4*3600000).includes('eldre'))
+ check(sourceHealth({},at,t+46*60000).issues.length===1)
+ check(sourceHealth({A:{status:'ok',updated:at,fallback:true}},at,t).reserve.length===1)
+ check(sourceHealth({A:{status:'error',updated:at}},at,t).failed[0]==='A')
+ check(sourceHealth({A:{status:'limited',updated:at}},at,t).limited[0]==='A')
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
