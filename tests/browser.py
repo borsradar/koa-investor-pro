@@ -151,6 +151,19 @@ if(typeof sourceHealth==='function'){
  cards[1].click()
  check(deskPeriod===720 && !spotlight)
 }
+{
+ const rows={'2026-12-16 16:25':[2,10,10,10,10,10],'2026-12-17 16:25':[2.2,11,12,10,9,8]}
+ const end=relativeSeries(Object.entries(rows))[1]
+ check(Math.abs(end.lines[0]-10)<1e-6 && Math.abs(end.lines[1]-10)<1e-6 && Math.abs(end.lines[2])<1e-6)
+ const sample={sources:{'Euronext MiFID II':{quote:{notice:'Euronext'}}},benchmarks:{ids:basketIDs,rows}}
+ comparison(sample)
+ check($('relative').querySelectorAll('polyline').length===3)
+ $('benchTabs').lastElementChild.click()
+ check(spanChoice==='Alt' && $('relative').textContent.includes('OPmobility'))
+ sample.benchmarks.rows['2026-12-17 16:25'][1]=null
+ comparison(sample)
+ check(!$('relative').querySelector('svg'))
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
