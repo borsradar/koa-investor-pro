@@ -152,15 +152,18 @@ if(typeof sourceHealth==='function'){
  check(deskPeriod===720 && !spotlight)
 }
 {
- const rows={'2026-12-16 16:25':[2,10,10,10,10,10],'2026-12-17 16:25':[2.2,11,12,10,9,8]}
+ const rows={'2026-12-16 16:25':[2,...Array(11).fill(10)],'2026-12-17 16:25':[2.2,11,12,10,9,8,11,11,10,9,9,10]}
  const end=relativeSeries(Object.entries(rows))[1]
  check(Math.abs(end.lines[0]-10)<1e-6 && Math.abs(end.lines[1]-10)<1e-6 && Math.abs(end.lines[2])<1e-6)
- const sample={sources:{'Euronext MiFID II':{quote:{notice:'Euronext'}}},benchmarks:{ids:basketIDs,rows}}
+ const sample={sources:{'Euronext MiFID II':{quote:{notice:'Euronext'}}},autoEurope:{ids:basketIDs,rows}}
  comparison(sample)
  check($('relative').querySelectorAll('polyline').length===3)
+ check($('relative').querySelectorAll('details a').length===11)
+ check($('relative').textContent.includes('KOA slo 7 av 11'))
+ check(new Set([...suppliers,...maker,...tyres]).size===11 && !sector.includes(0))
  $('benchTabs').lastElementChild.click()
  check(spanChoice==='Alt' && $('relative').textContent.includes('OPmobility'))
- sample.benchmarks.rows['2026-12-17 16:25'][1]=null
+ sample.autoEurope.rows['2026-12-17 16:25'][1]=null
  comparison(sample)
  check(!$('relative').querySelector('svg'))
 }
