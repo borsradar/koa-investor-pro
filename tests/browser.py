@@ -14,6 +14,18 @@ let tests=[]
 function check(ok){tests.push(!!ok)}
 drawDesk(data)
 check($('deskStats').children.length===4)
+check($('points').children.length===4)
+for(const metric of $('deskStats').children){
+ metric.click()
+ check(metric.getAttribute('aria-pressed')==='true' && !$('drawing').innerHTML.includes('NaN'))
+ $('points').children[0].click()
+ check($('readMetric').textContent.includes($('points').children[0].textContent))
+}
+$('deskStats').children[0].click()
+$('allPages').click()
+check($('sections').classList.contains('expanded'))
+$('more').click()
+check(!$('sections').classList.contains('expanded'))
 check($('focus').innerText.includes('Investorbrief'.toUpperCase()))
 check($('home').hidden===false)
 $('channels').children[1].click()
