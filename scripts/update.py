@@ -28,6 +28,34 @@ def parse_short(page):
     if not rows: raise ValueError("Mangler historikk")
     return float(m[1].replace(',','.')),rows[:60]
 
+SHORT_API='https://ssr.finanstilsynet.no/api/v2/instruments'
+
+def api_short(payload):
+    instrument,=[x for x in payload if x.get('isin')=='NO0003033102']
+    if 'kongsberg automotive' not in instrument['issuerName'].lower(): raise ValueError('Utsteder')
+    latest=max(instrument['events'],key=lambda x:x['date'])
+    day=datetime.date.fromisoformat(latest['date'][:10])
+    if day>clock.date(): raise ValueError('Dato')
+    total=float(latest['shortPercent'])
+    active=latest['activePositions']
+    if not 0<=total<=100 or bool(total)!=bool(active): raise ValueError('Sum')
+    rows=[]
+    for x in active:
+        pct=float(x['shortPercent'])
+        at=datetime.date.fromisoformat(x['date'][:10])
+        if not 0.5<=pct<=100 or at>day or int(x['shares'])<=0 or not x['positionHolder']: raise ValueError('Posisjon')
+        rows.append([x['positionHolder'],format(int(x['shares']),',').replace(',',' '),('%.2f%%'%pct).replace('.',','),at.strftime('%d.%m.%Y')])
+    if abs(sum(float(a['shortPercent']) for a in active)-total)>.011*max(1,len(rows)): raise ValueError('Avvik')
+    return total,rows,day.isoformat()
+
+def short_reserve(previous):
+    req=urllib.request.Request(SHORT_API,headers={'User-Agent':'Borsradar KOA/1.0','Accept':'application/json'})
+    with urllib.request.urlopen(req,timeout=25) as response:
+        total,rows,date=api_short(json.loads(response.read(32000000)))
+    if previous.get('positionDate','')>date: raise ValueError('Eldre register')
+    return dict(status='ok',updated=now,url=SHORT_API,provider='Finanstilsynet API',fallback=True,
+                total=total,rows=rows,positionDate=date,note='Kun aktive posisjoner. Historikk på registersiden.')
+
 def releases(page):
     items={}
     for href,body in re.findall(r'<a\b[^>]*?href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',page,re.I|re.S):
@@ -263,6 +291,9 @@ for name,url in sources.items():
         item={"url":url,"status":"ok","updated":now}
         if name=="Shortregister":
             item["total"],item["rows"]=parse_short(raw.decode("utf8"))
+            if not 0<=item["total"]<=100: raise ValueError('Ugyldig shortandel')
+            item['positionDate']=max(datetime.datetime.strptime(x[3],'%d.%m.%Y').date().isoformat() for x in item['rows'])
+            if item['positionDate']<prev.get('positionDate',''): raise ValueError('Eldre register')
         elif name=="Selskap":
             item["articles"]=releases(raw.decode("utf8"))
         elif name=="Valuta":
@@ -282,6 +313,20 @@ for name,url in sources.items():
         out["sources"][name]=item
     except Exception as e:
         out["sources"][name]={**prev,"url":url,"status":"error","error":str(e)[:300]}
+        if name=='Shortregister':
+            try: out['sources'][name]=short_reserve(prev)
+            except Exception as err: out['sources'][name]['error']+=' · API: '+str(err)[:90]
+register=out['sources']['Shortregister']
+if register.get('status')=='ok' and not register.get('fallback'):
+    probe=old.get('sources',{}).get('Shortregister',{}).get('probe',{})
+    if probe.get('at','')[:10]!=now[:10]:
+        try:
+            other=short_reserve(register)
+            equal=abs(other['total']-register['total'])<.011 and other['positionDate']==register['positionDate']
+            probe={'at':now,'ok':equal,'total':other['total'],'date':other['positionDate']}
+        except Exception as err: probe={'at':now,'ok':False,'reason':str(err)[:80]}
+    register['probe']=probe
+    register['note']=('API kontrollert mot registersiden' if probe['ok'] else 'API-reserve ikke bekreftet')+' · '+probe['at'][:10]
 import reports
 prev_reports=old.get("financials",{})
 try:
@@ -305,11 +350,21 @@ def trades(payload,asof):
         member=next(m for m in z.infolist() if m.filename.lower().endswith('.csv') and m.file_size<450000000)
         with z.open(member) as f:
             notice=f.readline(16000).decode('utf-8-sig','replace').strip().strip('"')
-            header=f.readline(8000).decode('utf-8-sig').strip()
+            header=notice if 'publicationdatetime' in re.sub('[^a-z]','',notice.lower()) else f.readline(8000).decode('utf-8-sig').strip()
             sep=max([',',';','\t'],key=header.count)
-            names=[x.strip() for x in next(csv.reader([header],delimiter=sep))]
+            def columns(line,delimiter):
+                return [re.sub('[^a-z0-9]','',x.lower()) for x in next(csv.reader([line],delimiter=delimiter))]
+            names=columns(header,sep)
             required=['TradingDateTime','PublicationDateTime','MifidInstrumentID','MifidPrice','MifidCurrency','Venue']
-            if not set(required)<=set(names): raise ValueError('Ukjent skjema: '+header[:180])
+            aliases={key.lower():key for key in required}
+            aliases.update(isin='MifidInstrumentID',pricecurrency='MifidCurrency',venueofexecution='Venue',transactiondatetime='TradingDateTime')
+            for attempt in range(6):
+                names=[aliases.get(k,k) for k in names]
+                if all(names.count(k)==1 for k in required): break
+                header=f.readline(8000).decode('utf8').strip()
+                sep=max([',',';','\t'],key=header.count)
+                names=columns(header,sep)
+            else: raise ValueError('Ukjent skjema')
             latest=None
             for line in f:
                 if b'NO0003033102' not in line: continue
@@ -337,15 +392,29 @@ def exchange_update(previous):
     asof=datetime.datetime.now(UTC)
     quote=previous.get('quote')
     local=asof.astimezone(OSLO)
-    base=dict(url=EXCHANGE,quote=quote,updated=previous.get('updated'),status=previous.get('status','error'))
-    if quote and previous.get('status')=='ok' and (local.weekday()>4 or local.hour<9 or (local.hour>=18 and datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()==local.date())): return base
+    base={**previous,'url':EXCHANGE,'quote':quote}
+    if quote and previous.get('status')=='ok':
+        day=datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()
+        expected=local.date()
+        if local.hour<9: expected-=datetime.timedelta(days=1)
+        while expected.weekday()>4: expected-=datetime.timedelta(days=1)
+        if day>=expected and (local.weekday()>4 or local.hour<9 or local.hour>=18): return base
     errors=[]
-    for span in (['CURRENT_TRADING_DAY'] if quote else ['CURRENT_TRADING_DAY','PREVIOUS_TRADING_DAY']):
+    for span in ['CURRENT_TRADING_DAY','PREVIOUS_TRADING_DAY']:
+        if span=='PREVIOUS_TRADING_DAY' and quote and datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()==local.date(): break
         try:
             req=urllib.request.Request(EXCHANGE+'/download/EQUITIES/'+span+'/OSL',headers={'User-Agent':'Borsradar KOA delayed data/1.0'})
             with urllib.request.urlopen(req,timeout=70) as response:
                 fresh=trades(response.read(65000000),asof)
-            if not quote or fresh['at']>=quote['at']: quote=fresh
+            if quote and fresh['at']<quote['at']: raise ValueError('Eldre enn lagret handel')
+            quote=fresh
+            today=datetime.datetime.fromisoformat(quote['at']).astimezone(OSLO).date()==local.date()
+            if not today and local.weekday()<5 and (local.hour,local.minute)>=(9,15):
+                return dict(url=EXCHANGE,quote=quote,updated=asof.isoformat(),status='limited',window=span,
+                    provider='Sist bekreftede handel',note='Ingen nyere handel bekreftet')
+            if span=='PREVIOUS_TRADING_DAY':
+                return dict(url=EXCHANGE,quote=quote,updated=asof.isoformat(),status='ok',window=span,
+                    provider='Forrige handelsdag',fallback=True)
             return dict(url=EXCHANGE,quote=quote,updated=asof.isoformat(),status='ok',window=span)
         except Exception as e: errors.append(span+': '+str(e)[:185])
     return {**base,'status':'error','error':' / '.join(errors)}
@@ -385,7 +454,7 @@ def news_archive(previous,current):
             events[url]=dict(title=title[:240],url=url,date=at.isoformat(),day=day,kind=kind)
     prev=previous.get('sources',{}).get('Shortregister',{})
     ss=current['sources'].get('Shortregister',{})
-    if ss.get('status')=='ok' and prev.get('total') is not None and ss.get('total') is not None and (ss['total']!=prev['total'] or ss.get('rows',[])[:1]!=prev.get('rows',[])[:1]):
+    if ss.get('status')=='ok' and prev.get('total') is not None and ss.get('total') is not None and (ss['total']!=prev['total'] or ss.get('positionDate', '')>prev.get('positionDate','') and prev.get('positionDate') or (not ss.get('fallback') and not prev.get('fallback') and ss.get('rows',[])[:1]!=prev.get('rows',[])[:1])):
         url=ss['url']+'#'+stamp.strftime('%Y%m%d%H%M%S')
         title=('Offentlig short: %.2f %% → %.2f %%' % (prev['total'],ss['total'])).replace('.',',')
         if ss['total']==prev['total']: title='Ny posisjonsrad i shortregisteret · uendret offentlig sum'
