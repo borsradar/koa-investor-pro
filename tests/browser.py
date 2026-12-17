@@ -68,6 +68,17 @@ if(typeof sourceHealth==='function'){
  check(sourceHealth({A:{status:'error',updated:at}},at,t).failed[0]==='A')
  check(sourceHealth({A:{status:'limited',updated:at}},at,t).limited[0]==='A')
 }
+{
+ const t=Date.parse('2027-02-01T10:00:00Z')
+ activity=[]
+ refreshHighlights(t)
+ check($('nx').hidden)
+ activity=[{kind:'Konkurrent',title:'ZF steering actuator',date:new Date(t-3600000).toISOString(),url:'https://example.org/story'}]
+ refreshHighlights(t)
+ check(!$('nx').hidden && $('nx').innerText.includes('ZF steering actuator') && recentBrief(t).includes('ZF steering actuator'))
+ refreshHighlights(t+31*86400000)
+ check($('nx').hidden && !recentBrief(t+31*86400000))
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
