@@ -124,7 +124,7 @@ def reader(host,deadline):
         body=fetch(url)
         last=time.monotonic()
         return body
-    read.maps=[m for m in (robots.site_maps() or []) if 'news' in m.lower() and publisher(m)==host and m.endswith('.xml')]
+    read.maps=[m for m in (robots.site_maps() or []) if 'news' in urllib.parse.urlsplit(m).path.lower() and publisher(m)==host and m.endswith('.xml')]
     return read
 
 def direct_items(raw,host):
@@ -132,6 +132,8 @@ def direct_items(raw,host):
     root=ET.fromstring(raw)
     for node in root.iter(): node.tag=node.tag.split('}')[-1]
     if root.tag not in ('feed','rss','urlset'): raise ValueError('feed')
+    if root.tag=='urlset' and not any(n.findtext('news/title') and n.findtext('news/publication_date') for n in root.findall('url')):
+        raise ValueError('no news metadata')
     rows={}
     for item in (root.findall('channel/item')+root.findall('entry')+root.findall('url'))[:150]:
         title=' '.join((item.findtext('title') or item.findtext('news/title') or '').split())
@@ -165,6 +167,10 @@ def dated_links(page,url):
 def discover(previous,current):
     registry=previous.get('discovery',{})
     sites={h:v for h,v in registry.items() if publisher('https://'+h)==h and v['seen']>(clock-datetime.timedelta(days=45)).isoformat()}
+    for entry in sites.values():
+        if entry.get('feed','').endswith('/sitemap.xml') and not entry.get('rows'):
+            entry.pop('feed')
+            entry['due']=''
     for name in feed_names+['Oppfølging']:
         for a in current['sources'].get(name,{}).get('articles',[]):
             h=a.get('publisher')
@@ -534,6 +540,9 @@ def news_archive(previous,current):
     stamp=datetime.datetime.fromisoformat(current['attempt'])
     cutoff=stamp-datetime.timedelta(days=32)
     events={a['url']:a for a in previous.get('events',[]) if a['date']>=cutoff.isoformat()}
+    for a in events.values():
+        if a['kind']=='Bransje' and re.search(r'\b(nexteer|schaeffler|zf|bosch)\b',a['title'],re.I) and re.search(r'steer.by.wire|steering actuator',a['title'],re.I):
+            a['kind']='Konkurrent'
     for key in ['Oppfølging','Styring','Selskap','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']+[k for k in current['sources'] if k.startswith('Direkte · ')]:
         for article in current['sources'].get(key,{}).get('articles',[]):
             title=article.get('title') or ''
