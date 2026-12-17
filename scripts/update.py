@@ -115,13 +115,20 @@ def discover(previous,current):
         for a in current['sources'][name].get('articles',[]):
             h=a.get('publisher')
             if not h or not re.search(r'kongsberg\s*automotive|nexteer|steer.by.wire|road wheel actuator',a['title'],re.I): continue
-            sites.setdefault(h,dict(due='',rows=[]))['seen']=now
+            if re.search(r'seasonal returns|price target|stock forecast|KOAO.ST',a['title'],re.I): continue
+            candidate=sites.setdefault(h,dict(due='',rows=[]))
+            candidate['seen']=now
+            if publisher(a['url'])==h and len(a['url'])<=1024:
+                candidate['sample']=a['url']
+            if re.search(r'steer.by.wire|actuator|nexteer|truck|warranty|contract|litigation',a['title'],re.I):
+                candidate['specialist']=True
     priority=lambda h:(not bool(sites[h]['rows']),not bool(sites[h].get('feed')),not bool(sites[h]['due']),sites[h]['due'])
-    sites={h:sites[h] for h in sorted(sites,key=priority)[:80]}
+    # Keep working feeds and rotate failed candidates behind new publishers.
+    sites={h:sites[h] for h in sorted(sites,key=lambda h:(not bool(sites[h].get('feed')),bool(sites[h].get('fails')),priority(h)))[:80]}
     deadline=time.monotonic()+26
     due=[h for h in sites if sites[h]['due']<=now]
     active=[h for h in due if sites[h].get('feed')]
-    fresh=[h for h in due if h not in active]
+    fresh=sorted([h for h in due if h not in active],key=lambda h:(bool(sites[h].get('fails')),not sites[h].get('specialist'),not re.search('auto|truck|machine|steer',h)))
     for h in (active[:2]+fresh[:2]+active[2:]+fresh[2:])[:4]:
         if time.monotonic()>=deadline: break
         entry=sites[h]
@@ -131,6 +138,7 @@ def discover(previous,current):
             if not url:
                 home='https://'+h+'/'
                 parser=Links()
+                if entry.get('sample') and entry.get('fails',0)%2: home=entry['sample']
                 parser.feed(read(home).decode(errors='replace'))
                 options=[urllib.parse.urljoin(home,u) for u in parser.urls if u]
                 options=[u for u in options if publisher(u)==h and 'comment' not in u.lower()]
