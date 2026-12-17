@@ -1,6 +1,209 @@
 {
-  "attempt": "2026-12-17T15:01:59.871952+00:00",
+  "attempt": "2026-12-17T15:25:05.387666+00:00",
   "sources": {
+    "Leverandører": {
+      "url": "https://news.google.com/rss/search?q=%28Nexteer+OR+Schaeffler+OR+%22Knorr-Bremse%22+OR+%22ZF+Friedrichshafen%22+OR+%22Bosch+Mobility%22%29+%28steering+OR+%22by-wire%22+OR+%22commercial+vehicles%22+OR+results%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": "limited",
+      "error": "Google News i pause · Bing News utilgjengelig",
+      "updated": "2026-12-17T15:01:59.871952+00:00",
+      "articles": [
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Nexteer Enters New Autonomous Mobility Markets with Class 7 & 8 Production Launch and Heavy Equipment Program Award - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMEM3UXF4M2dSank3a2N0N1A0TDVmeVdXYmJEQ0xHVW81TTBOcnB2RlJuXzZ6OWVOczFzZDVtLUJzNkxLamhhbXY5dmYtdnhCT3J1QkE1WHhEU2JfMkYtcmM1bDhpZGFXd2lJaHlaNk9ObE1pbGRjdEp3VW40QVNQenhUNmFvZU1ZYUNpREhfTHFaTURIZmYwZ09hRVVzaExTXzFZdDJ3?oc=5",
+          "date": "Thu, 10 Dec 2026 14:16:00 GMT"
+        },
+        {
+          "publisher": "www.tradingview.com",
+          "title": "Nexteer Automotive Group Ltd. Starts Truck Program, Wins Heavy Equipment Award - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcEJZZi1ZQTRCUkpMZ1pQUjFwYl93QnpNMWU5cFNQUnl0RklFYUNON3prM0xwVjZXSEl1Y1lrVUxHRUtVM0pmeXVWRGxPakllZ1NCYlVwNWNPUlJUQlJ1SkZoclJSODJ3ekhGR3o5RUM3aUFuZWREdExGa2FmQlRSSld1TFBadzUyN0FZZTdhTnc1NjdKRG4tR1pVdFRYdzdnQlBiV2R5Zk1vaDNtazdVSndKWExuUkhKSjhGM3FoYmgwN25sY05ZMkxROUxfMEYyVVdvMA?oc=5",
+          "date": "Tue, 08 Dec 2026 14:00:00 GMT"
+        },
+        {
+          "publisher": "autonews.gasgoo.com",
+          "title": "Inside Schaeffler's Steer-by-Wire Technology - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQT2hWanVrQUhJTkQyVHh6cHFVeldFZ0s0b0RHQlBKX1NYV2dTbl9mUVBpdzlmeDBqNFRrT1lKMlBjdU1DTk9vbnJaVkZmOEZvZlVFWk0zM0RSRHU2bWk2MTlwdTVoZ21hUkdmcnNQMXpib2ZQc0FDOV93WVluYlVwWDMtMVRHdUYtMHR0TExwcXZrNFY1aXNFSngwMTdkUnNOZDVLSnRxRkNBZw?oc=5",
+          "date": "Fri, 20 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.autonews.com",
+          "title": "Aptiv, Lear, ZF among suppliers to win Automotive News PACE Awards - Automotive News",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNM2lpamk1V0xiR3FsZUR2MXZ6bjFUNTRfZkQ2d2VqcFNLd1BUZUhKcndHZW90Y3c4NGs4ME80Y19nMEtsb1BhRWxlWm50djE5WWJiMW5vZm1IcmpsYUZuRVdDbmc4X0hiZ2x2X3dsTXdGT21RdnM1ZzNDU2paM08ydVJlWDJaZw?oc=5",
+          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "thebrakereport.com",
+          "title": "ZF Hybrid Brake-by-Wire Wins PACE Award, Production Set for 2028 - The BRAKE Report",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaUg0dE9vb1NiZmRuM2MxRFdBYVFKdmE4OWxvTGQzQlUzQVlsMDF3RzBJcWpuclFHa21kTlFwVV9lQnhoY1g3WTl4UFFfZHQ1SGRMUUh4alBuWEFEQXBWa1lkei1peGNlY2RjdjVpVjRTM0VfaUdnNFBsRUFMNkthYXJqZ2Q?oc=5",
+          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Nexteer's HMDD Wins Innovation Awards from PACE Pilot, CES and AutoTech Breakthrough - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVHQ1Vm9GSXloaFpUTXJoZE13YUFNMzVYZTdsbXNpUll2NEozRlRZcHlqc2JoVDJMb0d1SmZpRkNtT2xKTWFhRnlid0tTWVRkazJucGxQSTlzSUpJbG1TRXNXRndaV1dtSjl0MEtTNUJSd29rNmdUSnpLeFhwdVFpdV9XVXliQURXOU1PSjJ3eFNQazVFenBlSHNmNEMyUQ?oc=5",
+          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
+        }
+      ],
+      "provider": "Andre temasøk og nyhetsstrømmer"
+    },
+    "Nyheter": {
+      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22&format=rss&setlang=en-US",
+      "status": "ok",
+      "updated": "2026-12-17T15:25:05.387666+00:00",
+      "articles": [
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Read This Before Judging Kongsberg Automotive ASA’s (OB:KOA) ROE",
+          "url": "https://finance.yahoo.com/news/read-judging-kongsberg-automotive-asa-063427551.html",
+          "date": "Mon, 05 Nov 2018 22:34:00 GMT"
+        },
+        {
+          "publisher": "www.marketscreener.com",
+          "title": "Kongsberg Automotive to Secure EUR175 Million Senior Bank Facilities",
+          "url": "https://www.marketscreener.com/news/kongsberg-automotive-to-secure-eur175-million-senior-bank-facilities-ce7850d8dc8bf625",
+          "date": "Thu, 10 Dec 2026 21:24:00 GMT"
+        },
+        {
+          "publisher": "www.theglobeandmail.com",
+          "title": "Kongsberg Automotive Announces Conditional Bond Redemption",
+          "url": "https://www.theglobeandmail.com/investing/markets/markets-news/Tipranks/9263211/kongsberg-automotive-announces-conditional-bond-redemption/",
+          "date": "Sun, 13 Dec 2026 01:36:00 GMT"
+        },
+        {
+          "publisher": "markets.ft.com",
+          "title": "Kongsberg Automotive signs new five-year bank financing with DNB and Danske Bank, improving credit terms",
+          "url": "https://markets.ft.com/data/announce/full?dockey=3272-7b53e5cd_ed73_48f1_95a3_ccfe14d6fb12-4GQ3O17RRUVMSIJGI31K3PJALG",
+          "date": "Thu, 10 Dec 2026 09:35:00 GMT"
+        },
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Kongsberg Automotive ASA (OB:KOA): What Does It Mean For Your Portfolio?",
+          "url": "https://finance.yahoo.com/news/kongsberg-automotive-asa-ob-koa-093059428.html",
+          "date": "Fri, 08 Jun 2018 02:30:00 GMT"
+        },
+        {
+          "publisher": "www.forbes.com",
+          "title": "Kongsberg Automotive Fosters Autonomy At Work In Anticipation Of Industry 5.0 Trends",
+          "url": "https://www.forbes.com/sites/sap/2020/12/14/kongsberg-automotive-fosters-autonomy-at-work-in-anticipation-of-industry-50-trends/",
+          "date": "Mon, 14 Dec 2020 00:30:00 GMT"
+        },
+        {
+          "publisher": "www.nasdaq.com",
+          "title": "Kongsberg Automotive To Acquire Remaining Stake In Chassis Autonomy",
+          "url": "https://www.nasdaq.com/articles/kongsberg-automotive-acquire-remaining-stake-chassis-autonomy",
+          "date": "Mon, 11 Aug 2025 17:00:00 GMT"
+        },
+        {
+          "publisher": "seekingalpha.com",
+          "title": "Kongsberg Automotive ASA (KGAUF) Analyst/Investor Day Transcript",
+          "url": "https://seekingalpha.com/article/4854443-kongsberg-automotive-asa-kgauf-analyst-investor-day-transcript",
+          "date": "Thu, 18 Dec 2025 14:27:00 GMT"
+        },
+        {
+          "publisher": "news.cision.com",
+          "title": "KONGSBERG AUTOMOTIVE TO DIVEST ITS LDC BUSINESS UNIT TO SUPRAJIT ENGINEERING LIMITED",
+          "url": "https://news.cision.com/kongsberg-automotive-asa/r/kongsberg-automotive-to-divest-its-ldc-business-unit-to-suprajit-engineering-limited,c3442578",
+          "date": "Thu, 28 Oct 2021 07:19:00 GMT"
+        },
+        {
+          "publisher": "www.prnewswire.com",
+          "title": "Lear to Acquire Kongsberg Automotive's Interior Comfort Systems Business Unit",
+          "url": "https://www.prnewswire.com/news-releases/lear-to-acquire-kongsberg-automotives-interior-comfort-systems-business-unit-301411546.html",
+          "date": "Thu, 28 Oct 2021 16:09:00 GMT"
+        },
+        {
+          "publisher": "www.autonews.com",
+          "title": "Lear to buy Kongsberg Automotive's comfort seating unit for $202 million",
+          "url": "https://www.autonews.com/suppliers/auto-supplier-lear-pay-202-million-kongsberg-automotives-seating-unit",
+          "date": "Thu, 28 Oct 2021 17:00:00 GMT"
+        }
+      ],
+      "provider": "Bing News",
+      "nextCheck": "2026-12-17T15:40:05.387666+00:00",
+      "fallback": true,
+      "note": "Google News i pause"
+    },
+    "Garantier og rettstvister": {
+      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28warranty+OR+lawsuit+OR+litigation%29&format=rss&setlang=en-US",
+      "status": "ok",
+      "updated": "2026-12-17T14:58:05.760729+00:00",
+      "articles": [],
+      "provider": "Bing News",
+      "nextCheck": "2026-12-17T15:58:05.760729+00:00",
+      "fallback": true,
+      "note": "Google News i pause"
+    },
+    "Bransjenyheter": {
+      "url": "https://www.bing.com/news/search?q=automotive+supplier+steer+by+wire&format=rss&setlang=en-US",
+      "status": "ok",
+      "updated": "2026-12-17T14:58:05.760729+00:00",
+      "articles": [
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Steer-by-Wire Market Global Report 2024-2025 & 2031 Featuring 15 Key OEMs and 12 Tier I Suppliers and Module Integrators Including ZF Friedrickshafen, JTEKT, Nexteer Automotive ...",
+          "url": "https://finance.yahoo.com/news/steer-wire-market-global-report-102700009.html",
+          "date": "Thu, 05 Feb 2026 02:27:00 GMT"
+        },
+        {
+          "publisher": "www.timesargus.com",
+          "title": "Nexteer Sponsored Automotive Chassis-by-Wire Standards Research Group Meeting Advancing Steer-by-Wire Standards in China",
+          "url": "https://www.timesargus.com/ap/state/nexteer-sponsored-automotive-chassis-by-wire-standards-research-group-meeting-advancing-steer-by-wire-standards/article_5485f2db-30d5-5b6c-b57d-31339d457a6f.html",
+          "date": "Tue, 06 Jan 2026 01:05:00 GMT"
+        },
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Changes Are Underway at Astemo Americas - A Leading Auto Supplier",
+          "url": "https://finance.yahoo.com/news/changes-underway-astemo-americas-leading-160000369.html",
+          "date": "Mon, 09 Jun 2025 09:00:00 GMT"
+        },
+        {
+          "publisher": "www.just-auto.com",
+          "title": "Thyssenkrupp and Inovance partner on steer-by-wire systems",
+          "url": "https://www.just-auto.com/news/thyssenkrupp-inovance-steer-by-wire-systems/",
+          "date": "Thu, 15 Oct 2026 03:50:00 GMT"
+        },
+        {
+          "publisher": "www.just-auto.com",
+          "title": "Nexteer puts steer-by-wire into series production",
+          "url": "https://www.just-auto.com/news/nexteer-puts-steer-by-wire-into-series-production/",
+          "date": "Thu, 30 Apr 2026 09:50:00 GMT"
+        },
+        {
+          "publisher": "electrek.co",
+          "title": "Rivian is working on a steer-by-wire system – and rear wheel steering (updated)",
+          "url": "https://electrek.co/2025/08/11/looks-like-rivian-is-working-on-a-steer-by-wire-system/",
+          "date": "Mon, 11 Aug 2025 19:07:00 GMT"
+        },
+        {
+          "publisher": "www.nature.com",
+          "title": "Steer-By-Wire Control Strategies in Autonomous Vehicles",
+          "url": "https://www.nature.com/nature-index/topics/l4/steer-by-wire-control-strategies-in-autonomous-vehicles",
+          "date": "Sun, 13 Apr 2025 17:00:00 GMT"
+        },
+        {
+          "publisher": "www.usatoday.com",
+          "title": "Will steer-by-wire systems become more popular in 2026? Here's what drivers need to know",
+          "url": "https://www.usatoday.com/story/cars/research/2026/01/05/steer-by-wire-meaning-cars-using-technology/87971401007/",
+          "date": "Mon, 05 Jan 2026 11:31:00 GMT"
+        },
+        {
+          "publisher": "www.designnews.com",
+          "title": "More Power, Range & Steer-by-Wire Tech for Lexus RZ EV Crossover",
+          "url": "https://www.designnews.com/automotive-engineering/lexus-rz-2026-upgrade-more-power-range-steer-by-wire-tech-for-ev-crossover",
+          "date": "Wed, 16 Jul 2025 15:03:00 GMT"
+        },
+        {
+          "publisher": "www.msn.com",
+          "title": "New Mercedes EQS steer-by-wire review: luxury EV gets a yoke",
+          "url": "https://www.msn.com/en-gb/cars/news/new-mercedes-eqs-steer-by-wire-review-luxury-ev-gets-a-yoke/ar-AA200Vzm",
+          "date": "Thu, 02 Apr 2026 09:03:00 GMT"
+        }
+      ],
+      "provider": "Bing News",
+      "nextCheck": "2026-12-17T15:58:05.760729+00:00",
+      "fallback": true,
+      "note": "Google News i pause"
+    },
     "Styring": {
       "url": "https://news.google.com/rss/search?q=%28Nexteer+OR+Schaeffler+OR+ZF+OR+Bosch%29+%28%22Class+8%22+OR+%22Class+7%22+OR+%22steer+by+wire%22+OR+%22redundant+steering%22+OR+%22heavy+equipment%22+OR+%22autonomous+truck%22%29+when%3A32d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
@@ -329,195 +532,10 @@
       "fallback": false,
       "note": ""
     },
-    "Leverandører": {
-      "url": "https://news.google.com/rss/search?q=%28Nexteer+OR+Schaeffler+OR+%22Knorr-Bremse%22+OR+%22ZF+Friedrichshafen%22+OR+%22Bosch+Mobility%22%29+%28steering+OR+%22by-wire%22+OR+%22commercial+vehicles%22+OR+results%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "status": "limited",
-      "error": "Google News 429 · Bing News utilgjengelig",
-      "updated": "2026-12-17T15:01:59.871952+00:00",
-      "articles": [
-        {
-          "publisher": "finance.yahoo.com",
-          "title": "Nexteer Enters New Autonomous Mobility Markets with Class 7 & 8 Production Launch and Heavy Equipment Program Award - Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMEM3UXF4M2dSank3a2N0N1A0TDVmeVdXYmJEQ0xHVW81TTBOcnB2RlJuXzZ6OWVOczFzZDVtLUJzNkxLamhhbXY5dmYtdnhCT3J1QkE1WHhEU2JfMkYtcmM1bDhpZGFXd2lJaHlaNk9ObE1pbGRjdEp3VW40QVNQenhUNmFvZU1ZYUNpREhfTHFaTURIZmYwZ09hRVVzaExTXzFZdDJ3?oc=5",
-          "date": "Thu, 10 Dec 2026 14:16:00 GMT"
-        },
-        {
-          "publisher": "www.tradingview.com",
-          "title": "Nexteer Automotive Group Ltd. Starts Truck Program, Wins Heavy Equipment Award - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOcEJZZi1ZQTRCUkpMZ1pQUjFwYl93QnpNMWU5cFNQUnl0RklFYUNON3prM0xwVjZXSEl1Y1lrVUxHRUtVM0pmeXVWRGxPakllZ1NCYlVwNWNPUlJUQlJ1SkZoclJSODJ3ekhGR3o5RUM3aUFuZWREdExGa2FmQlRSSld1TFBadzUyN0FZZTdhTnc1NjdKRG4tR1pVdFRYdzdnQlBiV2R5Zk1vaDNtazdVSndKWExuUkhKSjhGM3FoYmgwN25sY05ZMkxROUxfMEYyVVdvMA?oc=5",
-          "date": "Tue, 08 Dec 2026 14:00:00 GMT"
-        },
-        {
-          "publisher": "autonews.gasgoo.com",
-          "title": "Inside Schaeffler's Steer-by-Wire Technology - Gasgoo",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQT2hWanVrQUhJTkQyVHh6cHFVeldFZ0s0b0RHQlBKX1NYV2dTbl9mUVBpdzlmeDBqNFRrT1lKMlBjdU1DTk9vbnJaVkZmOEZvZlVFWk0zM0RSRHU2bWk2MTlwdTVoZ21hUkdmcnNQMXpib2ZQc0FDOV93WVluYlVwWDMtMVRHdUYtMHR0TExwcXZrNFY1aXNFSngwMTdkUnNOZDVLSnRxRkNBZw?oc=5",
-          "date": "Fri, 20 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.autonews.com",
-          "title": "Aptiv, Lear, ZF among suppliers to win Automotive News PACE Awards - Automotive News",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNM2lpamk1V0xiR3FsZUR2MXZ6bjFUNTRfZkQ2d2VqcFNLd1BUZUhKcndHZW90Y3c4NGs4ME80Y19nMEtsb1BhRWxlWm50djE5WWJiMW5vZm1IcmpsYUZuRVdDbmc4X0hiZ2x2X3dsTXdGT21RdnM1ZzNDU2paM08ydVJlWDJaZw?oc=5",
-          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "thebrakereport.com",
-          "title": "ZF Hybrid Brake-by-Wire Wins PACE Award, Production Set for 2028 - The BRAKE Report",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOaUg0dE9vb1NiZmRuM2MxRFdBYVFKdmE4OWxvTGQzQlUzQVlsMDF3RzBJcWpuclFHa21kTlFwVV9lQnhoY1g3WTl4UFFfZHQ1SGRMUUh4alBuWEFEQXBWa1lkei1peGNlY2RjdjVpVjRTM0VfaUdnNFBsRUFMNkthYXJqZ2Q?oc=5",
-          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "finance.yahoo.com",
-          "title": "Nexteer's HMDD Wins Innovation Awards from PACE Pilot, CES and AutoTech Breakthrough - Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVHQ1Vm9GSXloaFpUTXJoZE13YUFNMzVYZTdsbXNpUll2NEozRlRZcHlqc2JoVDJMb0d1SmZpRkNtT2xKTWFhRnlid0tTWVRkazJucGxQSTlzSUpJbG1TRXNXRndaV1dtSjl0MEtTNUJSd29rNmdUSnpLeFhwdVFpdV9XVXliQURXOU1PSjJ3eFNQazVFenBlSHNmNEMyUQ?oc=5",
-          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
-        }
-      ],
-      "provider": "Andre temasøk og nyhetsstrømmer"
-    },
-    "Nyheter": {
-      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22&format=rss&setlang=en-US",
-      "status": "ok",
-      "updated": "2026-12-17T14:58:05.760729+00:00",
-      "articles": [
-        {
-          "publisher": "finance.yahoo.com",
-          "title": "Read This Before Judging Kongsberg Automotive ASA’s (OB:KOA) ROE",
-          "url": "https://finance.yahoo.com/news/read-judging-kongsberg-automotive-asa-063427551.html",
-          "date": "Mon, 05 Nov 2018 22:34:00 GMT"
-        },
-        {
-          "publisher": "www.theglobeandmail.com",
-          "title": "Kongsberg Automotive Announces Conditional Bond Redemption",
-          "url": "https://www.theglobeandmail.com/investing/markets/markets-news/Tipranks/9263211/kongsberg-automotive-announces-conditional-bond-redemption/",
-          "date": "Sun, 13 Dec 2026 01:36:00 GMT"
-        },
-        {
-          "publisher": "www.marketscreener.com",
-          "title": "Kongsberg Automotive to Secure EUR175 Million Senior Bank Facilities",
-          "url": "https://www.marketscreener.com/news/kongsberg-automotive-to-secure-eur175-million-senior-bank-facilities-ce7850d8dc8bf625",
-          "date": "Thu, 10 Dec 2026 21:24:00 GMT"
-        },
-        {
-          "publisher": "markets.ft.com",
-          "title": "Kongsberg Automotive signs new five-year bank financing with DNB and Danske Bank, improving credit terms",
-          "url": "https://markets.ft.com/data/announce/full?dockey=3272-7b53e5cd_ed73_48f1_95a3_ccfe14d6fb12-4GQ3O17RRUVMSIJGI31K3PJALG",
-          "date": "Thu, 10 Dec 2026 09:35:00 GMT"
-        },
-        {
-          "publisher": "finance.yahoo.com",
-          "title": "Here's Why I Think Kongsberg Automotive (OB:KOA) Is An Interesting Stock",
-          "url": "https://finance.yahoo.com/news/heres-why-think-kongsberg-automotive-073104866.html",
-          "date": "Fri, 17 May 2019 00:31:00 GMT"
-        },
-        {
-          "publisher": "www.nasdaq.com",
-          "title": "Kongsberg Automotive To Acquire Remaining Stake In Chassis Autonomy",
-          "url": "https://www.nasdaq.com/articles/kongsberg-automotive-acquire-remaining-stake-chassis-autonomy",
-          "date": "Mon, 11 Aug 2025 17:00:00 GMT"
-        },
-        {
-          "publisher": "news.cision.com",
-          "title": "KONGSBERG AUTOMOTIVE TO DIVEST ITS LDC BUSINESS UNIT TO SUPRAJIT ENGINEERING LIMITED",
-          "url": "https://news.cision.com/kongsberg-automotive-asa/r/kongsberg-automotive-to-divest-its-ldc-business-unit-to-suprajit-engineering-limited,c3442578",
-          "date": "Thu, 28 Oct 2021 07:19:00 GMT"
-        },
-        {
-          "publisher": "news.cision.com",
-          "title": "KONGSBERG AUTOMOTIVE TAKES MOMENTOUS STEP INTO THE FUTURE DIVESTMENT OF THE INTERIOR COMFORT SYSTEMS BUSINESS UNIT",
-          "url": "https://news.cision.com/kongsberg-automotive-asa/r/kongsberg-automotive-takes-momentous-step-into-the-future-divestment-of-the-interior-comfort-systems,c3443085",
-          "date": "Thu, 28 Oct 2021 16:52:00 GMT"
-        }
-      ],
-      "provider": "Bing News",
-      "nextCheck": "2026-12-17T15:13:05.760729+00:00",
-      "fallback": true,
-      "note": "Google News i pause"
-    },
-    "Garantier og rettstvister": {
-      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28warranty+OR+lawsuit+OR+litigation%29&format=rss&setlang=en-US",
-      "status": "ok",
-      "updated": "2026-12-17T14:58:05.760729+00:00",
-      "articles": [],
-      "provider": "Bing News",
-      "nextCheck": "2026-12-17T15:58:05.760729+00:00",
-      "fallback": true,
-      "note": "Google News i pause"
-    },
-    "Bransjenyheter": {
-      "url": "https://www.bing.com/news/search?q=automotive+supplier+steer+by+wire&format=rss&setlang=en-US",
-      "status": "ok",
-      "updated": "2026-12-17T14:58:05.760729+00:00",
-      "articles": [
-        {
-          "publisher": "finance.yahoo.com",
-          "title": "Steer-by-Wire Market Global Report 2024-2025 & 2031 Featuring 15 Key OEMs and 12 Tier I Suppliers and Module Integrators Including ZF Friedrickshafen, JTEKT, Nexteer Automotive ...",
-          "url": "https://finance.yahoo.com/news/steer-wire-market-global-report-102700009.html",
-          "date": "Thu, 05 Feb 2026 02:27:00 GMT"
-        },
-        {
-          "publisher": "www.timesargus.com",
-          "title": "Nexteer Sponsored Automotive Chassis-by-Wire Standards Research Group Meeting Advancing Steer-by-Wire Standards in China",
-          "url": "https://www.timesargus.com/ap/state/nexteer-sponsored-automotive-chassis-by-wire-standards-research-group-meeting-advancing-steer-by-wire-standards/article_5485f2db-30d5-5b6c-b57d-31339d457a6f.html",
-          "date": "Tue, 06 Jan 2026 01:05:00 GMT"
-        },
-        {
-          "publisher": "finance.yahoo.com",
-          "title": "Changes Are Underway at Astemo Americas - A Leading Auto Supplier",
-          "url": "https://finance.yahoo.com/news/changes-underway-astemo-americas-leading-160000369.html",
-          "date": "Mon, 09 Jun 2025 09:00:00 GMT"
-        },
-        {
-          "publisher": "www.just-auto.com",
-          "title": "Thyssenkrupp and Inovance partner on steer-by-wire systems",
-          "url": "https://www.just-auto.com/news/thyssenkrupp-inovance-steer-by-wire-systems/",
-          "date": "Thu, 15 Oct 2026 03:50:00 GMT"
-        },
-        {
-          "publisher": "www.just-auto.com",
-          "title": "Nexteer puts steer-by-wire into series production",
-          "url": "https://www.just-auto.com/news/nexteer-puts-steer-by-wire-into-series-production/",
-          "date": "Thu, 30 Apr 2026 09:50:00 GMT"
-        },
-        {
-          "publisher": "electrek.co",
-          "title": "Rivian is working on a steer-by-wire system – and rear wheel steering (updated)",
-          "url": "https://electrek.co/2025/08/11/looks-like-rivian-is-working-on-a-steer-by-wire-system/",
-          "date": "Mon, 11 Aug 2025 19:07:00 GMT"
-        },
-        {
-          "publisher": "www.nature.com",
-          "title": "Steer-By-Wire Control Strategies in Autonomous Vehicles",
-          "url": "https://www.nature.com/nature-index/topics/l4/steer-by-wire-control-strategies-in-autonomous-vehicles",
-          "date": "Sun, 13 Apr 2025 17:00:00 GMT"
-        },
-        {
-          "publisher": "www.usatoday.com",
-          "title": "Will steer-by-wire systems become more popular in 2026? Here's what drivers need to know",
-          "url": "https://www.usatoday.com/story/cars/research/2026/01/05/steer-by-wire-meaning-cars-using-technology/87971401007/",
-          "date": "Mon, 05 Jan 2026 11:31:00 GMT"
-        },
-        {
-          "publisher": "www.designnews.com",
-          "title": "More Power, Range & Steer-by-Wire Tech for Lexus RZ EV Crossover",
-          "url": "https://www.designnews.com/automotive-engineering/lexus-rz-2026-upgrade-more-power-range-steer-by-wire-tech-for-ev-crossover",
-          "date": "Wed, 16 Jul 2025 15:03:00 GMT"
-        },
-        {
-          "publisher": "www.msn.com",
-          "title": "New Mercedes EQS steer-by-wire review: luxury EV gets a yoke",
-          "url": "https://www.msn.com/en-gb/cars/news/new-mercedes-eqs-steer-by-wire-review-luxury-ev-gets-a-yoke/ar-AA200Vzm",
-          "date": "Thu, 02 Apr 2026 09:03:00 GMT"
-        }
-      ],
-      "provider": "Bing News",
-      "nextCheck": "2026-12-17T15:58:05.760729+00:00",
-      "fallback": true,
-      "note": "Google News i pause"
-    },
     "Børsmeldinger": {
       "url": "https://live.euronext.com/en/listview/company-press-release/59247",
       "status": "ok",
-      "updated": "2026-12-17T15:01:59.871952+00:00",
+      "updated": "2026-12-17T15:25:05.387666+00:00",
       "fingerprint": "96fd061e757ef1c5856d0c9625f50fd07cf81935f152e8822960250486869a6d",
       "changed": false,
       "last_change": null,
@@ -526,7 +544,7 @@
     "Investor Relations": {
       "url": "https://www.kongsbergautomotive.com/investor-relations/",
       "status": "ok",
-      "updated": "2026-12-17T15:01:59.871952+00:00",
+      "updated": "2026-12-17T15:25:05.387666+00:00",
       "fingerprint": "8817fabcd8a16c681d7d99774b08edbf226b8db6205a270e9175a32545bc01ec",
       "changed": false,
       "last_change": null,
@@ -535,7 +553,7 @@
     "Shortregister": {
       "url": "https://ssr.finanstilsynet.no/Home/Details/NO0003033102",
       "status": "ok",
-      "updated": "2026-12-17T15:01:59.871952+00:00",
+      "updated": "2026-12-17T15:25:05.387666+00:00",
       "total": 0.0,
       "rows": [
         [
@@ -911,7 +929,7 @@
     "Steer By Wire": {
       "url": "https://www.kongsbergautomotive.com/products-services/commercial-vehicles/steer-by-wire/road-wheel-actuator-5000/",
       "status": "ok",
-      "updated": "2026-12-17T15:01:59.871952+00:00",
+      "updated": "2026-12-17T15:25:05.387666+00:00",
       "fingerprint": "05d394b9e3d0f22b683ac57e70558c59619e27c399190b67da47cc521c29751f",
       "changed": false,
       "last_change": null,
@@ -920,7 +938,7 @@
     "Valuta": {
       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
       "status": "ok",
-      "updated": "2026-12-17T15:01:59.871952+00:00",
+      "updated": "2026-12-17T15:25:05.387666+00:00",
       "rates": {
         "EUR/NOK": 10.76,
         "USD/NOK": 10.045747362524509,
@@ -931,7 +949,7 @@
     "Selskap": {
       "url": "https://www.kongsbergautomotive.com/media-news/press-releases/",
       "status": "ok",
-      "updated": "2026-12-17T15:01:59.871952+00:00",
+      "updated": "2026-12-17T15:25:05.387666+00:00",
       "articles": [
         {
           "title": "December 11, 2026 KOA01 – Exercise of Call Option",
@@ -1056,14 +1074,14 @@
       "url": "https://marketdata.euronext.com/data-reporting-service/trades-file",
       "quote": {
         "price": 2.08,
-        "at": "2026-12-17T14:46:28.584614+00:00",
-        "publication": "2026-12-17T14:46:28.584651+00:00",
+        "at": "2026-12-17T15:03:24.839768+00:00",
+        "publication": "2026-12-17T15:03:24.839788+00:00",
         "notice": "© 2026 Euronext N.V. All Rights Reserved. The information, data, analysis and delayed (pre- and post-)trade data contained herein (i) include the proprietary information of Euronext and its content providers, (ii) may not be copied or further disseminated, by any media whatsoever, except as specifically authorized by Euronext, (iii) do not constitute investment advice, (iv) are provided solely for informational purposes and (v) are not warranted to be complete, accurate or timely.",
         "isin": "NO0003033102",
         "venue": "XOSL",
         "currency": "NOK"
       },
-      "updated": "2026-12-17T15:02:07.356208+00:00",
+      "updated": "2026-12-17T15:25:09.924033+00:00",
       "status": "ok",
       "window": "CURRENT_TRADING_DAY"
     },
@@ -1095,7 +1113,7 @@
     "Bing News": {}
   },
   "financials": {
-    "archiveAt": "2026-12-17T15:01:59.871952+00:00",
+    "archiveAt": "2026-12-17T15:25:05.387666+00:00",
     "alternate": {},
     "reports": {
       "2025Q4": {
@@ -1674,7 +1692,7 @@
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-asa-annual-report-2025/": "2026-12-17",
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive--strong-earnings-momentum-and-cash-generation-in-a-stabilizing-market/": "2026-12-17"
     },
-    "attempt": "2026-12-17T15:01:59.871952+00:00"
+    "attempt": "2026-12-17T15:25:05.387666+00:00"
   },
   "searchLog": {
     "Styring og tungtransport": {
@@ -1712,7 +1730,7 @@
     "www.fleetequipmentmag.com": {
       "due": "2026-12-17T15:29:17.135888+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true,
       "feed": "https://www.fleetequipmentmag.com/feed/",
       "checked": "2026-12-17T07:29:17.135888+00:00",
@@ -1748,7 +1766,7 @@
     "seekingalpha.com": {
       "due": "2026-12-17T18:19:32.344183+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://seekingalpha.com/article/4854443-kongsberg-automotive-asa-kgauf-analyst-investor-day-transcript",
       "feed": "https://seekingalpha.com/sitemap_news.xml",
       "checked": "2026-12-17T10:19:32.344183+00:00",
@@ -1758,7 +1776,7 @@
     "www.just-auto.com": {
       "due": "2026-12-17T22:58:05.760729+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://www.just-auto.com/news/nexteer-puts-steer-by-wire-into-series-production/",
       "specialist": true,
       "feed": "https://www.just-auto.com/feed/",
@@ -1768,159 +1786,149 @@
     "electrek.co": {
       "due": "2026-12-17T22:58:05.760729+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://electrek.co/2025/08/11/looks-like-rivian-is-working-on-a-steer-by-wire-system/",
       "specialist": true,
       "feed": "https://electrek.co/feed/",
       "checked": "2026-12-17T14:58:05.760729+00:00",
       "fails": 0
     },
-    "www.usatoday.com": {
-      "due": "",
+    "www.thetrucker.com": {
+      "due": "2026-12-17T23:01:59.871952+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
+      "specialist": true,
+      "feed": "https://www.thetrucker.com/feed",
+      "checked": "2026-12-17T15:01:59.871952+00:00",
+      "fails": 0
+    },
+    "www.usatoday.com": {
+      "due": "2026-12-18T03:25:05.387666+00:00",
+      "rows": [],
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://www.usatoday.com/story/cars/research/2026/01/05/steer-by-wire-meaning-cars-using-technology/87971401007/",
-      "specialist": true
+      "specialist": true,
+      "reason": "402",
+      "fails": 1
     },
     "www.designnews.com": {
-      "due": "",
+      "due": "2026-12-18T03:25:05.387666+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://www.designnews.com/automotive-engineering/lexus-rz-2026-upgrade-more-power-range-steer-by-wire-tech-for-ev-crossover",
-      "specialist": true
+      "specialist": true,
+      "reason": "403",
+      "fails": 1
     },
     "www.msn.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://www.msn.com/en-gb/cars/news/new-mercedes-eqs-steer-by-wire-review-luxury-ev-gets-a-yoke/ar-AA200Vzm",
       "specialist": true
     },
     "www.ttnews.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
     },
     "www.freightwaves.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
     },
     "www.ccjdigital.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
     },
     "www.wsj.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
-    },
-    "www.truckpartsandservice.com": {
-      "due": "2026-12-18T03:01:59.871952+00:00",
-      "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
-      "specialist": true,
-      "reason": "403",
-      "fails": 1
     },
     "www.marketscale.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00"
+      "seen": "2026-12-17T15:25:05.387666+00:00"
     },
     "www.fleetowner.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
     },
     "www.moderntiredealer.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
     },
     "www.overdriveonline.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
-    },
-    "www.truckinginfo.com": {
-      "due": "2026-12-18T03:01:59.871952+00:00",
-      "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
-      "specialist": true,
-      "reason": "no feed",
-      "fails": 1
-    },
-    "www.truckingdive.com": {
-      "due": "2026-12-18T03:01:59.871952+00:00",
-      "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
-      "specialist": true,
-      "reason": "403",
-      "fails": 1
     },
     "www.logisticsmgmt.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
-    },
-    "www.thetrucker.com": {
-      "due": "2026-12-17T23:01:59.871952+00:00",
-      "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
-      "specialist": true,
-      "feed": "https://www.thetrucker.com/feed",
-      "checked": "2026-12-17T15:01:59.871952+00:00",
-      "fails": 0
     },
     "www.powerprogress.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00"
+      "seen": "2026-12-17T15:25:05.387666+00:00"
     },
     "www.ajot.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00"
+      "seen": "2026-12-17T15:25:05.387666+00:00"
     },
     "www.bulktransporter.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
     },
     "www.daimlertruck.com": {
-      "due": "",
+      "due": "2026-12-18T03:25:05.387666+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
-      "specialist": true
+      "seen": "2026-12-17T15:25:05.387666+00:00",
+      "specialist": true,
+      "reason": "302",
+      "fails": 1
     },
     "www.trucknews.com": {
-      "due": "",
+      "due": "2026-12-18T03:25:05.387666+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
-      "specialist": true
+      "seen": "2026-12-17T15:25:05.387666+00:00",
+      "specialist": true,
+      "reason": "403",
+      "fails": 1
     },
     "tlimagazine.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
     },
     "katu.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true
+    },
+    "www.prnewswire.com": {
+      "due": "",
+      "rows": [],
+      "seen": "2026-12-17T15:25:05.387666+00:00",
+      "sample": "https://www.prnewswire.com/news-releases/lear-to-acquire-kongsberg-automotives-interior-comfort-systems-business-unit-301411546.html"
     },
     "uk.finance.yahoo.com": {
       "due": "2026-12-17T18:50:50.750081+00:00",
@@ -1937,14 +1945,14 @@
     "www.tradingview.com": {
       "due": "2026-12-17T18:50:50.750081+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "fails": 1,
       "specialist": true
     },
     "www.marketscreener.com": {
       "due": "2026-12-17T18:50:50.750081+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "fails": 1,
       "sample": "https://www.marketscreener.com/news/kongsberg-automotive-to-secure-eur175-million-senior-bank-facilities-ce7850d8dc8bf625",
       "specialist": true
@@ -1959,10 +1967,10 @@
     "news.cision.com": {
       "due": "2026-12-17T18:52:04.801708+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true,
       "fails": 1,
-      "sample": "https://news.cision.com/kongsberg-automotive-asa/r/kongsberg-automotive-takes-momentous-step-into-the-future-divestment-of-the-interior-comfort-systems,c3443085"
+      "sample": "https://news.cision.com/kongsberg-automotive-asa/r/kongsberg-automotive-to-divest-its-ldc-business-unit-to-suprajit-engineering-limited,c3442578"
     },
     "themachinemaker.com": {
       "due": "2026-12-17T18:52:04.801708+00:00",
@@ -1974,8 +1982,9 @@
     "www.autonews.com": {
       "due": "2026-12-17T18:52:04.801708+00:00",
       "rows": [],
-      "seen": "2026-12-17T13:43:45.536328+00:00",
-      "fails": 1
+      "seen": "2026-12-17T15:25:05.387666+00:00",
+      "fails": 1,
+      "sample": "https://www.autonews.com/suppliers/auto-supplier-lear-pay-202-million-kongsberg-automotives-seating-unit"
     },
     "www.reveliolabs.com": {
       "due": "2026-12-17T18:57:22.108403+00:00",
@@ -2005,7 +2014,7 @@
     "finance.yahoo.com": {
       "due": "2026-12-17T18:58:22.628800+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "fails": 1,
       "specialist": true,
       "sample": "https://finance.yahoo.com/news/steer-wire-market-global-report-102700009.html"
@@ -2056,7 +2065,7 @@
       "due": "2026-12-17T19:00:56.408242+00:00",
       "rows": [],
       "specialist": true,
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "reason": "robots",
       "fails": 1
     },
@@ -2079,7 +2088,7 @@
     "autonews.gasgoo.com": {
       "due": "2026-12-17T19:31:00.836300+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "specialist": true,
       "checked": "2026-12-17T07:29:17.135888+00:00",
       "fails": 1,
@@ -2168,7 +2177,7 @@
     "www.theglobeandmail.com": {
       "due": "2026-12-17T21:29:29.695899+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://www.theglobeandmail.com/investing/markets/markets-news/Tipranks/9263211/kongsberg-automotive-announces-conditional-bond-redemption/",
       "reason": "limit",
       "fails": 1
@@ -2176,7 +2185,7 @@
     "markets.ft.com": {
       "due": "2026-12-17T21:29:29.695899+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://markets.ft.com/data/announce/full?dockey=3272-7b53e5cd_ed73_48f1_95a3_ccfe14d6fb12-4GQ3O17RRUVMSIJGI31K3PJALG",
       "reason": "301",
       "fails": 1
@@ -2184,7 +2193,7 @@
     "www.nasdaq.com": {
       "due": "2026-12-17T22:19:32.344183+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://www.nasdaq.com/articles/kongsberg-automotive-acquire-remaining-stake-chassis-autonomy",
       "reason": "TimeoutError",
       "fails": 1
@@ -2192,7 +2201,7 @@
     "www.forbes.com": {
       "due": "2026-12-17T22:19:32.344183+00:00",
       "rows": [],
-      "seen": "2026-12-17T14:31:43.611189+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://www.forbes.com/sites/sap/2020/12/14/kongsberg-automotive-fosters-autonomy-at-work-in-anticipation-of-industry-50-trends/",
       "reason": "403",
       "fails": 1
@@ -2200,7 +2209,7 @@
     "www.timesargus.com": {
       "due": "2026-12-18T02:58:05.760729+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://www.timesargus.com/ap/state/nexteer-sponsored-automotive-chassis-by-wire-standards-research-group-meeting-advancing-steer-by-wire-standards/article_5485f2db-30d5-5b6c-b57d-31339d457a6f.html",
       "specialist": true,
       "reason": "no feed",
@@ -2209,10 +2218,34 @@
     "www.nature.com": {
       "due": "2026-12-18T02:58:05.760729+00:00",
       "rows": [],
-      "seen": "2026-12-17T15:01:59.871952+00:00",
+      "seen": "2026-12-17T15:25:05.387666+00:00",
       "sample": "https://www.nature.com/nature-index/topics/l4/steer-by-wire-control-strategies-in-autonomous-vehicles",
       "specialist": true,
       "reason": "303",
+      "fails": 1
+    },
+    "www.truckpartsandservice.com": {
+      "due": "2026-12-18T03:01:59.871952+00:00",
+      "rows": [],
+      "seen": "2026-12-17T15:25:05.387666+00:00",
+      "specialist": true,
+      "reason": "403",
+      "fails": 1
+    },
+    "www.truckinginfo.com": {
+      "due": "2026-12-18T03:01:59.871952+00:00",
+      "rows": [],
+      "seen": "2026-12-17T15:25:05.387666+00:00",
+      "specialist": true,
+      "reason": "no feed",
+      "fails": 1
+    },
+    "www.truckingdive.com": {
+      "due": "2026-12-18T03:01:59.871952+00:00",
+      "rows": [],
+      "seen": "2026-12-17T15:25:05.387666+00:00",
+      "specialist": true,
+      "reason": "403",
       "fails": 1
     }
   },
