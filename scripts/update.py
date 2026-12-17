@@ -112,9 +112,18 @@ def reader(host,deadline):
         finally: c.close()
     robots=urllib.robotparser.RobotFileParser()
     robots.parse(fetch('https://'+host+'/robots.txt').decode(errors='replace').splitlines())
+    rate=robots.request_rate(agent)
+    gap=max(robots.crawl_delay(agent) or 0,rate.seconds if rate else 0)
+    last=time.monotonic()
     def read(url):
-        if not robots.can_fetch(agent,url) or robots.crawl_delay(agent) or robots.request_rate(agent): raise ValueError('robots')
-        return fetch(url)
+        nonlocal last
+        if not robots.can_fetch(agent,url): raise ValueError('robots denied')
+        wait=max(0,last+gap-time.monotonic())
+        if time.monotonic()+wait+1>=deadline: raise ValueError('crawl delay')
+        if wait: time.sleep(wait)
+        body=fetch(url)
+        last=time.monotonic()
+        return body
     read.maps=[m for m in (robots.site_maps() or []) if 'news' in m.lower() and publisher(m)==host and m.endswith('.xml')]
     return read
 
@@ -156,8 +165,8 @@ def dated_links(page,url):
 def discover(previous,current):
     registry=previous.get('discovery',{})
     sites={h:v for h,v in registry.items() if publisher('https://'+h)==h and v['seen']>(clock-datetime.timedelta(days=45)).isoformat()}
-    for name in feed_names:
-        for a in current['sources'][name].get('articles',[]):
+    for name in feed_names+['Oppfølging']:
+        for a in current['sources'].get(name,{}).get('articles',[]):
             h=a.get('publisher')
             if not h or not re.search(r'kongsberg\s*automotive|nexteer|steer.by.wire|road wheel actuator',a['title'],re.I): continue
             if re.search(r'seasonal returns|price target|stock forecast|KOAO.ST',a['title'],re.I): continue
@@ -242,7 +251,7 @@ def rss_read(url,source):
         if not domain and parts.hostname not in ('news.google.com','www.bing.com','bing.com'): domain=publisher(href)
         rows.append(dict(publisher=domain,title=title[:320],url=href,date=x.findtext('pubDate')))
         if len(rows)>=40: break
-    if not rows and (len(channel.findall('item')) or source!=feed_names[1]):
+    if not rows and source!='Oppfølging' and (len(channel.findall('item')) or source!=feed_names[1]):
         raise ValueError('Ingen relevante RSS-treff')
     if not rows and not channel.findtext('title'): raise ValueError('Tom kanal')
     return rows
@@ -298,6 +307,57 @@ def news_sources(prior):
         if name not in result:
             result[name]=dict(url=sources[name],status='error',error=' · '.join(notes),updated=olditem.get('updated'),articles=[])
     return result,state
+
+# Rotate follow-up searches. Only controlled keywords are sent to search providers.
+TRACKS={
+    'Styring og tungtransport':(r'nexteer|steer.by.wire|road wheel actuator|redundant steering','(Nexteer OR Bosch OR ZF OR Schaeffler) ("steer by wire" OR "steering actuator" OR "Class 8" OR "heavy equipment")'),
+    'Garantier og tvister':(r'warrant(?:y|ies)|recall|lawsuit|litigation|court|garanti|søksmål|rettssak','(recall OR litigation OR settlement OR warranty OR lawsuit OR garantisak OR søksmål)'),
+    'Kontrakter':(r'contract|award|kontrakt|business win|order intake','(contract OR awarded OR kontrakt OR "business wins" OR "order intake")'),
+    'Omstilling':(r'closur|restructur|savings|cluses|besparels|nedbemann','(restructuring OR Cluses OR savings OR closure OR kostnadskutt)'),
+    'Steer By Wire':(r'steer.by.wire|road wheel actuator|\bsbw\b','("steer by wire" OR "road wheel actuator" OR SBW)'),
+    'Finansiering og utbytte':(r'dividend|refinanc|buyback|utbytte|bond|KOA01','(dividend OR utbytte OR refinancing OR KOA01 OR bond)')
+}
+def follow(previous,current):
+    log=dict(previous.get('searchLog',{}))
+    current['searchLog']=log
+    prior=previous.get('sources',{}).get('Oppfølging',{})
+    if prior.get('nextCheck','')>now:
+        current['sources']['Oppfølging']=prior
+        return
+    recent=[x for x in previous.get('events',[]) if x['date']>=(clock-datetime.timedelta(days=7)).isoformat()]
+    def rank(topic):
+        pattern=TRACKS[topic][0]
+        hits=[x for x in recent if re.search(pattern,x['title'],re.I) and (topic=='Styring og tungtransport' or x['kind'] in ('Selskap','Medier'))]
+        last=log.get(topic,{}).get('at','')
+        fresh=any(x['date']>last for x in hits)
+        overdue=last and last<(clock-datetime.timedelta(hours=8)).isoformat()
+        return (0 if overdue else 1 if fresh else 2 if not last else 3 if not hits else 4,last)
+    topic=min(TRACKS,key=rank)
+    pattern,terms=TRACKS[topic]
+    competitor=topic=='Styring og tungtransport'
+    if not competitor: terms='"Kongsberg Automotive" '+terms
+    urls={'Google News':'https://news.google.com/rss/search?'+urlencode(dict(q=terms+' when:30d',hl='en-US',gl='US',ceid='US:en')),
+          'Bing News':'https://www.bing.com/news/search?'+urlencode(dict(q=terms,format='rss',setlang='en-US'))}
+    note=topic
+    for provider,url in urls.items():
+        state=current['feedState']
+        if state.get(provider,{}).get('retry','')>now: continue
+        try:
+            rows=[]
+            for a in rss_read(url,'Oppfølging'):
+                if not re.search(pattern,a['title'],re.I): continue
+                if not re.search(r'\b(nexteer|bosch|zf|schaeffler)\b' if competitor else r'kongsberg\s*automotive|\bKOA01\b',a['title'],re.I): continue
+                if parsedate_to_datetime(a['date'])>=clock-datetime.timedelta(days=30): rows.append(a)
+            state[provider]={}
+            log[topic]=dict(at=now,count=len(rows))
+            current['sources']['Oppfølging']=dict(url=url,status='ok',updated=now,articles=rows,provider=provider,note=note,nextCheck=(clock+datetime.timedelta(minutes=60)).isoformat())
+            return
+        except Exception as exc:
+            code=getattr(exc,'code',None)
+            if code in (403,429,503):
+                n=state.get(provider,{}).get('failures',0)+1
+                state[provider]=dict(retry=pause_until(exc,n),failures=n,code=code)
+    current['sources']['Oppfølging']=dict(status='error',url=urls['Google News'],articles=[],updated=prior.get('updated'),error=topic+' · søk i pause',nextCheck=(clock+datetime.timedelta(minutes=30)).isoformat())
 
 def local_backup(data):
     src=data['sources']
@@ -474,7 +534,7 @@ def news_archive(previous,current):
     stamp=datetime.datetime.fromisoformat(current['attempt'])
     cutoff=stamp-datetime.timedelta(days=32)
     events={a['url']:a for a in previous.get('events',[]) if a['date']>=cutoff.isoformat()}
-    for key in ['Styring','Selskap','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']+[k for k in current['sources'] if k.startswith('Direkte · ')]:
+    for key in ['Oppfølging','Styring','Selskap','Nyheter','Garantier og rettstvister','Leverandører','Lastebilmarked','Bransjenyheter']+[k for k in current['sources'] if k.startswith('Direkte · ')]:
         for article in current['sources'].get(key,{}).get('articles',[]):
             title=article.get('title') or ''
             url=article.get('url') or ''
@@ -510,6 +570,7 @@ def news_archive(previous,current):
     return sorted(events.values(),key=lambda a:a['date'],reverse=True)[:500]
 
 local_backup(out)
+follow(old,out)
 discover(old,out)
 out['events']=news_archive(old,out)
 
