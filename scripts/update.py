@@ -447,6 +447,33 @@ def local_backup(data):
 out={"attempt":now,"sources":{}}
 feeds,out["feedState"]=news_sources(old)
 out["sources"].update(feeds)
+from zoneinfo import ZoneInfo
+OSLO=ZoneInfo("Europe/Oslo")
+UTC=datetime.timezone.utc
+def exchange_notices(raw):
+    """Extract dated KOA rows. Reject other issuers and non-Euronext links."""
+    page=raw.decode('utf8','replace')
+    alerts=[]
+    for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>',page,re.I|re.S):
+        cells=re.findall(r'<td\b[^>]*>(.*?)</td>',tr,re.I|re.S)
+        labels=[' '.join(html.unescape(re.sub(r'<[^>]+>',' ',x)).split()) for x in cells]
+        if len(labels)<3 or 'KONGSBERG AUTOMOTIVE' not in [v.upper().removesuffix(' ASA') for v in labels]: continue
+        m=re.search(r'(\d\d? [A-Za-z]{3} 20\d\d) (\d\d:\d\d) (CEST|CET)',labels[0])
+        if not m: continue
+        try: dt=datetime.datetime.strptime(m[1]+' '+m[2],'%d %b %Y %H:%M').replace(tzinfo=OSLO)
+        except ValueError: continue
+        if dt.tzname()!=m[3]: continue
+        idx=next(i for i,v in enumerate(labels) if v.upper().removesuffix(' ASA')=='KONGSBERG AUTOMOTIVE')+1
+        if idx>=len(labels) or not labels[idx]: continue
+        u=sources['Børsmeldinger']+'#'+dt.strftime('%Y%m%d%H%M')+'-'+hashlib.sha256(labels[idx].encode()).hexdigest()[:10]
+        for href in re.findall(r'href=["\x27]([^"\x27]+)',cells[idx],re.I):
+            url=urllib.parse.urljoin(sources['Børsmeldinger'],html.unescape(href))
+            if url.startswith(('https://live.euronext.com/en/products/','https://live.euronext.com/en/product/','https://newsweb.oslobors.no/message/')):
+                u=url
+                break
+        alerts.append(dict(title=labels[idx][:240],url=u,date=dt.astimezone(UTC).isoformat()))
+    return alerts
+
 for name,url in sources.items():
     if name in feed_names: continue
     prev=old.get("sources",{}).get(name,{})
@@ -467,6 +494,12 @@ for name,url in sources.items():
             item["rates"]={"EUR/NOK":rates["NOK"],"USD/NOK":rates["NOK"]/rates["USD"],"PLN/NOK":rates["NOK"]/rates["PLN"]}
             item["date"]=next((x.attrib["time"] for x in root.iter() if "time" in x.attrib),None)
         else:
+            if name=='Børsmeldinger':
+                notices=exchange_notices(raw)
+                if notices:
+                    item['articles']=notices
+                else:
+                    item.update(status='limited',provider='Kun sidekontroll',note='Kunne ikke lese daterte meldinger')
             clean=re.sub(rb"<(script|style)\b[^>]*>.*?</\1>",b"",raw,flags=re.S|re.I)
             clean=re.sub(rb"<[^>]+>",b" ",clean)
             clean=b" ".join(clean.split())
@@ -637,6 +670,10 @@ def news_archive(previous,current):
             elif sector(title) or re.search(r'(steer.by.wire|road wheel actuator|class 8.*orders?|orders?.*class 8)',title,re.I): kind='Bransje'
             else: continue
             events[url]=dict(title=title[:240],url=url,date=at.isoformat(),day=day or bool(article.get('dayOnly')),kind=kind,found=stamp.isoformat(),publisher=article.get('publisher'))
+    for a in current['sources'].get('Børsmeldinger',{}).get('articles',[]):
+        if not cutoff<=datetime.datetime.fromisoformat(a['date'])<=stamp: continue
+        if a['url'] not in events:
+            events[a['url']]=dict(**a,kind='Børs',day=False,found=stamp.isoformat(),publisher='Euronext')
     prev=previous.get('sources',{}).get('Shortregister',{})
     ss=current['sources'].get('Shortregister',{})
     if ss.get('status')=='ok' and prev.get('total') is not None and ss.get('total') is not None and (ss['total']!=prev['total'] or ss.get('positionDate', '')>prev.get('positionDate','') and prev.get('positionDate') or (not ss.get('fallback') and not prev.get('fallback') and ss.get('rows',[])[:1]!=prev.get('rows',[])[:1])):
