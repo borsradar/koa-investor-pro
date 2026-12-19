@@ -175,6 +175,23 @@ if(typeof sourceHealth==='function'){
  comparison(sample)
  check(!$('relative').querySelector('svg'))
 }
+{
+ const now=Date.parse('2026-12-19T12:00:00Z')
+ const call={kind:'Selskap',title:'KOA01 Exercise of Call Option',url:'https://example.org/2026/koa01--exercise-of-call-option/',date:'2026-12-11T00:00:00Z'}
+ const duplicate={...call,kind:'Børs',url:'https://example.org/exchange',found:'2026-12-19T11:00:00Z'}
+ check(!deskRows([call,duplicate],0,{at:'2026-12-19T10:00:00Z',urls:[call.url]},now).length)
+ check(!useful({kind:'Medier',title:'Kongsberg Automotive Share Price (KOA.OL)'}))
+ check(useful({kind:'Medier',title:'Kongsberg Automotive wins steering contract'}))
+ const events=['Class 8 orders climb','Class 8 orders fall'].map((title,i)=>({kind:'Bransje',date:'2026-12-19T10:00:00Z',title,url:'https://example.org/'+i}))
+ check(deskRows(events,24,null,now).length===2)
+ activity=[call,...events]
+ drawDesk(data,now)
+ check($('dueNow').textContent.includes('22. des.') && $('dayNow').textContent.includes('2 bransje'))
+ drawDesk(data,Date.parse('2026-12-30T12:00:00Z'))
+ check(!$('dueNow').textContent.includes('KOA01'))
+ $('dayNow').click()
+ check(deskPeriod===24 && channel==='all')
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
