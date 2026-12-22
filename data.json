@@ -1,6 +1,508 @@
 {
-  "attempt": "2026-12-22T11:24:55.851711+00:00",
+  "attempt": "2026-12-22T12:10:57.401525+00:00",
   "sources": {
+    "Leverandører": {
+      "url": "https://news.google.com/rss/search?q=%28Nexteer+OR+Schaeffler+OR+%22Knorr-Bremse%22+OR+%22ZF+Friedrichshafen%22+OR+%22Bosch+Mobility%22%29+%28steering+OR+%22by-wire%22+OR+%22commercial+vehicles%22+OR+results%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
+      "status": "ok",
+      "updated": "2026-12-22T12:10:57.401525+00:00",
+      "articles": [
+        {
+          "publisher": "newsroom.knorr-bremse.com",
+          "title": "Knorr-Bremse delivers another strong quarter - Newsroom Knorr-Bremse",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPc05wSnEtVW84WjlOMjRjeWF6ZldlVktvcGpmZFd1RktYLWRxbzVnbjRORlkwRWhvTU5lNi14M0s0XzJXMnBKcklWUnJCOF9DM2RoeERmTFl2LS1KY0RkVHNTaE40aWUtWDNVbDJ3OWROZ0ZreU1oblhCaVlub2JRbnhsd21tc29qT0E?oc=5",
+          "date": "Wed, 28 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "thebrakereport.com",
+          "title": "Knorr-Bremse Q3 Results: Operating EBIT Margin Rises to 14.6% - The BRAKE Report",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9wdkdVMDk4dUR0d3RnOS1KWDh4OWJSR0JkX0VqYnI4cFJNaHBqU0M0T1JmOXdmbkxDOS03ZUpMVWVuUlU2QVg2NTZzTFlPOXctRzBIWEcwQndVZkVKZkRnVHF6UU9LNVU?oc=5",
+          "date": "Thu, 29 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "autonews.gasgoo.com",
+          "title": "Nexteer's New Liuzhou Plant Officially Opens - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVk5oV2twUExGV25MR0FONDVrS0lqMkpDMHZqenVROFlCNmhUNGVVdWFaTjYwTXB1RkY5M1ZXbHpYSXA4X2JrR0lvVWtQa2I3b09jc2JxOW5vNTZqTFkxY24yMjh3NmMwM0pyN29wbDZlNEVJZ2J5R3psUGo2Y2JkWDJHRXdBRWJ2U3pwcHNzUzFZRExFa1JNTVB2OGQwMWxIQWxhcHNSY2o?oc=5",
+          "date": "Tue, 29 Sep 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.fleetequipmentmag.com",
+          "title": "Schaeffler Showcases Integrated Steer-by-Wire, Active Suspension Technologies - Fleet Equipment Magazine",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNV0RqajZDcjM3YmVZYXlMWTVQVjdHRnZzT0RkVk9Wemt6TnBzSTFSNVBsb3owY3cxX0k2d0V3ZzBvbUlMNjdMUE9hZEdhSjlITEEtanNaU250RjU1TzVqMlRmTW8tMGctXzNUWm5YWmxvclFpaWx3R2V5STBXX0p6VGROYw?oc=5",
+          "date": "Thu, 24 Sep 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.mlive.com",
+          "title": "Workforce reduction confirmed at Nexteer Automotive operations in Saginaw County - MLive.com",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOVm9tNF8yb20zOVVBY1Eya3dFTTVtczg0ejB1LTJhMUdMYmNpaVo4MUtheWtDWTZTdmY0dS00cVN4cHZseEp4WmFKQS1FOEhNQWNEeGlQSWNmbUxESnZxdklvZkRQSVJxb2hGRy1BWVB3aFRQNllDeWV1dGhoV0lZX3VPYmo2QWNHVVpaSjVCQnpRa3ZxWmlHcjZzYUdlN2tpMlU0OVJBX3J6N01oNzdzUGdZT083aXJKekVrX05IWEpIQXp2WGtZVjNNdXRSaENxaDVJ?oc=5",
+          "date": "Tue, 10 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.brakeandfrontend.com",
+          "title": "Steer by Wire Separates Wheel Control From Driver Feedback - Brake & Front End",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSlVlRVhqUnF6SlJLcW1RYU1BSEJ4UFVVZnFFSEFMVkhJZ1hfOXUwdDEwUjZ5cjJoZE5FS0RLdzl0ejlZVVF1Zl9TejlTUkxSVmt0QjVoX3dKSUc1Y3FzRHB1RjV4eVVia25oZmNMZExac1VwVDZkblVYRWJxVWl4amU4TzVjVmgwQXdFVDdUMTBQeGJWd1o4?oc=5",
+          "date": "Fri, 25 Sep 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Why Nexteer Automotive Group (SEHK:1316) Fell Even As Profit Rose - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeVY5dThITmtYRGYzV18xU19DVzdsTmNUUk9DcTdFdVlGMmpsVXVuQWxGZ0hYMnBuTTkyYXRGWV83QzVuSE92UktQbDhVT1VEZldpWm1NWnJYR21UdEIzRzhjdUlDYnNYWW12TEhQWUFiT1ktS1J0ZlVRT01Yd3JhTmxxTjU0Y3FrSWdmd0Y1ajVFQkpXVExtSk5lbHhPTFk?oc=5",
+          "date": "Sat, 19 Dec 2026 10:09:09 GMT"
+        },
+        {
+          "publisher": "www.just-auto.com",
+          "title": "Nexteer opens assembly plant in Brazil to supply steering systems to BYD - Just Auto",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBZX2d0NkcwbXVRRFFESVgzNUYydXM5Rkozd3g2ZC1McEFKejdiSVpFZ2pId1dvQWd2QWw1cUN5QTZjZXNvZnM0bkROdDBGXzh0RW1aOVpiazFCX3ZGREVES0tqYVhSSHdqUjJVaHotRmgzdlNORWc?oc=5",
+          "date": "Fri, 23 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.trendingtopics.eu",
+          "title": "Auto Supplier Schaeffler Cuts 3,460 Jobs, Bets on Robots - trendingtopics.eu",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5zRUxuVzFQc3VzS1UzYlNLLW9mYS1VR2txclluRlVXcm9Tb2lpS3BQWS1RMTZWUF93Vk1MbS1yT0lIaEN2RGo1M1NUUE45eEludGhXaHRvTkRtdWNZTlJWTEx6OWxHVW54clpF?oc=5",
+          "date": "Tue, 03 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.autoevolution.com",
+          "title": "GM Recalls Chevy Express and GMC Savana Vans for Potential Steering Gear Assembly Issue - autoevolution",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPY29Qc3NLcTJSUHdadWJiV1BUODc5Q0FaRWhsaDVYNk9sQTJUMDltb21saGhuRUdaM2V2RU00TFh3VW5vcEFFckxhcXhKQVhsVnVIYWFfT0VXdHpPMGI4eDh4VXA1ak9NeFJ0Z2tLTk1MTXhTQTNyT3lCcHZwekJIMzJfUVVQb1RhcDBEaG0td3d0LXhsVEl1MEZ5MVlvaTQ3Q1pqQnhwYlgzLS1obmpaeUJBUGFNSmE0RzN5OWlwZmJUT2E2c3VuVUdIRE14b0E?oc=5",
+          "date": "Thu, 05 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "es.tradingview.com",
+          "title": "Knorr-Bremse Targets €10B Revenue, 16% Margin in Growth Beyond Push - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPNFFnaHp0YjVKSnBJTC1lcW5IV252Snc0aU1vbXRFLWhMcmJHTkJKcG5RT01BRmRWTnpJU0NMeWhNa3pGYnR1azVSN1FWVkxjcGczUHpTZHEyWEtPdDhCTVVOQ3RhRzZSX1JPLTAyaFdzTjBKUURCd0V1dHU0Ykd5dXY4b1MxdUxmdk1FSkFiTk9xNlF5UURoc1ZZOWc0N043TzFwMFEzblBnN1JqNDY3b28tXzRQbXlSZ2FfeU5abWpjZw?oc=5",
+          "date": "Wed, 07 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "thebrakereport.com",
+          "title": "Knorr-Bremse Brings Rail Brake-by-Wire to Trenitalia Service - The BRAKE Report",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBfbEUwVThXeDBEYWpwZGtzVGdIQ3JlcHhWSm9rMF83cHMxQXQ1a2ZmR1RJbF9DbHdTcU9xdng1VzZQTmo5bWcxMFBQWjAyRkxYZ2Rlbm5RaDJZdExtTlU1dmVOdEx1YmNORWJYSUVBcFVOb0xJS2MyZVN3?oc=5",
+          "date": "Thu, 24 Sep 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Nexteer Enters New Autonomous Mobility Markets with Class 7 & 8 Production Launch and Heavy Equipment Program Award - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOall0QnN6N25ndDRScGFwQVg2OWViUktzQ2xETGV3UHdEWWxzNHFWLTAzNkNoVHBkV0NXSEVyU1pmcVZMaGQwQmROUklYaGl3UlI4LW1GMFhEZzY2cVF3bWxVTTVQVVEzSmhQWDFuaUdHRW1MejdPZnhvcU5ic1F5LU9UT1FZTk96M1RaakpUNVBZc2NRWG9ZNVFOV3pBdW5iX0hCVmpB?oc=5",
+          "date": "Tue, 08 Dec 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.mlive.com",
+          "title": "Nexteer announces ‘staffing adjustments’ at Saginaw County plant — but provides few specifics - MLive.com",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQaVNYN0JIVWVTdnhQX3Z3SDhmQlZla253T3p6OEpESjdkRlNGNHhFQmFZVkhZS0NMUVBrVWdDMmt5bkE1OFNkUzd6Q3BwY2dBZll0Umx1bkFhVDJaV0p5VzZmczRSczAyR3cwbk83ZExKZVVKXzZVLVM2MHNVaTJDdm8tbG5rZ01SRUFDYjZBYnpvamt2cXlldWRBdXBPSmRDYm9GQXFvYXk3YzBzNkgwR2d3SWJ4WExkdE14X1ZPSWFEeU9UQ3lOdElYWk8yaTNFdTEyOEJFS0thQ0t0X2Vn?oc=5",
+          "date": "Tue, 10 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "autonews.gasgoo.com",
+          "title": "How Humanoid Robots Could Reshape Schaeffler’s Manufacturing and Services - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNUUl2eUdpRndYYUxJQUNqRFpvRFlfbUg1bl91UTVOTDhCVUNURWl2QjNXTTNPazBCd1lVY250OXNoRHlmMjlPU2NKS2RBMDM5SWYwcTd3MmdXQURRaEUxT1l2VzFWdlBZbDdMSzdteEhacE1rby1HZTAwSVJyZmMwM3BudURaSi1LWmRSQi1jb1FReW95cmtLN3dsRDNjUWxJUVMycjRydzlCNTNGT01PbHN2TUtPYU5XQmVZQ2tvcW9xU2pCcHNCUTlaazlXZGc?oc=5",
+          "date": "Sun, 25 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "autonews.gasgoo.com",
+          "title": "Schaeffler Showcases Latest Technologies at China Automotive Symposium - Gasgoo",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNM25UZFMwVm15RDk3dzNUb1dRNzMzNXZYS09kOVJzMXFxU2JFYU1sWHA4Sjg4SjU5Ty04ZmZZZWZFUHhjVlNfZnp3WlNSX2o0Z3ljMy11cFB5T05ka1p3QmI1Nzg0ZzY5ckxXY2NMRGNUQldmX2JMLXpfSWwtS3ZqcE5yT0tOV3hjRVhVbjRWcnQ2QmROenlpbVlLUHBwd01aUEU5N0RZVUlWdGlzWlFGdERMYUJseS1NMl9qblRNUzJBQVRmY0ZfX0tNQzQ?oc=5",
+          "date": "Fri, 06 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "thebrakereport.com",
+          "title": "Knorr-Bremse Expands China Supplier Base, Plans Higher Local Sourcing - The BRAKE Report",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUnB0Nk1QNjY5U290emREaW5LRDNUTF96SnptdXU4MWdFNFN5aE1WVkJYRW80MHFaZU9HUTNCS2ZsY1ZMNWdoMnhGZ0ZJWjFCY0pSODd6blJtV3pWbXVXLXp1cjZUY3Z2YUZVX2ZfLU50bXF1SERaOFo5empUZUNwSkR1NA?oc=5",
+          "date": "Tue, 27 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Nexteer's HMDD Wins Innovation Awards from PACE Pilot, CES and AutoTech Breakthrough - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVHQ1Vm9GSXloaFpUTXJoZE13YUFNMzVYZTdsbXNpUll2NEozRlRZcHlqc2JoVDJMb0d1SmZpRkNtT2xKTWFhRnlid0tTWVRkazJucGxQSTlzSUpJbG1TRXNXRndaV1dtSjl0MEtTNUJSd29rNmdUSnpLeFhwdVFpdV9XVXliQURXOU1PSjJ3eFNQazVFenBlSHNmNEMyUQ?oc=5",
+          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.linkedin.com",
+          "title": "Schaeffler India Q2 FY27 Results: Net profit rises 20.7% to ₹349 crore, revenue up 26.9% - CNBC TV18 - LinkedIn",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTF9ndTBueE93WTJTeHpEcUQ3dHZQaFFWZG1JeWZ2aVFFVjVyalpRRlRmb1MxcTZab0lJcy14S21GNkdTYTZPVEFoSFVfZjJoSEg1VndJOGZ3aWV6QnBtbFlrcjFqTnAyYjZOM2R6SlMtcWt2RXhjWjNZV0JOYjVuRi1tQjF4WnNuMExSVWxsNkd0dTdaNkJ0bkhXLUp5Y0xFVlVxUjRnRUFsQ2pFVEVXdzdRWlhaYzJ4V3c?oc=5",
+          "date": "Tue, 27 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "themachinemaker.com",
+          "title": "Nexteer Automotive Opens New Plant in Liuzhou - Machine Maker",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNaDhwMWVpdkRZR0xuVXlLM3hHcjB5LVhVR3pueWxrbGQwRW9pSU5zM0VhTVI5NWo3RHNnUDFYalhKbEwzR2c4TW05b0JXMTUyRlFuOHhtVkFPMXkxdnNPSmJjOTY4RmVhWWpEWVNMZm9TUHRCaFpFazd4QTctMGFHMnNqdGxUdw?oc=5",
+          "date": "Wed, 30 Sep 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.zf.com",
+          "title": "ZF's Active Safety Technology Solutions - ZF Friedrichshafen",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQSGxSOU1pZEZkVGg5ZG9tby1pUFA3ZGxYUE5MWGZPX21zOThxSWdxcDRwcjFvX3VaY0ZZNFE3MXhrTGdNWU95RVBBVXRlbzdwVF9feEVJLXFaLXpOVUVZUWFLZnlyd2pURHdVVUF5N3UxcmxNM1pwQTdXLVFoWW04X0ZkVGJNdw?oc=5",
+          "date": "Wed, 14 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.tradingview.com",
+          "title": "Schaeffler India Q3 2026 Earnings Call Is Live - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWXh6cV85V0g0NW93LVRxOUk0NnZrbWEydVFPWV81Mnl0T21tOWMtX3gzTXF5bmp2VkNaNXR2ZGNZRWdlVXNsUTU4U3ZZNmpKMFBoeGVsVHdnRXU3SlF5Vnk1aWtIckRtYlMwYldGQWVKNFRTZ20yVzFlT3ZnUEl5bGFCcHhBc3NrZzR3eVNhTFNtMlhNMmNNTlkwS0ZicVhVdVlYWGsxOWNpWFlkSWJqX0hsZXJZQQ?oc=5",
+          "date": "Wed, 28 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.cnbctv18.com",
+          "title": "Schaeffler India shares decline after Q2 results, but there is a bigger trigger in store - CNBC TV18",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTFI1ajBBbHE5LWVJd2dqYkxZbmZZS28tNmdkZndQNndjMERqV2VWZDNKV3Z1UVhYSUUxUEQwMHBMd1ExSTd1dnBtLU1WcjNDM0V4SmRDdGxHRFhKZmgtTUQ1VnZsS2JRSUMtQXZNRnVJWXdfbHFNZTExMHZpUFpQMGNoaURnaHgtWThBODNTUjFHUnpxT2s0Mk9RZUREbEJKUS1UQ2V6SmZ0eXljTkZsS0FnLV93WVA0WnhqTDlmREJSa01FOXFnME92Q2RFZzFYeWlEbDNCelViaS1hTl9oRHpR0gHnAUFVX3lxTE5lYzVqQjRyX3FQa3Fwa0ZrTC1IU2s1aHZqMHNTc1FMTnpYOFM2ejJvQy1mNENsdHgxMkZ6cnZaZ1BYVlZXOWpWa1FtUi02MldsZVZFMGtQbGxYQmUxOXdLY0hPNjJZaU0wSzh2QlR6a0VjbTRBMFdtMDBOVnRoaWlMVkxHb1NCNDBHVzV3X3VxYWNtRzhtSDl3aE9WQ01RckxNdGRTeE9YcG9BMjhtNzNvZ25YS0tlWkhUZEZYTzd5SkR0dlBGN3NHcUFKRHgyMXJ4TVQ5dkJwVnBBbjJnU093MFhhSnhSYw?oc=5",
+          "date": "Wed, 28 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.tradingview.com",
+          "title": "News by CNBC TV18 on TradingView, 2026-10-27 — cnbctv:f3bf50d76094b:0 - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5LUGhwQlNXd25vQXdVVUdOV2NCOTNiZ0JkRGlWU09OM3Q2cHZ2c0hEaWYwUnd3WEFnRDh6VzV5Q084WHFWSG96X01tb01lSWVtaGs0UUprY25tYmNJU2tGWDJqM3NKMEk?oc=5",
+          "date": "Tue, 27 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.railway.supply",
+          "title": "Knorr-Bremse Q3 rail orders fall 10.9% year over year on delayed deals - Railway Supply",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYW5qMklDQk8weVlaWlc5aDhPTU0wSnU5ek5mbHBYVm9xNk9jLVRDYlo2WkpLZndVTWJXZlEtMGxDLW5fWVhTdjhBbXp5RDFiSWo3eWcwcnFKRzhKb3JQU3gxc3JnM1JPdWczUzFMUU02TGRYVnNZZkFMTUdZTkNQWFk2b2F6SlV4azN5amhEb3Z1OHkxOEVfYWJzMDZkUQ?oc=5",
+          "date": "Mon, 02 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.kotakneo.com",
+          "title": "Schaeffler India Shares in Focus as Schaeffler AG Plans ₹3,188 Crore Block Deal at ₹3,400 Per Share - Kotak Neo",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONGJBSFYzeTg1dGpxSjNCUHR3b2FtSWo2TmE2d2tCR2VEYzkwQXIyR0VpNmY2NV8tODN5eFRVeFctVG9WMHE1eUpnUVRiZG9FWHJFcms2SFFMMDc4NGhqMk1xUnhUVDRvT0dvM1VvTjdrRkk0WlFXOHhLT0JJYW9LdVJKWXZVQm4ybEV3MmVQeXNjdDVGM1pUQjZPY0dhQUk?oc=5",
+          "date": "Wed, 25 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "themachinemaker.com",
+          "title": "Nexteer Opens New Assembly Facility Near BYD Plant in Brazil - Machine Maker",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORTB5TnV2UHVxbGRPV1JnNVNqUkQwakdyWUVLNktiN096N25oOVVSOS1GTlpyeUpvWDVYUnVJdGl4T2VIVW9xc0hNbmpDMnJDZ2w0ejFxTXduTXlOektndUJ2RzFVX1IyYWJzQU5TaEE0Y2lQVWtGQ1ZDQU5RaGRPMzc4S01pdkZqSVRBbDNfSU5qUFgwM1dxbnJ3?oc=5",
+          "date": "Sat, 21 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.manilatimes.net",
+          "title": "Nexteer Announces First Share Repurchase Programme of Up to US$60 Million - The Manila Times",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNdmEtVDdTNzcwVkFra3pZTmxiQmUtTFJxNzlBSnB2SVpBbkF1OTF4U1B6dk1ta2MwSVIzUEhIbHI1ZGhybmhWeTVwbV8wYUpGRDZfYTVtTTNDVWJmQ2QtSmpYRmx0d1o4RXN2bE9aQnBORlJRZWFTZ3RlOUJVU0NlelNMb016NVZaTUM1TDBNLU5EY2RRU2JwVVhJYjAtMzktUEd1Um9reU5teTdOZXA1OTU0YkxLVXl2N1RDOVE0OGU2d1RGeHRTWkxmN2M5MHI1UVdKd1ljMGI2eUQ30gHiAUFVX3lxTFBER0gwaG1EMzVQTGVQUnhVWmdsOUJWZWM5QXRGeC10WE1JWU0zTDNqRWt1Z3BNcGF5VkMxLUJzaVBIOFRhQVRZTWtIWDFzWjZWejBWRmthRXBrMmJ5OUZWSGdSdF9SVU80d2pyMURSdWhMMU9CUjdnc2haUS03ejFqMWpmZnJRckRwRjBfNEJndnU4MjZqczVXTGlYYWIzNC1SOG9sZF9ELUFZbUIxbm1iQS0yVzR0RmJLa2RjQ2dhZ3EtSG1xblRYX0l2NlBVbnVPR2R6dkoxREJHckFydmdKZkE?oc=5",
+          "date": "Thu, 12 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.livemint.com",
+          "title": "Schaeffler India block deal: Schaeffler AG likely to sell 6% stake at ₹3,400 apiece; deal size ₹3,188 crore: Report - Livemint",
+          "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQVkhOTjY3bHVyZFhVLXZ2S00yLTE2NG83QUlTTUZVSXljbzdQazdIektKdGczM0RVcUFQaUM4MFNsZUxieFVGaVUtdGU2Zk5nMnNXMHBIc1pVYnFpOXppdzR5dkVFOVhJSEJ0QWltcEFoakViR1lsaTVhZzFJVk9PSzByNjljSTFYcFJYREVUR0dQeUJ2YzBaS1daXzd5ZDdUNDVPRnpkQzRTZTVyZl9mUkpSZVdsb2hUdFprZUVMbW5TdUx1MGZHeEtTZDdSSUE1LUtLWlJteVJFbHBiVlk4M1A0QTNJYTJuejdmeEkzZ2VSRkc5Y3Y4SUZ6QjFIWkdmcUtyNTZYQ2ZCbG84TFHSAZMCQVVfeXFMTVVUblpkVlZDdlZyZkF0MFh3UXdqaHZpSlZFRkxMUFRFSnFQbk9aZmk4UGVPRl9sQlJuQ3ZxUXFBRzFobGl6RVRYSjVmcDFGVHR4dmJha2lPLW94UGg0akF1eEd1MXhEU0Y5b0dBRm5IODRfaFJacUZ1ODNGVDRtb2tteVRNeTFXenY4dk5Kb0E1RDVmU2ZGZjlzZEM5VVhmN1lGV2xtQzFDbGxyNEpXR2ItV3FxMUw1VmNBVUlJTWdLMXQ1M0dkQlpnX3kwOFdzc0JSYlVFNUxKRjlzRHZlSEVlS0MwMTZRQUJtNWE4QUNKWTlfbUpXUVJmdlNtMUhyeWFnT2kxZl9tOFZEV3BHLUpGWTg?oc=5",
+          "date": "Wed, 25 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "bwautoworld.com",
+          "title": "Schaeffler India Q3 Revenue Rises 27.4% To Rs 3,006 Cr, Margins Narrow - BW Auto World",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeHNGT0dMVUNkNnlSd1BsaVJkTVVGYllkWkdRVE5sSVJqOXBPVEszallwYmtOVXJKVVl0M2tFc2FINTFYdExwRGpVMVRsVzdpZVg5aXdxQmtnMGZlaXJDWHVjWmt4ckFselJrS200NlM1dWhWY1A4bjZkb0ZSdTl1NVJuTGs1WHZfUC1WSE9Ja3ppTjhEb3o2Q2YzaFBBU2dkX2dySnNpRm9JN28?oc=5",
+          "date": "Wed, 28 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.multibagg.ai",
+          "title": "Schaeffler India promoter holding falls to 20.78% after sale - Multibagg AI",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSVZFWmhqbGtJcUVaRmc0a2hyc1Q3Nm5QaU1vMFNLb3JSZGF0YUNCUXVMLUM4amtoQkZkVHcyMEF4OHVlUjFnRmwySHNPUWRQOVFGajRtSFF2MzVfR2xBZ0kwYlV5ektkUU9HY0FFSEtDN2NXa25seko1ZC1NUV95eG43Z0E0b2lmaU1CZEJ0SGdoSzFYWVBIVGE1bkh6WEdnWXU4blNJc0l5akdCeXpzZWFxQ182NmM?oc=5",
+          "date": "Thu, 26 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.multibagg.ai",
+          "title": "Schaeffler Schweinfurt Beteiligungs GmbH Discloses Share Sale - Multibagg AI",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNNTJZYzE2VDRYTXJRY2lqUHVOZU1TVktHRmIzYi1zeHl3QkhzLTBzVFA0bmVnSzI5LWQyRU9OZHZJU0pqQ1ROS0k4Sk1qZmtBUm12Um41dDB4TDVITUh3UFhrazJZOXMtd29hVWJsWGU2UGw4Vk5rQnFZV1pyZGNBSXN3VXBzSWs0SV9zNTRfRXFxUVl6akc2dVdlN05fRWtfZEpPRHBJOVNsamQ5cDVjMndXcjJkMm1q?oc=5",
+          "date": "Thu, 26 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.multibagg.ai",
+          "title": "Schaeffler India Q3 cash flow hits Rs 41 crore amid inventory build - Multibagg AI",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPX0VPcWlBVVVBM05GVXdlMFhkeTk5RHFEMlRtVVpDcGhrZGxOUmhUWTV2bXF2MzBVLUZCNzRLeTNQNUlTRjZDZ0N4aXN4TFF3QWFwQmVORHd1LWx2QzNMVlNrdDEtdGlsYUtkR2xHdWgwNFpPMkQxdk1kWndfLUdCR3N3bXN5VTJnT3Jad1BnMGp4aVNiMzI1eEF5TGZSbGVwaFZDOExPVVRuVTUwUkNPcGRxY3Q?oc=5",
+          "date": "Thu, 05 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.multibagg.ai",
+          "title": "Schaeffler India promoter stake falls to 67.63% after sale - Multibagg AI",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMUl5SjNUdHgtSEJVYk1HM1RjRHo2VGlVek9aQlFXdHItTDFudzFwVGh0c2d2ZVNwcDFoenVUdzNBWmhvMGFHUVNIdE1BNWNwU24xV1JTaWMyZ3VGc1N6Z3lvV2w1RU00QmptaHB2NFlMYVg0ZHdNOGZ5NkUwUGswQWVJMWo4aGZmZHR0cUVLUlNMeDk4TjRfT2I3T05YOE9rU0RMSVVMZzdxaGVPRG5PRWFRRW1wS0p4aWlaNXVtNA?oc=5",
+          "date": "Thu, 26 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.cnbctv18.com",
+          "title": "Schaeffler India Block Deal: Schaeffler AG likely to sell 6% stake at ₹3,400 floor price - CNBC TV18",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPU1BlX1EtVHBaU21kR0dLR084UGJkUnBhakx6dDRoNE5xNGtLTlhFcHlBLWl4OGZkbDJQZXBrZkpuamhLclltdW16WGptZ2lMTXNfaEhENFVCT3RNYjFOZlNSVFAxOUtEX0hHUjRxQ2J0YWllT09KNXVHZXAxZ1EwcXZEOWFvcW41WXpOd3BaTFBQajlmdEdTRzhFaGhOSUdfQzRGZjBBREk5RWM1dUJUN3BjWUZaaWlMaVRibmc3Mi1uSVlIcGVrWkUzdDRMSnpXMnRGaG5GMlJrRXFxTi0zRWxFZ0paQdIB6wFBVV95cUxOaDZxdVF5RXhmWXBjVUxFclBySDBoT3hqSU5QVzY3OFV5TEgtZU5ublU3VW1NcUxhTC04NzAtaE93UDYySUVVeFR6cEZPOGZwalduclpIQTNkMEx2VzNLYmpLVE43QWpfN0VybDhXYTlHTmJLWGR3TkprdW1sSlJkR1UwSklLZjlCSjU5NThfZ1BlUUxURG54NEs0RTA5eWVXTmhoRHd3dWlWcEVJVXZLUUZhVndVb2p5VmF5NkZvNmFLSlIzYWJQc1FaMGlpQVF3Z2p5YWpCc1hUZUV3eEQ5X1Y0RG1GMnBkZlVB?oc=5",
+          "date": "Wed, 25 Nov 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.multibagg.ai",
+          "title": "Schaeffler India Vehicle Lifetime Solutions revenue rises 67% - Multibagg AI",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQa3NNY1VPQ05oVDhzRU04LVJTVk1PLWZ5RE5WNF9KREcteXpzeWZHSFdlUkRnSHVuNnVFNm10dk9yVFl2UlNtRkVVc0FJdjB5Q0k2Mkd2WldqQnNNbkdtcERyaXZwMGRYeDdlWUFyUU42Z0diY3FSeUlXMlRqTjdqckltSkI3LUtzSGQtcjNLRWZ3bE5Ha1NjczVpdGhmLVJuWDBKM1hpRll4OHJpbklDZGliWW5CWEph?oc=5",
+          "date": "Sun, 01 Nov 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.ndtvprofit.com",
+          "title": "Stock Picks Today: Asian Paints, Trent, TCS, Suzlon Energy, And More On Brokerages' Radar - NDTV Profit",
+          "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQNXlDYXJtSzdJQVZndGlIRWNOeGg0OWFWNEx0SERKeHc5UnJiZXF6Q2piQnNLTW9VWVd0UVBvc0tNWHVaTEUwNmUwQmY4WFJ4dUFkMWE5dkQ2bVU3dGwxQ3lOVkZET2VZYjJlNzZ6bU1jMENlUXU1TEVQWXdmZ3ZSQnR6OGxQV0R2SnU2Nl83eEpLNkl3LVAyNTNmaU1CZ0I3aWZjQUhhRVY3U2M0QmEtcEZmTzJDaUh5enVuSnFxOW5pSTQxdEJJRmRnZ214aE13Y1RWZU1nYmk1M3dKUjF6enNiOWljQU5BR3labE5XSjRoZ0VEel9IbXFjVEl2VHFiWkZzcmltVXUxQzdhaGRocFFic3FzVktTZDYzcGdmUdIBpwJBVV95cUxPTjB0b29NR212VWpxdHMwdWJvWXZoQ1JDV19ZTGVGd0JQeEZ2NEstcVNNUXU1ZlZmVDlvNmdrMmc0ZTliX1lQZnpaUFBhNHhIMS1TcnJjVkU1WmZhVTF1QU54WHZkYjRuT3pfZ2lHRURLYWZKcm5LVVJhdTUwQmVYTE5HeE5rZ0E5eUt5Y1JocXJxSlk1WGQtRDlfc3JXY0c2c3RZNDhjT3h5N3ZXdktTaUdJckN5UE5mdDQ0RzRjZHYxWjEwSjNYcEF2WWhkeHMyMC0wb3VjU2FTMm5aLXdfcTdOTGxkbG1iei1iZlZkd0hCaXJMVEU4REt4dGJ1Y0h0WDVOQTVVVDZub0FLWmNuUnM1ZEhHTlhMNjNuNTRHMmN5a1piYzNj?oc=5",
+          "date": "Fri, 30 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.multibagg.ai",
+          "title": "Schaeffler India revenue grows 27.4% as cash flow falls | Market News & Analysis - Multibagg AI",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQjZmRU5MVWJXWVJjOFRJQ2hmTmpQT0pVVm9xdld4eXdZT1BFZVFiNUxBSjE5TzRfT0VzX19EVGh1UU5wSnZYWmVlTTNwNUV2V05BWjQ3clI0V3U5NUVtXzV6Tk93eGhkbzFxVnRoMEprblBUdnd4NWNybW1PVkdNZW9fdkpuVmdlZHU5bGk0Rl94Z1g0bUxNeVRxSy16UWRfMHlCajNGOWFEZw?oc=5",
+          "date": "Sun, 01 Nov 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.multibagg.ai",
+          "title": "Schaeffler India Automotive Technologies revenue rose 25% in CY25 - Multibagg AI",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOHZyMmc4X2RBTlZHM1UtT2pwRG82TTdCTmhEYTFFYmZxU1BMbVp4R0dYa1V1QWduTVdTU0hadEdPY2ZyTmpMMVVKeVJCSzNZUHJsWHN5OURfcWhzMmVILVZiTFN5SlB4cVo3bXh5dEF1R0xFSFFVVWlRdmtqeXNfaEZYMDhiUHY5bjVOUG14eVpuTGQ5bXhkNUlNRGVMeXFTRTVVWTlZQ2lVdTJsME4xOXBPcjFfMWM?oc=5",
+          "date": "Sun, 01 Nov 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.cnbctv18.com",
+          "title": "Schaeffler India shares gain up to 4% after ₹3,543 crore block deal, in-line with promoter plans - CNBC TV18",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQSGZ5QUJ2ZkNrZzRVVDNZdkNfSGVBcm51b0Rmd2N0ZDhubktucEtJUUUxMGx4UC1ucksyRlVjT2lKSWIwR28xeTc4ejZjekhuR0NqeXFTLUlIVTg5OTF6T1Z3MW1mU2g5QUl2TmhLOEJIMUszVHFrT1BhaktveUtsTmVkWEU3QVhFZXlrU2k4T3M1VzFsUVI3aWc3Mk9CR1puY09ocGMtUzF4Qnh1dHhMRWhJaEdPZnp4cnppSVA4SGx0VlBxUy0zOTkzbDRhUGdHWEZhbG1fVnB0czVQd2Y00gHkAUFVX3lxTE1NR09ib29aM1RiWDhDSUR5OGVVVFZIdzJjNkhVaUw5QlVBSnF2cnhmV1pJbWVabnZJbzlFRmRCQ3JXVWlYNGM4U1JZeHJZdkFhZDQ5a0diRGdVRDFCdkNCZzlZRjVMVmdPb0UtYjNLdll4TzlheU5yVGxGcWN1eVE2VmJsc29TQnlzb01sSEx0WkRfYXpwa2t5amUzdnJ5WF9TMW51SVU4UUw3Z3ZXMFJzdURRV1FXMzREZ0pkYVlNNjUzUEdMRV8tbks2SjNEUEM5S1lMcDVOMDNOcnpLV2RPcGpvRA?oc=5",
+          "date": "Thu, 26 Nov 2026 08:00:00 GMT"
+        }
+      ],
+      "provider": "Google News",
+      "nextCheck": "2026-12-22T13:10:57.401525+00:00",
+      "fallback": false,
+      "note": ""
+    },
+    "Nyheter": {
+      "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22&hl=en&gl=GB&ceid=GB:en",
+      "status": "ok",
+      "updated": "2026-12-22T12:10:57.401525+00:00",
+      "articles": [
+        {
+          "publisher": "www.marketscreener.com",
+          "title": "Kongsberg Automotive confirms condition met for call option on senior secured bonds - www.marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQldEYWxQYmlpQ3RtUTBUTG5EZHhBbHpYNGVyRjNNcG8xUmFpbFpsTzQ5QVhxUHRQX1Mwak5WcUlQY0g3Qy1YcGk4b1ctLTJMZ2JJeVdVZ0JveU41QmtUOWdDTktwVnByN01BakNic2pINDJUQ0tUbm1TWWRVOWIwQVpPeTQ1eG9wQ0RKZC1QMWEtX1dHRzdiVWlTUmFlZFFrMUVHTVlDMW9LY0Q4RW8xVGNNZFZoQ0tyMzhuVVdmNVRiVzBhVnRoSjFBOWhmMi1mNHc?oc=5",
+          "date": "Tue, 22 Dec 2026 09:33:06 GMT"
+        },
+        {
+          "publisher": "www.tradingview.com",
+          "title": "Kongsberg Automotive ASA (KOA) to Redeem All Outstanding Bonds on 29 December - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxORktlb2lKQUlyMGtCbUpmOXM1TUNZZXhvQUpyUE5jdjVTUjZxSFdaUi1LN3Y2UHVPT2doWEpSQnBOTFFvTmlnTUQ0TFlUMi1YVGEtSlFlci16aHRrNnVpVHlDWlgwZ1lLOTNDOEoySlkyVEdrQzVjdEtlYVpDcjY0OC1OOHhYSUEyakFHT0lKbTNJeEs0cXFuMTM0bDNxaEVVcTJuTlB0SGFOS1hpVGxFbWlwWUJNSzY5cFdtdDdTMFFySzRRek01b3k3Wi1Qc25GWm8w?oc=5",
+          "date": "Tue, 22 Dec 2026 09:17:00 GMT"
+        },
+        {
+          "publisher": "uk.finance.yahoo.com",
+          "title": "Kongsberg Automotive ASA (KOAO.XD) Seasonal returns chart - Yahoo Finance UK",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5RTjM1Q05CbGdjdm1ncl9VcU13LXlIU29qTXI1T0FDdVRSaGptU3JIYTF1WWZ2VFR2LVpyd2J3dlFwSGYyY09PMFpjSWE0Y0x1OVpvVVN4UC1OSF9hQjQxOXdBODI1QQ?oc=5",
+          "date": "Fri, 18 Dec 2026 15:16:00 GMT"
+        },
+        {
+          "publisher": "app.dealroom.co",
+          "title": "Kongsberg Automotive refinances with €175M in Nordic bank loans - Dealroom",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSDQ3azdvTnhIMXRRaWdDRzV6UGhWamNZOFVJREtzY1d1cG5FMnVjaGJGWGRSMmV1TlZ1UlRMSmV4djBaa04zc2M2TlN6RjVwU0dDTmhGTGo4cXU4cGxNekMyRWgtMGlRWmxISkdRbU9hLXE0RDB5ZVNaa1FydUM5TnRPSFIyTWMxM29fUURCZUhZUmxqMkNjcGY1T1I?oc=5",
+          "date": "Thu, 10 Dec 2026 18:16:47 GMT"
+        },
+        {
+          "publisher": "www.automotiveworld.com",
+          "title": "Kongsberg Automotive cleared in Russia sanctions inquiry - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQd2ZtdU5xOVdxLUwyTG9IV1Z4ZkxKTGJ1MWdocHhZMk0zaUtCQW1HOGVLNFlLMjk1S2M5c0dpR1luX19PT2c5SGU3dUxZajlOcW0tbGNEQnAwUnk2QWYzV0xHSG9mbE5qZXl1LWlHY2l5Q0pqSk16SE1SUmxuSlF2VjdFdy03V21NNWpJa2p6TVpaMkdBeWRzSk9B?oc=5",
+          "date": "Wed, 14 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.gurufocus.com",
+          "title": "Q3 2026 Kongsberg Automotive ASA Earnings Call Transcript - GuruFocus",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1MRTRWQmVoMWJmazRNMWpaZFNLcmxmb0w2Y2U2Z0tyX3F2aWw0SkVlbFJhMG5nVGl4eUdqUm9UdkZIR2dXanlPT0VDNDFQelFjZWs1SVV5U2JpWVpZSl82UGpnVHVuWk1YbmFZUmR3?oc=5",
+          "date": "Sat, 19 Dec 2026 22:54:20 GMT"
+        },
+        {
+          "publisher": "au.finance.yahoo.com",
+          "title": "Kongsberg Automotive ASA (KOAO.XD) analyst ratings, estimates and forecasts - Yahoo Finance Australia",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1oemFISmktSXFGTklFN0NGYWIzRWZlWlZIcDNkaVd0ZVBzYVRhU1VYVXY0XzF3N0xOS2FBUTdZTUVxRC0zUDlRbGFkM1NlUThhMlh1cUgtQW5QSjNFZmppSHJ3?oc=5",
+          "date": "Mon, 21 Dec 2026 08:42:19 GMT"
+        },
+        {
+          "publisher": "www.tradingview.com",
+          "title": "Kongsberg Automotive signs new five-year bank financing with DNB and Danske Bank, improving credit terms - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNZ2dkX0dPVTdHeEdqRWNOSEkwZDdJTEt4aU0wSE5UZ2JmRXpidVBoYUJ1ektMeDhsM2ZJamhfbFBkMzBMdS05bnBKZ0pxZFo2MG02VmVycS1EcnBkNjZ6Zi1rcjRLbXJWbzZkdWJTQ3hYUmZUZW1pUTVxZkNER1R3WlpHWC03RzhabjNjSXlfZTFxV0ZoeUlJNTVRSjJoQ3Q2czNjRXNiLXZyVG44VUVlbGVmbVdUMWlsbDl3NVZwRlNXSE9TSzVHQXVRa1J0Z1c4YnU4RTFndThMTTkyd3NmdC02eWo2SERYUmpSWnliYmRNNXdJdXRVd0RRZmZudw?oc=5",
+          "date": "Thu, 10 Dec 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.reveliolabs.com",
+          "title": "Kongsberg Automotive Number of Employees 2026 | Employee Count & Headcount Data - Revelio Labs",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9wSGlINDdVSWJzQmhvZlphSFdfc3VaUk14RlU5cEhDOHRubDRKVlM2UFRJOTJVVFUtQlhscVUyV2ZHeFFSaG95WTZETE1EMGZkaHpwUjRQU3h4MFJoRnVRaVlXTXNHU0s0cmt2VnVJT1ZGaWM1NHRN?oc=5",
+          "date": "Tue, 28 Jul 2026 18:03:19 GMT"
+        },
+        {
+          "publisher": "www.automotiveworld.com",
+          "title": "Kongsberg Automotive secures Cluses restructuring approval - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeDVta0RhXzVuRkhEOUhiTlZaVXFZRzE5UWo2WnNQMFlJdzFXaFVVY0RlUmZ6eVo4WjktVHVBUEVmNm9aaklWVWlISEZIakl1QVktOUZtQ0RXV3FteHFGTjNIZlV2NzNvYzNlMFpBNkVQSFI3XzBVLWxlSU5IMWhydjVPY0RvUlFSa2NSNVJacGREbTVQNWVySEUzQzQ?oc=5",
+          "date": "Wed, 07 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.marketscreener.com",
+          "title": "Kongsberg Automotive to Secure EUR175 Million Senior Bank Facilities - marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZUNWbk81bkhYczNlV09DaE9XV0Q1YVpkTUNFNU4wTjdYV3ZrOWhhbU5qd1NzLXpvT2V6VmJySTRjSTlvM3Y5Y1puMms5NjNhU3B3eTlrNHUyYVZPQnl1UGVyZDhRakwwQ2ZwTDRwQVBUSDhWVGMweUJrQkxUSFVnYmhzWk5kSm5qbUFwYWJHWXJERHptU1dtTVdEbXdOMXdLT1lQMEI5ZnI0clZsQVVPS0gxLXdKX3lNUlB6M3FR?oc=5",
+          "date": "Fri, 11 Dec 2026 05:24:13 GMT"
+        },
+        {
+          "publisher": "simplywall.st",
+          "title": "Kongsberg Automotive (OB:KOA) Stock Forecast & Analyst Predictions - Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMFdlaGJWUUg4Uk9idUF1YnZvSTVaUEp0SXoxbnY3ZzJBbTQxbHo0M1JnUEEtVTBEZkE2dWg3bC1qSUNXMjNFTThadkNIb2RPVEc3VlU0SmpMVFFROVgzQXUzSUV0RnhhR0lUek1zRTVlMTN1N3pqUVB1c21uQ1RDSGd0alAwNGxIUGtnMW5R?oc=5",
+          "date": "Mon, 26 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "ca.finance.yahoo.com",
+          "title": "Kongsberg Automotive ASA (KOAO.XD) Income Statement - Yahoo Finance - Yahoo! Finance Canada",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE43UjNTbm1wVEI1WDdYdmFRc1hSQ29sTzdYR3FFRjIzVHlGeG9ULWJZbHNEcERrSjZVdndSN2p2NUE5Y2F5QVdvQ2NFQVByMHotVWJQNUhWdVcyTGVOVXJHQVZueXk?oc=5",
+          "date": "Mon, 21 Dec 2026 17:55:05 GMT"
+        },
+        {
+          "publisher": "www.tradingview.com",
+          "title": "Kongsberg Automotive ASA (KOA) Expects €3.5M Annual Interest Savings - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNjBxWTNmcnBIU1pGY3lPUlhRNDJIU0RKd0NoZUxJSHdQM0VCUFlZM3hoX2FlVERFUXJ6OWdZREl0QnlYdllidWZOUU5SdGhsd3RHcUgwOWJzUFJMWS1NVDA0aUkxNU9VLUFCQktiSW0zc2NSTjJldmpLSHA3czk5bDQ3SkhnblVqbzZhU0toSF9kUGRvSFkxbExyUlJmVVVib0xCUVdidTZYT0VwS3EwRTJ6UzNPS2xYQkJMdjRXR0dCT3A1WXc?oc=5",
+          "date": "Thu, 10 Dec 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "au.finance.yahoo.com",
+          "title": "Kongsberg Automotive ASA (KOAO.XD) stock major holders - Yahoo Finance Australia",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAtaGc5aFVmZGJyVHNLMHN6QUp0WnFDeFB5VXlUalRrUHFQT2RBUXdCeFJpVkpOaXRmSDV3VmtxbjBtb0kySzVfTU5UeVB4TGQwVUY3ekoyV19MQkdlalI0VA?oc=5",
+          "date": "Fri, 18 Dec 2026 15:16:00 GMT"
+        },
+        {
+          "publisher": "www.tradingview.com",
+          "title": "Invitation to Kongsberg Automotive's Q3 2026 Earnings Call - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOTTFXNmdZR1gtcW1ydUxhbnBtUW03YjJ2TDFWX2RzODg5LS0yUVdxZ0Y3V1dlOWJFZ1ZhM3JZM0ctYmltaS03U3ZUTFdfdXFFV1ZadFQ5VllBTm43LXlzbGFtRnhTVUZMVVJVdXpxQ2JPenlFb3k0eDROWHFqM0JIcE9iUHhJc1VneWRvVlZaVzZUbW9yYWFUOHhRbF9mWXh3WUc0VnI3R0kydjVpdjNkUHVaMXk1alZmSXA2NTVKejRzQQ?oc=5",
+          "date": "Fri, 18 Sep 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "ca.finance.yahoo.com",
+          "title": "Kongsberg Automotive ASA (KOAO.XD) Stock Major Holders - Yahoo Finance - Yahoo! Finance Canada",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1YdXZCeWFVOTRHU0JiLTYyWUxCVTZqNEtkVDZZb2h6cS1Wbi03RmRPVndWclJVQk1ISHlFdlFSbE03UEZmVDU1QW1PUnhabXRrSFkxYWQ3TGlReHJmRFc5Uw?oc=5",
+          "date": "Fri, 18 Dec 2026 15:16:00 GMT"
+        },
+        {
+          "publisher": "www.tradingview.com",
+          "title": "Reminder: Invitation to Kongsberg Automotive's Q3 2026 Earnings Call - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNMnlFNDZsU3dVUnN4LS1VdEZ6QU1ONlhtb2hidnBZZ0FmcXZnQnNzUUlPXzd5WGxEWEFTb1JnY3NIdUNLQ0M4Wkl6QlhmZF9tVF9kR2hCcGp4ajNtRVdnWEtvVWRkRXdxTFRBWklWemsxZWVIQ0o5MER2azR5dkctUVloN2VJaWhzc3RTMzJYT2xpOGJ1dGpidFpGbDB2eHRicVBmVk5nc3NEVThzT3V3MXlaODZIdnhvdU8tcllTeDV3UGh4ejBxd0JPNHdtQQ?oc=5",
+          "date": "Sun, 11 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "ca.finance.yahoo.com",
+          "title": "Kongsberg Automotive Holdings ASA (KOAO.ST) Seasonal Returns Chart - Yahoo Finance - Yahoo! Finance Canada",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE02ZzdKa0JRU1Fpa3VVQm1iOXJpSkwwalQ4MHB0ZEJBd2wtdXRXV0hpZHJTSlcwRmx2MUltZEFuQ3RsZEttWnhmZGhVbjIwZ25ud1k0Vko3bERCYmlmckJadjVxSi1Jdw?oc=5",
+          "date": "Mon, 14 Dec 2026 06:38:42 GMT"
+        },
+        {
+          "publisher": "www.tradingview.com",
+          "title": "Police Closes Investigation Against Kongsberg Automotive Regarding Alleged Resale To Russia - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxON0VFMVJkM1RxWnpQYlBFMGtKSk5SMmo2RTBiWFViR2txTndPRkpiekFOSjVPWWtERVlvTWpvdndOQVZMUnljZWw2bVhMY1pBRHNnM205cnpzMzlMcmRTLWhwbmNxT0pDdG9fZDRNdTZBMGpzdWF2MlZHQnBUYWhTRXlZcnA0bUthejFIelFyd1Fad2xxYlhYTW1hVVlDWnlhejd0Q1NZRlROM3BDQTVOa3FDNkJBU2NmcXhsbDNLcVJsNFRUczRXTzVnaEdfSTFQTXR6amNtcFlLV1NaeDlVWENDdHBRVG5TM0NhWnlGd1ZjRmc?oc=5",
+          "date": "Tue, 13 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.jpmorgan.com",
+          "title": "Kongsberg automotive improves cash visibility and cuts interest expenses - J.P. Morgan",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSjN2V1pfMGJDNzd6cm1HbjZpc2dVeTluV3I0RHBiNGY3cWZMWDczQ1RqeEU5UUhvdFpnYkUzU2x4X01HY3RKQ29zZWRDUUFJNndOWG5majFwY3VHc0RlM042cUk3MHYxMXVrU3l1SXQ5LVBheGc0am53UHJDblVxU010c3BGTDFhZkExUUx1d3pYZXJ6ZEtPbWZicXQ4NmFXWUgwVlpqdi1wY2tUNHhYeEF2MDE3TGxFQ3RfZmVIbXVWbzhDQkZmaVpmLVlOeVN4?oc=5",
+          "date": "Mon, 07 Dec 2020 08:00:00 GMT"
+        },
+        {
+          "publisher": "uk.finance.yahoo.com",
+          "title": "Kongsberg Automotive ASA (KOA.OL) stock price, news, quote and history - Yahoo Finance UK",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE51RlgwZkp6amJUQ0FVSzZDVGIzUVpuYkM5bDZzckZQOFRFLXRCZDRGRkpyR2V4ME1UU0x3VUVydFlrWkJTU05nbnlXRjEtMmdYcTdfVQ?oc=5",
+          "date": "Sat, 20 May 2017 06:04:55 GMT"
+        },
+        {
+          "publisher": "simplywall.st",
+          "title": "Kongsberg Automotive (OB:KOA) Q3 Earnings Sharpen Focus On Margin Durability - Simply Wall St",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeWtEYl90cXpmNTNfUjJ3M0Y1RUFRUDI2cDZUSHJqX2dvWDNESVdpcDlfdVFmeWpqeWUyWGtLWGtlVmxIZlFYSXNxWXBVQll2ZXF0OFoxb0ctdW01ejJVZXd6YkNPNUpRM2RGVWRYWnVxSnAwQTEzalVieW1XUGVmRXJnLVVvbEhtQXREQjJSeE5RajhKcWFIUDhRcDg2WERfenhaMmZKdkE3RV9GZFpsc3BrZXMtUkRVdU1BbURzZkNPa3N4LVkzTUliczd3OFE1N2d3dkZ4bGx4cnVB0gHiAUFVX3lxTE1JcFcwelA1cVNGamxPMi1aUzhHbHlUdGU3X0Q1bXFham5WVzh1Y0pzYUthWW02VWtjcnJGSlZmZk93RUl5eHcxNEJYOTV3VjhqSUdraWhGU2hiQ3hYY1huN0lfSzdXTjFLUkJMNHdxVnFYRHdFd3R6QU1sc2YxUHNtNU5tRW5VWHlKMmdRZkg5c1E2OVFVOXBTbkswMVFGMDNNc1Jpa3QxUW1JQUxnS2FscUZfSk9pV25QYzVqaDNnSDJKLUJuTDZmLTVsUGFyMzdBajFud0xrZldId0J5cEpLMFE?oc=5",
+          "date": "Fri, 23 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.mayerbrown.com",
+          "title": "Mayer Brown advises Lear Corporation on acquisition of Kongsberg Automotive’s Interior Comfort Systems Business Unit | News - Mayer Brown",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNQmNHZlZBZWI4RkZYRTAzeFBRRVRTRnpDNDIteHpBbzE3dDNURmJhbl9XOVNKUEJWaDM5TFZvejFGNmphWTNtc0ZSX21lYnF2ckFwQ1BRM3cxVzZpZDllMFhfZlFZYkt6UGFTV1Q0R1o1ZTktUHJNcDNPa3hFSTRmUWJndW1Hd1VRV0FYMjFqRnpCTFk3Y2FuNm1kQ2dwOXpYdGx3cWZzb2cwSmcyVldsUjl6Z1NmZGJDQmVMUktFWDlWWExjM0gzWUxMN2U3ejNTTEltendpMVREUDgwUThHeVl1X2hYbThtZ1lPbm1yTQ?oc=5",
+          "date": "Tue, 09 Nov 2021 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.consultancy.eu",
+          "title": "A tech-driven treasury transformation at Kongsberg Automotive - Consultancy.eu",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOUpsWnJQOGxiMXgzUlc4aG14OGNaek1WdE9rOC10LTlfU0o0ZzJITzZOaGR6c1BDLUUyNWFXdnhnTWlfU0NUUnVWeGdtdEg0blhtMk41OGx4dk9TUnhZeEVHZEtmSlRobkI4dUVoWFBfU2pRX2pQckVJcWUzS2k4emg1STh5Nk9nYmFFSkF4Z0hrNEN5a2trUHRSYXNiaEXSAaQBQVVfeXFMT0tZNjBVRmJoNWlRNEFEc09KUlF4b1hvc1VuSktENFR6NktvdGVQZE1yRXpUX1oxM29nSnRwa1psTFZVUjVoaWhjS2VPUmJUSTFqeDhJcEdWVEtNYngyN2dEcDEtajNCbHRnMEdQb0RkbUJHelFWUVRGWm1VQnAwY2t5MUVPbl9ZTnJDNjd0TGo0ZXlhblV0cm8yNl9zSThHd1VHX1Y?oc=5",
+          "date": "Wed, 29 Jan 2020 08:00:00 GMT"
+        },
+        {
+          "publisher": "news.cision.com",
+          "title": "Kongsberg Automotive has appointed Dr. Christian Amsel as Chief Technology Officer - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQXh3SlY3d2ZZb3JfTVZPY2tGanFNQV9yY2tlNTljS3puVUFRa1I3OVlVSW80MkpmRDdEWEtwVDdXT2pyX0c0NnBmZVpGY2RObm1pSVlvbDJfTXJGV0NBb1Y4MDc4bkgzMTRXNy1QWFRqZk5UeTZtYU95R2dkNWFJUmVKQm5KM0RQcjhaeE10UVduNGZmN3ZwVDNabTlXOUJ6dlQ0bWxNMGFQWkQzV2VKYm1KZlc3TFEzMEd3SlVxZ1pUT25DVkptWFlkV0dtelFLZFhydE5EakM5Zw?oc=5",
+          "date": "Wed, 18 Aug 2021 07:00:00 GMT"
+        },
+        {
+          "publisher": "uk.finance.yahoo.com",
+          "title": "Kongsberg Automotive ASA (KOA.OL) latest stock news and headlines - Yahoo Finance UK",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA3cWxHbzkzMk03LUo3VVJESUpzTlk0TF9mblpnSTRCbk9KUkxZdkJDdWs2UENjTEZoUGViaTd3dlNWZWc3UEoyV3dTdW5iOHdoT1ZtdndTbUtOVDA?oc=5",
+          "date": "Fri, 30 Jun 2017 22:15:41 GMT"
+        },
+        {
+          "publisher": "news.cision.com",
+          "title": "Kongsberg Automotive completes the share purchase in Chassis Autonomy, expanding its autonomous driving product portfolio - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPWWYwdlNWR0dRRG1IRDZhYnVOWUk2d1p0SnFEcGZ0RHhMalRvN2d4VF9WeG9TUkd3Mi13NmtnMXl2c0NEc1pLTHBIdDBMa25jeWdNc1RvWS0tdDlWUXFOMFFrMXFVS1V4a0JodUxvM0pDUS1rSzBfZzhIM2FEVk5jU3BudkQ3bEVjc0FBTTVHWTZJcEV0eU5OdHl5dm5nMEcteVNGWWVzRi04V1AtdWRYdWF0RVBLWXNKWlllNm5MWFBNVXRHZV8yeUxjYlFWcjhiR0pvUzJSM1E3SnUxdEw3S1JyemZnM3liZ1Z2cG9sSGRkUQ?oc=5",
+          "date": "Tue, 11 Jul 2023 07:00:00 GMT"
+        },
+        {
+          "publisher": "themachinemaker.com",
+          "title": "Kongsberg Automotive Relocates to State-of-the-Art Manufacturing Facility in Faridabad - Machine Maker",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNazBHbGZ4WW02STNnMHZsalkxcm5CeUZxS2pDdGotUzFOdkZmNnlRZFdOUVJMVEJBdmNCSVd3TWhZQVFEV19FRUQyV3RadTg0akRRTk4wRS1IMU9zOWhndG9lbnE2MTJTbG4xUXpzT2dvUmhBQUcydzFKX01UVTZQNVp3Tk9JY2wzbTRPQ3JORTZ1VGN6dS0xYTRXdGlnYUxmbWVWekxYVnJzNnF5UnRUSGtlcVNUcGxPU1hubg?oc=5",
+          "date": "Fri, 18 Apr 2025 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.automotiveworld.com",
+          "title": "New board members in Kongsberg Automotive ASA - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbEU1VU5CQXdkZEs4QUxoWHZFOVVRV1A1dFdIeXZ1TmxHWGM0RjJvanNPTXBPUEh3aE5GUlVrQmkxUDlYbEVwVDdlNjdPV1lQOXhBbTZQNUdOTjdqMGk1UnNHTjVhZ2xxU1hvclNaZU9uVzdTVnQwU1R5VnVHQnBMQjdJZUhOa0U?oc=5",
+          "date": "Thu, 31 Mar 2016 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.automotiveworld.com",
+          "title": "Kongsberg Automotive awarded EUR 12 million (NOK107 mill.) contract for manual shift systems in China - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeG9lNEZnTmpsYml0bS0za2R6RWFXRl85ODFqbllVZUhUbER4QzJIa0ZPWXJyMVdSbXFvZ2VNQTJObkl0REZnTzFqUzRGX204TDRXOW8zWWhJbzkxMVhQX0hqNzR2N2NicXhSQkpEVExFX0JyYWRvam9EMFE1LS1HN2I5NUQwVjFEOW5jMjJtSXNISlQ0S2ZlODVvNjV5ZlZsMlhTbnA0NUJheU5sUWlKdw?oc=5",
+          "date": "Tue, 07 Jul 2015 07:00:00 GMT"
+        },
+        {
+          "publisher": "news.cision.com",
+          "title": "Kongsberg Automotive marks strategic investment in Sweden with visit from Infrastructure Minister Andreas Carlson - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQNGs0UU5NOHBuSXRYYVBwd0NDTU5SLXZSYmJfZG9WOWozUjhpT1NkZ0pqcjdpaHBCeS1lVkdKc1ZITUhIRzZwVjU2bFFjZTlfak9fMXRYRmNsdkpCSU44dThmbFliVkNORzVVVlVlOXpFTllTWEpFS1g3YUNoMmVWeVBpY2dic29aTGFZTFpUS1NNNVl6QWhWY19BQ2l1TmZZZVQ5NlFZV1hBSm9QWUJfMmxDTmtkUkRPMU5Gd0lsbDg0RUp1ZjdMUGNCbTZELVZ4LUlMaEJyMGM2ek1ZOUxzakxpOXpHeW9ub21SNTdwVlc0UQ?oc=5",
+          "date": "Mon, 22 Sep 2025 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.automotiveworld.com",
+          "title": "Kongsberg Automotive awarded new BRIC contracts worth EUR 54 million (NOK455 million) - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdkMzaGZDMzJwaG10aUFzdEVJV2lKeUJZWGZaeS1MUUNYQk51WmRzdXNVMllSOEEtVUlwTm43ZUxRSHJCUkYzS3dZWGthcWptd1lrMkNBaUhZbDgzeE1MWUc5MVVKM19TNER1OXBPWGtqSFV6RlBzaWtOeGlqcS1LUkFmRnZMUkMzZ3E1SVRkREVNSFhrQ3F2SElid2w2dUxiT0t2bTI0RU5sOFNqNjFDUThfbmJJQTJTUGF5LUJ3?oc=5",
+          "date": "Tue, 11 Feb 2014 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.autonews.com",
+          "title": "Lear to buy Kongsberg Automotive's comfort seating unit for $202 million - Automotive News",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMjd1bFRtdUJGaWk1OGprMl91Y2NRTnJnVVcxTERRbHM1U0lza0ZEZHZVdWhNeUhuY0hQcjhVSXJyQXRtd2dxUjgyR0o1Z24yNl9VOXlXenJsMklmZmt4MENoOWJTN0ItcnN0WVdqU1o1dElJc0NXcmgwN3dkY19hREc4QUJDSnRmYlIyRnpSMFB2LVAxczBtOEdMbDJBUVBYNEZzMThsWl8?oc=5",
+          "date": "Fri, 29 Oct 2021 07:00:00 GMT"
+        },
+        {
+          "publisher": "mexico-now.com",
+          "title": "Kongsberg Automotive inaugurates new plant in Coahuila - MEXICONOW",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOeHZ5WGEySjRBcHNLMHh2cVNWalBlUnh2U1h4U1F6STJUVjFoZHVQT0VocmZoeTJHQzlMQVRxWUJpWW84c3paVjhUa3lRdnNKNUw2WWtHdTh2T19rZWZWN1RWN0lpTGQxLVpHQjhCaFZfX01aVzhPTzNhdjBhYThTTUpsTDE?oc=5",
+          "date": "Thu, 02 May 2024 07:00:00 GMT"
+        },
+        {
+          "publisher": "news.cision.com",
+          "title": "Kongsberg Automotive wins contract worth EUR 205 million in estimated lifetime revenue for Gear Control Unit product - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNQnhNMjNxR1A4bzhJUUpnT2JKemxpNDV1VGFJemwzV2xwdjVpT09jZThnd09TOWVBWVJnX2pycTVqYTN5RGcyR1JVQWNJSEttYy14RWVmdk1HeENmd3lBb2ItN29CUkhpd1U4anZyTmM3eHktUnB1ZGxPaEJBWmRoQ3VUcUpfYVlHWEMzN3NiYS1pV0VwaURNNWs2X2RVZGFmWElTbmRnUi1fUFlGRmFlVDNuNVBSeXBwYmQtMFRzV1A2RTMxdmI1UWl1ckRZaDVzRjFmN1lSU1YtWHdwY1d4cUdsNVZBZUJsMjlkTW9JWm9ldw?oc=5",
+          "date": "Thu, 21 Dec 2023 08:00:00 GMT"
+        },
+        {
+          "publisher": "news.cision.com",
+          "title": "Kongsberg Automotive wins contracts worth over EUR 49 million in estimated lifetime revenue - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPY0tGQk1pT1puUTVTYlZxZmhMRkV4NXJ0SnJZNE84YS1HeHhTdUJyRzRyOGFvbTdyOVRkQmFTaFJYNUl1Nl9OVnlfUW9KckxsNVFFQ2doYlkwYUlOeW12bUlVcmR0SzJuMFVBZEZENXVEMmJoWUdTRC1IdEZWamhDeFJDRDMzVjJLaTk3WmNKLWpvd25MS0RwcG1QakNiblZTSzNKNlNMblBXNzl3NzBDZVFqUElHZnRNckJIS2pXbGcwS1FmTFd2OTF4cGs1emJyNnFDd05UOEFkSjV4aDczQjRhdTJPQQ?oc=5",
+          "date": "Fri, 22 Dec 2023 08:00:00 GMT"
+        },
+        {
+          "publisher": "news.cision.com",
+          "title": "Kongsberg Automotive secures contract worth EUR 32 million estimated lifetime revenue - Cision News",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYWlDYU16OXJrc0dsRzZnMWZHenhWZ0tIV3N5OUhrcXhGRVdjVEdCYUVnRmRpM2tjLTFxbE84MWtrRUZsbHdxQVg3aURacWJSdEU3WjhGSFJORkw4aTl5aFc0RWtqaTY5STB3UnJyS25nUVBBZUtONkMyY1B6MmU5Mms1Y3RiazdHYm1FbjN6dVpVYnF1amJnVVZjZ290VmZrYXlxRVFZMW9wZ1loSWFtYXNYV1dBUmhYTEhFNzI4bVYwQW9ZQU5uNU00bXpqWEIxNC0zZGRMNFJBWGZpVmc?oc=5",
+          "date": "Fri, 08 Oct 2021 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.cbia.com",
+          "title": "Made in Connecticut: Kongsberg Automotive - CBIA",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQLW1pdlJlS2Q1bHBCYUJFcmdyUkd6b0JCM3ZsZkhuYzNvOTFUVmt6b2lYM1g0Y0M4LUJlRXA2UDFJeUp5SEZjcS1xY0VUMENfQXRHT1pndXJOV2haZWVMOTV5ZUdkLWlIemxzRGotX2NScms3QkgzSjFSMjNRWmVyU2tkaDAzZ3hf?oc=5",
+          "date": "Tue, 06 Jun 2023 07:00:00 GMT"
+        },
+        {
+          "publisher": "ca.finance.yahoo.com",
+          "title": "Kongsberg Automotive ASA (KOA.OL) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBVWkxiTGxRSWRSQTRxeF96TUg2UWlZTGprTEZsRExfb2h6YllwQ1RVR0tOdWtneTV0bGowbGVJb203eHJFTUlJYlFRUHlwMDR3UUs0Vg?oc=5",
+          "date": "Sun, 09 Jul 2017 15:10:36 GMT"
+        }
+      ],
+      "provider": "Google News",
+      "nextCheck": "2026-12-22T12:25:57.401525+00:00",
+      "fallback": false,
+      "note": ""
+    },
     "Garantier og rettstvister": {
       "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28warranty+OR+lawsuit+OR+litigation%29&format=rss&setlang=en-US",
       "status": "ok",
@@ -584,512 +1086,10 @@
       "fallback": false,
       "note": ""
     },
-    "Nyheter": {
-      "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22&hl=en&gl=GB&ceid=GB:en",
-      "status": "ok",
-      "updated": "2026-12-22T11:24:55.851711+00:00",
-      "articles": [
-        {
-          "publisher": "www.tradingview.com",
-          "title": "Kongsberg Automotive ASA (KOA) to Redeem All Outstanding Bonds on 29 December - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxORktlb2lKQUlyMGtCbUpmOXM1TUNZZXhvQUpyUE5jdjVTUjZxSFdaUi1LN3Y2UHVPT2doWEpSQnBOTFFvTmlnTUQ0TFlUMi1YVGEtSlFlci16aHRrNnVpVHlDWlgwZ1lLOTNDOEoySlkyVEdrQzVjdEtlYVpDcjY0OC1OOHhYSUEyakFHT0lKbTNJeEs0cXFuMTM0bDNxaEVVcTJuTlB0SGFOS1hpVGxFbWlwWUJNSzY5cFdtdDdTMFFySzRRek01b3k3Wi1Qc25GWm8w?oc=5",
-          "date": "Tue, 22 Dec 2026 09:17:00 GMT"
-        },
-        {
-          "publisher": "uk.finance.yahoo.com",
-          "title": "Kongsberg Automotive ASA (KOAO.XD) Seasonal returns chart - Yahoo Finance UK",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5RTjM1Q05CbGdjdm1ncl9VcU13LXlIU29qTXI1T0FDdVRSaGptU3JIYTF1WWZ2VFR2LVpyd2J3dlFwSGYyY09PMFpjSWE0Y0x1OVpvVVN4UC1OSF9hQjQxOXdBODI1QQ?oc=5",
-          "date": "Fri, 18 Dec 2026 15:16:00 GMT"
-        },
-        {
-          "publisher": "app.dealroom.co",
-          "title": "Kongsberg Automotive refinances with €175M in Nordic bank loans - Dealroom",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSDQ3azdvTnhIMXRRaWdDRzV6UGhWamNZOFVJREtzY1d1cG5FMnVjaGJGWGRSMmV1TlZ1UlRMSmV4djBaa04zc2M2TlN6RjVwU0dDTmhGTGo4cXU4cGxNekMyRWgtMGlRWmxISkdRbU9hLXE0RDB5ZVNaa1FydUM5TnRPSFIyTWMxM29fUURCZUhZUmxqMkNjcGY1T1I?oc=5",
-          "date": "Thu, 10 Dec 2026 18:16:47 GMT"
-        },
-        {
-          "publisher": "www.automotiveworld.com",
-          "title": "Kongsberg Automotive cleared in Russia sanctions inquiry - Automotive World",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQd2ZtdU5xOVdxLUwyTG9IV1Z4ZkxKTGJ1MWdocHhZMk0zaUtCQW1HOGVLNFlLMjk1S2M5c0dpR1luX19PT2c5SGU3dUxZajlOcW0tbGNEQnAwUnk2QWYzV0xHSG9mbE5qZXl1LWlHY2l5Q0pqSk16SE1SUmxuSlF2VjdFdy03V21NNWpJa2p6TVpaMkdBeWRzSk9B?oc=5",
-          "date": "Wed, 14 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.gurufocus.com",
-          "title": "Q3 2026 Kongsberg Automotive ASA Earnings Call Transcript - GuruFocus",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1MRTRWQmVoMWJmazRNMWpaZFNLcmxmb0w2Y2U2Z0tyX3F2aWw0SkVlbFJhMG5nVGl4eUdqUm9UdkZIR2dXanlPT0VDNDFQelFjZWs1SVV5U2JpWVpZSl82UGpnVHVuWk1YbmFZUmR3?oc=5",
-          "date": "Sat, 19 Dec 2026 22:54:20 GMT"
-        },
-        {
-          "publisher": "www.marketscreener.com",
-          "title": "Kongsberg Automotive to Secure EUR175 Million Senior Bank Facilities - marketscreener.com",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZUNWbk81bkhYczNlV09DaE9XV0Q1YVpkTUNFNU4wTjdYV3ZrOWhhbU5qd1NzLXpvT2V6VmJySTRjSTlvM3Y5Y1puMms5NjNhU3B3eTlrNHUyYVZPQnl1UGVyZDhRakwwQ2ZwTDRwQVBUSDhWVGMweUJrQkxUSFVnYmhzWk5kSm5qbUFwYWJHWXJERHptU1dtTVdEbXdOMXdLT1lQMEI5ZnI0clZsQVVPS0gxLXdKX3lNUlB6M3FR?oc=5",
-          "date": "Fri, 11 Dec 2026 05:24:13 GMT"
-        },
-        {
-          "publisher": "au.finance.yahoo.com",
-          "title": "Kongsberg Automotive ASA (KOAO.XD) analyst ratings, estimates and forecasts - Yahoo Finance Australia",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1oemFISmktSXFGTklFN0NGYWIzRWZlWlZIcDNkaVd0ZVBzYVRhU1VYVXY0XzF3N0xOS2FBUTdZTUVxRC0zUDlRbGFkM1NlUThhMlh1cUgtQW5QSjNFZmppSHJ3?oc=5",
-          "date": "Mon, 21 Dec 2026 08:42:19 GMT"
-        },
-        {
-          "publisher": "www.tradingview.com",
-          "title": "Kongsberg Automotive signs new five-year bank financing with DNB and Danske Bank, improving credit terms - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNZ2dkX0dPVTdHeEdqRWNOSEkwZDdJTEt4aU0wSE5UZ2JmRXpidVBoYUJ1ektMeDhsM2ZJamhfbFBkMzBMdS05bnBKZ0pxZFo2MG02VmVycS1EcnBkNjZ6Zi1rcjRLbXJWbzZkdWJTQ3hYUmZUZW1pUTVxZkNER1R3WlpHWC03RzhabjNjSXlfZTFxV0ZoeUlJNTVRSjJoQ3Q2czNjRXNiLXZyVG44VUVlbGVmbVdUMWlsbDl3NVZwRlNXSE9TSzVHQXVRa1J0Z1c4YnU4RTFndThMTTkyd3NmdC02eWo2SERYUmpSWnliYmRNNXdJdXRVd0RRZmZudw?oc=5",
-          "date": "Thu, 10 Dec 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.reveliolabs.com",
-          "title": "Kongsberg Automotive Number of Employees 2026 | Employee Count & Headcount Data - Revelio Labs",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9wSGlINDdVSWJzQmhvZlphSFdfc3VaUk14RlU5cEhDOHRubDRKVlM2UFRJOTJVVFUtQlhscVUyV2ZHeFFSaG95WTZETE1EMGZkaHpwUjRQU3h4MFJoRnVRaVlXTXNHU0s0cmt2VnVJT1ZGaWM1NHRN?oc=5",
-          "date": "Tue, 28 Jul 2026 18:03:19 GMT"
-        },
-        {
-          "publisher": "www.automotiveworld.com",
-          "title": "Kongsberg Automotive secures Cluses restructuring approval - Automotive World",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeDVta0RhXzVuRkhEOUhiTlZaVXFZRzE5UWo2WnNQMFlJdzFXaFVVY0RlUmZ6eVo4WjktVHVBUEVmNm9aaklWVWlISEZIakl1QVktOUZtQ0RXV3FteHFGTjNIZlV2NzNvYzNlMFpBNkVQSFI3XzBVLWxlSU5IMWhydjVPY0RvUlFSa2NSNVJacGREbTVQNWVySEUzQzQ?oc=5",
-          "date": "Wed, 07 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.marketscreener.com",
-          "title": "Kongsberg Automotive ASA Signs New EUR 175 Million Five-Year Bank Financing With DNB And Danske Bank, Improving Credit Terms - www.marketscreener.com",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQdUNJbFVfVU9QYlI3a1doWEVrczVYSW9vWnFhbzd4bm93QVdSd3BFRGRnVjRlYXFwbzlPTURWVVI1cEM1bEJxZHowQlNKY3hxZ1Fpby1TeDQ5Z0h4VEYwSHNNN2cxS1oyOC1tX3VTZ25IbkZWbUVSMEdkTENiR2ZGZkUxQVE3aTMybHMycC0yVUJkLVhYMmRzV1lMQVp2M0hPdjJhcEdtMlpMS3JxTVRjQUVLcWxfT0FOTEpmLTdIUTdpTmw1WHpfTHpHeWFXWHVaRkdvWThqaVJlWHFBbGVJYTlINFA5emdq?oc=5",
-          "date": "Thu, 10 Dec 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "simplywall.st",
-          "title": "Kongsberg Automotive (OB:KOA) Stock Forecast & Analyst Predictions - Simply Wall St",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMFdlaGJWUUg4Uk9idUF1YnZvSTVaUEp0SXoxbnY3ZzJBbTQxbHo0M1JnUEEtVTBEZkE2dWg3bC1qSUNXMjNFTThadkNIb2RPVEc3VlU0SmpMVFFROVgzQXUzSUV0RnhhR0lUek1zRTVlMTN1N3pqUVB1c21uQ1RDSGd0alAwNGxIUGtnMW5R?oc=5",
-          "date": "Mon, 26 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "au.finance.yahoo.com",
-          "title": "Kongsberg Automotive ASA (KOAO.XD) stock major holders - Yahoo Finance Australia",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAtaGc5aFVmZGJyVHNLMHN6QUp0WnFDeFB5VXlUalRrUHFQT2RBUXdCeFJpVkpOaXRmSDV3VmtxbjBtb0kySzVfTU5UeVB4TGQwVUY3ekoyV19MQkdlalI0VA?oc=5",
-          "date": "Fri, 18 Dec 2026 15:16:00 GMT"
-        },
-        {
-          "publisher": "www.tradingview.com",
-          "title": "Kongsberg Automotive ASA (KOA) Expects €3.5M Annual Interest Savings - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNjBxWTNmcnBIU1pGY3lPUlhRNDJIU0RKd0NoZUxJSHdQM0VCUFlZM3hoX2FlVERFUXJ6OWdZREl0QnlYdllidWZOUU5SdGhsd3RHcUgwOWJzUFJMWS1NVDA0aUkxNU9VLUFCQktiSW0zc2NSTjJldmpLSHA3czk5bDQ3SkhnblVqbzZhU0toSF9kUGRvSFkxbExyUlJmVVVib0xCUVdidTZYT0VwS3EwRTJ6UzNPS2xYQkJMdjRXR0dCT3A1WXc?oc=5",
-          "date": "Thu, 10 Dec 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "ca.finance.yahoo.com",
-          "title": "Kongsberg Automotive ASA (KOAO.XD) Stock Major Holders - Yahoo Finance - Yahoo! Finance Canada",
-          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1YdXZCeWFVOTRHU0JiLTYyWUxCVTZqNEtkVDZZb2h6cS1Wbi03RmRPVndWclJVQk1ISHlFdlFSbE03UEZmVDU1QW1PUnhabXRrSFkxYWQ3TGlReHJmRFc5Uw?oc=5",
-          "date": "Fri, 18 Dec 2026 15:16:00 GMT"
-        },
-        {
-          "publisher": "www.tradingview.com",
-          "title": "Invitation to Kongsberg Automotive's Q3 2026 Earnings Call - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOTTFXNmdZR1gtcW1ydUxhbnBtUW03YjJ2TDFWX2RzODg5LS0yUVdxZ0Y3V1dlOWJFZ1ZhM3JZM0ctYmltaS03U3ZUTFdfdXFFV1ZadFQ5VllBTm43LXlzbGFtRnhTVUZMVVJVdXpxQ2JPenlFb3k0eDROWHFqM0JIcE9iUHhJc1VneWRvVlZaVzZUbW9yYWFUOHhRbF9mWXh3WUc0VnI3R0kydjVpdjNkUHVaMXk1alZmSXA2NTVKejRzQQ?oc=5",
-          "date": "Fri, 18 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.tradingview.com",
-          "title": "Reminder: Invitation to Kongsberg Automotive's Q3 2026 Earnings Call - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNMnlFNDZsU3dVUnN4LS1VdEZ6QU1ONlhtb2hidnBZZ0FmcXZnQnNzUUlPXzd5WGxEWEFTb1JnY3NIdUNLQ0M4Wkl6QlhmZF9tVF9kR2hCcGp4ajNtRVdnWEtvVWRkRXdxTFRBWklWemsxZWVIQ0o5MER2azR5dkctUVloN2VJaWhzc3RTMzJYT2xpOGJ1dGpidFpGbDB2eHRicVBmVk5nc3NEVThzT3V3MXlaODZIdnhvdU8tcllTeDV3UGh4ejBxd0JPNHdtQQ?oc=5",
-          "date": "Sun, 11 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "ca.finance.yahoo.com",
-          "title": "Kongsberg Automotive Holdings ASA (KOAO.ST) Seasonal Returns Chart - Yahoo Finance - Yahoo! Finance Canada",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE02ZzdKa0JRU1Fpa3VVQm1iOXJpSkwwalQ4MHB0ZEJBd2wtdXRXV0hpZHJTSlcwRmx2MUltZEFuQ3RsZEttWnhmZGhVbjIwZ25ud1k0Vko3bERCYmlmckJadjVxSi1Jdw?oc=5",
-          "date": "Mon, 14 Dec 2026 06:38:42 GMT"
-        },
-        {
-          "publisher": "www.tradingview.com",
-          "title": "Police Closes Investigation Against Kongsberg Automotive Regarding Alleged Resale To Russia - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxON0VFMVJkM1RxWnpQYlBFMGtKSk5SMmo2RTBiWFViR2txTndPRkpiekFOSjVPWWtERVlvTWpvdndOQVZMUnljZWw2bVhMY1pBRHNnM205cnpzMzlMcmRTLWhwbmNxT0pDdG9fZDRNdTZBMGpzdWF2MlZHQnBUYWhTRXlZcnA0bUthejFIelFyd1Fad2xxYlhYTW1hVVlDWnlhejd0Q1NZRlROM3BDQTVOa3FDNkJBU2NmcXhsbDNLcVJsNFRUczRXTzVnaEdfSTFQTXR6amNtcFlLV1NaeDlVWENDdHBRVG5TM0NhWnlGd1ZjRmc?oc=5",
-          "date": "Tue, 13 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "uk.finance.yahoo.com",
-          "title": "Kongsberg Automotive ASA (KOA.OL) stock price, news, quote and history - Yahoo Finance UK",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE51RlgwZkp6amJUQ0FVSzZDVGIzUVpuYkM5bDZzckZQOFRFLXRCZDRGRkpyR2V4ME1UU0x3VUVydFlrWkJTU05nbnlXRjEtMmdYcTdfVQ?oc=5",
-          "date": "Sat, 20 May 2017 06:04:55 GMT"
-        },
-        {
-          "publisher": "www.jpmorgan.com",
-          "title": "Kongsberg automotive improves cash visibility and cuts interest expenses - J.P. Morgan",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNSjN2V1pfMGJDNzd6cm1HbjZpc2dVeTluV3I0RHBiNGY3cWZMWDczQ1RqeEU5UUhvdFpnYkUzU2x4X01HY3RKQ29zZWRDUUFJNndOWG5majFwY3VHc0RlM042cUk3MHYxMXVrU3l1SXQ5LVBheGc0am53UHJDblVxU010c3BGTDFhZkExUUx1d3pYZXJ6ZEtPbWZicXQ4NmFXWUgwVlpqdi1wY2tUNHhYeEF2MDE3TGxFQ3RfZmVIbXVWbzhDQkZmaVpmLVlOeVN4?oc=5",
-          "date": "Mon, 07 Dec 2020 08:00:00 GMT"
-        },
-        {
-          "publisher": "simplywall.st",
-          "title": "Kongsberg Automotive (OB:KOA) Q3 Earnings Sharpen Focus On Margin Durability - Simply Wall St",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeWtEYl90cXpmNTNfUjJ3M0Y1RUFRUDI2cDZUSHJqX2dvWDNESVdpcDlfdVFmeWpqeWUyWGtLWGtlVmxIZlFYSXNxWXBVQll2ZXF0OFoxb0ctdW01ejJVZXd6YkNPNUpRM2RGVWRYWnVxSnAwQTEzalVieW1XUGVmRXJnLVVvbEhtQXREQjJSeE5RajhKcWFIUDhRcDg2WERfenhaMmZKdkE3RV9GZFpsc3BrZXMtUkRVdU1BbURzZkNPa3N4LVkzTUliczd3OFE1N2d3dkZ4bGx4cnVB0gHiAUFVX3lxTE1JcFcwelA1cVNGamxPMi1aUzhHbHlUdGU3X0Q1bXFham5WVzh1Y0pzYUthWW02VWtjcnJGSlZmZk93RUl5eHcxNEJYOTV3VjhqSUdraWhGU2hiQ3hYY1huN0lfSzdXTjFLUkJMNHdxVnFYRHdFd3R6QU1sc2YxUHNtNU5tRW5VWHlKMmdRZkg5c1E2OVFVOXBTbkswMVFGMDNNc1Jpa3QxUW1JQUxnS2FscUZfSk9pV25QYzVqaDNnSDJKLUJuTDZmLTVsUGFyMzdBajFud0xrZldId0J5cEpLMFE?oc=5",
-          "date": "Fri, 23 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.mayerbrown.com",
-          "title": "Mayer Brown advises Lear Corporation on acquisition of Kongsberg Automotive’s Interior Comfort Systems Business Unit | News - Mayer Brown",
-          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNQmNHZlZBZWI4RkZYRTAzeFBRRVRTRnpDNDIteHpBbzE3dDNURmJhbl9XOVNKUEJWaDM5TFZvejFGNmphWTNtc0ZSX21lYnF2ckFwQ1BRM3cxVzZpZDllMFhfZlFZYkt6UGFTV1Q0R1o1ZTktUHJNcDNPa3hFSTRmUWJndW1Hd1VRV0FYMjFqRnpCTFk3Y2FuNm1kQ2dwOXpYdGx3cWZzb2cwSmcyVldsUjl6Z1NmZGJDQmVMUktFWDlWWExjM0gzWUxMN2U3ejNTTEltendpMVREUDgwUThHeVl1X2hYbThtZ1lPbm1yTQ?oc=5",
-          "date": "Tue, 09 Nov 2021 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.consultancy.eu",
-          "title": "A tech-driven treasury transformation at Kongsberg Automotive - Consultancy.eu",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNOUpsWnJQOGxiMXgzUlc4aG14OGNaek1WdE9rOC10LTlfU0o0ZzJITzZOaGR6c1BDLUUyNWFXdnhnTWlfU0NUUnVWeGdtdEg0blhtMk41OGx4dk9TUnhZeEVHZEtmSlRobkI4dUVoWFBfU2pRX2pQckVJcWUzS2k4emg1STh5Nk9nYmFFSkF4Z0hrNEN5a2trUHRSYXNiaEXSAaQBQVVfeXFMT0tZNjBVRmJoNWlRNEFEc09KUlF4b1hvc1VuSktENFR6NktvdGVQZE1yRXpUX1oxM29nSnRwa1psTFZVUjVoaWhjS2VPUmJUSTFqeDhJcEdWVEtNYngyN2dEcDEtajNCbHRnMEdQb0RkbUJHelFWUVRGWm1VQnAwY2t5MUVPbl9ZTnJDNjd0TGo0ZXlhblV0cm8yNl9zSThHd1VHX1Y?oc=5",
-          "date": "Wed, 29 Jan 2020 08:00:00 GMT"
-        },
-        {
-          "publisher": "news.cision.com",
-          "title": "Kongsberg Automotive has appointed Dr. Christian Amsel as Chief Technology Officer - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQXh3SlY3d2ZZb3JfTVZPY2tGanFNQV9yY2tlNTljS3puVUFRa1I3OVlVSW80MkpmRDdEWEtwVDdXT2pyX0c0NnBmZVpGY2RObm1pSVlvbDJfTXJGV0NBb1Y4MDc4bkgzMTRXNy1QWFRqZk5UeTZtYU95R2dkNWFJUmVKQm5KM0RQcjhaeE10UVduNGZmN3ZwVDNabTlXOUJ6dlQ0bWxNMGFQWkQzV2VKYm1KZlc3TFEzMEd3SlVxZ1pUT25DVkptWFlkV0dtelFLZFhydE5EakM5Zw?oc=5",
-          "date": "Wed, 18 Aug 2021 07:00:00 GMT"
-        },
-        {
-          "publisher": "uk.finance.yahoo.com",
-          "title": "Kongsberg Automotive ASA (KOA.OL) latest stock news and headlines - Yahoo Finance UK",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA3cWxHbzkzMk03LUo3VVJESUpzTlk0TF9mblpnSTRCbk9KUkxZdkJDdWs2UENjTEZoUGViaTd3dlNWZWc3UEoyV3dTdW5iOHdoT1ZtdndTbUtOVDA?oc=5",
-          "date": "Fri, 30 Jun 2017 22:15:41 GMT"
-        },
-        {
-          "publisher": "news.cision.com",
-          "title": "Kongsberg Automotive completes the share purchase in Chassis Autonomy, expanding its autonomous driving product portfolio - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPWWYwdlNWR0dRRG1IRDZhYnVOWUk2d1p0SnFEcGZ0RHhMalRvN2d4VF9WeG9TUkd3Mi13NmtnMXl2c0NEc1pLTHBIdDBMa25jeWdNc1RvWS0tdDlWUXFOMFFrMXFVS1V4a0JodUxvM0pDUS1rSzBfZzhIM2FEVk5jU3BudkQ3bEVjc0FBTTVHWTZJcEV0eU5OdHl5dm5nMEcteVNGWWVzRi04V1AtdWRYdWF0RVBLWXNKWlllNm5MWFBNVXRHZV8yeUxjYlFWcjhiR0pvUzJSM1E3SnUxdEw3S1JyemZnM3liZ1Z2cG9sSGRkUQ?oc=5",
-          "date": "Tue, 11 Jul 2023 07:00:00 GMT"
-        },
-        {
-          "publisher": "themachinemaker.com",
-          "title": "Kongsberg Automotive Relocates to State-of-the-Art Manufacturing Facility in Faridabad - Machine Maker",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNazBHbGZ4WW02STNnMHZsalkxcm5CeUZxS2pDdGotUzFOdkZmNnlRZFdOUVJMVEJBdmNCSVd3TWhZQVFEV19FRUQyV3RadTg0akRRTk4wRS1IMU9zOWhndG9lbnE2MTJTbG4xUXpzT2dvUmhBQUcydzFKX01UVTZQNVp3Tk9JY2wzbTRPQ3JORTZ1VGN6dS0xYTRXdGlnYUxmbWVWekxYVnJzNnF5UnRUSGtlcVNUcGxPU1hubg?oc=5",
-          "date": "Fri, 18 Apr 2025 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.automotiveworld.com",
-          "title": "New board members in Kongsberg Automotive ASA - Automotive World",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbEU1VU5CQXdkZEs4QUxoWHZFOVVRV1A1dFdIeXZ1TmxHWGM0RjJvanNPTXBPUEh3aE5GUlVrQmkxUDlYbEVwVDdlNjdPV1lQOXhBbTZQNUdOTjdqMGk1UnNHTjVhZ2xxU1hvclNaZU9uVzdTVnQwU1R5VnVHQnBMQjdJZUhOa0U?oc=5",
-          "date": "Thu, 31 Mar 2016 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.automotiveworld.com",
-          "title": "Kongsberg Automotive awarded EUR 12 million (NOK107 mill.) contract for manual shift systems in China - Automotive World",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeG9lNEZnTmpsYml0bS0za2R6RWFXRl85ODFqbllVZUhUbER4QzJIa0ZPWXJyMVdSbXFvZ2VNQTJObkl0REZnTzFqUzRGX204TDRXOW8zWWhJbzkxMVhQX0hqNzR2N2NicXhSQkpEVExFX0JyYWRvam9EMFE1LS1HN2I5NUQwVjFEOW5jMjJtSXNISlQ0S2ZlODVvNjV5ZlZsMlhTbnA0NUJheU5sUWlKdw?oc=5",
-          "date": "Tue, 07 Jul 2015 07:00:00 GMT"
-        },
-        {
-          "publisher": "news.cision.com",
-          "title": "Kongsberg Automotive marks strategic investment in Sweden with visit from Infrastructure Minister Andreas Carlson - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQNGs0UU5NOHBuSXRYYVBwd0NDTU5SLXZSYmJfZG9WOWozUjhpT1NkZ0pqcjdpaHBCeS1lVkdKc1ZITUhIRzZwVjU2bFFjZTlfak9fMXRYRmNsdkpCSU44dThmbFliVkNORzVVVlVlOXpFTllTWEpFS1g3YUNoMmVWeVBpY2dic29aTGFZTFpUS1NNNVl6QWhWY19BQ2l1TmZZZVQ5NlFZV1hBSm9QWUJfMmxDTmtkUkRPMU5Gd0lsbDg0RUp1ZjdMUGNCbTZELVZ4LUlMaEJyMGM2ek1ZOUxzakxpOXpHeW9ub21SNTdwVlc0UQ?oc=5",
-          "date": "Mon, 22 Sep 2025 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.automotiveworld.com",
-          "title": "Kongsberg Automotive awarded new BRIC contracts worth EUR 54 million (NOK455 million) - Automotive World",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdkMzaGZDMzJwaG10aUFzdEVJV2lKeUJZWGZaeS1MUUNYQk51WmRzdXNVMllSOEEtVUlwTm43ZUxRSHJCUkYzS3dZWGthcWptd1lrMkNBaUhZbDgzeE1MWUc5MVVKM19TNER1OXBPWGtqSFV6RlBzaWtOeGlqcS1LUkFmRnZMUkMzZ3E1SVRkREVNSFhrQ3F2SElid2w2dUxiT0t2bTI0RU5sOFNqNjFDUThfbmJJQTJTUGF5LUJ3?oc=5",
-          "date": "Tue, 11 Feb 2014 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.autonews.com",
-          "title": "Lear to buy Kongsberg Automotive's comfort seating unit for $202 million - Automotive News",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPMjd1bFRtdUJGaWk1OGprMl91Y2NRTnJnVVcxTERRbHM1U0lza0ZEZHZVdWhNeUhuY0hQcjhVSXJyQXRtd2dxUjgyR0o1Z24yNl9VOXlXenJsMklmZmt4MENoOWJTN0ItcnN0WVdqU1o1dElJc0NXcmgwN3dkY19hREc4QUJDSnRmYlIyRnpSMFB2LVAxczBtOEdMbDJBUVBYNEZzMThsWl8?oc=5",
-          "date": "Fri, 29 Oct 2021 07:00:00 GMT"
-        },
-        {
-          "publisher": "mexico-now.com",
-          "title": "Kongsberg Automotive inaugurates new plant in Coahuila - MEXICONOW",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOeHZ5WGEySjRBcHNLMHh2cVNWalBlUnh2U1h4U1F6STJUVjFoZHVQT0VocmZoeTJHQzlMQVRxWUJpWW84c3paVjhUa3lRdnNKNUw2WWtHdTh2T19rZWZWN1RWN0lpTGQxLVpHQjhCaFZfX01aVzhPTzNhdjBhYThTTUpsTDE?oc=5",
-          "date": "Thu, 02 May 2024 07:00:00 GMT"
-        },
-        {
-          "publisher": "news.cision.com",
-          "title": "Kongsberg Automotive wins contract worth EUR 205 million in estimated lifetime revenue for Gear Control Unit product - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNQnhNMjNxR1A4bzhJUUpnT2JKemxpNDV1VGFJemwzV2xwdjVpT09jZThnd09TOWVBWVJnX2pycTVqYTN5RGcyR1JVQWNJSEttYy14RWVmdk1HeENmd3lBb2ItN29CUkhpd1U4anZyTmM3eHktUnB1ZGxPaEJBWmRoQ3VUcUpfYVlHWEMzN3NiYS1pV0VwaURNNWs2X2RVZGFmWElTbmRnUi1fUFlGRmFlVDNuNVBSeXBwYmQtMFRzV1A2RTMxdmI1UWl1ckRZaDVzRjFmN1lSU1YtWHdwY1d4cUdsNVZBZUJsMjlkTW9JWm9ldw?oc=5",
-          "date": "Thu, 21 Dec 2023 08:00:00 GMT"
-        },
-        {
-          "publisher": "news.cision.com",
-          "title": "Kongsberg Automotive wins contracts worth over EUR 49 million in estimated lifetime revenue - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPY0tGQk1pT1puUTVTYlZxZmhMRkV4NXJ0SnJZNE84YS1HeHhTdUJyRzRyOGFvbTdyOVRkQmFTaFJYNUl1Nl9OVnlfUW9KckxsNVFFQ2doYlkwYUlOeW12bUlVcmR0SzJuMFVBZEZENXVEMmJoWUdTRC1IdEZWamhDeFJDRDMzVjJLaTk3WmNKLWpvd25MS0RwcG1QakNiblZTSzNKNlNMblBXNzl3NzBDZVFqUElHZnRNckJIS2pXbGcwS1FmTFd2OTF4cGs1emJyNnFDd05UOEFkSjV4aDczQjRhdTJPQQ?oc=5",
-          "date": "Fri, 22 Dec 2023 08:00:00 GMT"
-        },
-        {
-          "publisher": "news.cision.com",
-          "title": "Kongsberg Automotive secures contract worth EUR 32 million estimated lifetime revenue - Cision News",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNYWlDYU16OXJrc0dsRzZnMWZHenhWZ0tIV3N5OUhrcXhGRVdjVEdCYUVnRmRpM2tjLTFxbE84MWtrRUZsbHdxQVg3aURacWJSdEU3WjhGSFJORkw4aTl5aFc0RWtqaTY5STB3UnJyS25nUVBBZUtONkMyY1B6MmU5Mms1Y3RiazdHYm1FbjN6dVpVYnF1amJnVVZjZ290VmZrYXlxRVFZMW9wZ1loSWFtYXNYV1dBUmhYTEhFNzI4bVYwQW9ZQU5uNU00bXpqWEIxNC0zZGRMNFJBWGZpVmc?oc=5",
-          "date": "Fri, 08 Oct 2021 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.cbia.com",
-          "title": "Made in Connecticut: Kongsberg Automotive - CBIA",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQLW1pdlJlS2Q1bHBCYUJFcmdyUkd6b0JCM3ZsZkhuYzNvOTFUVmt6b2lYM1g0Y0M4LUJlRXA2UDFJeUp5SEZjcS1xY0VUMENfQXRHT1pndXJOV2haZWVMOTV5ZUdkLWlIemxzRGotX2NScms3QkgzSjFSMjNRWmVyU2tkaDAzZ3hf?oc=5",
-          "date": "Tue, 06 Jun 2023 07:00:00 GMT"
-        },
-        {
-          "publisher": "ca.finance.yahoo.com",
-          "title": "Kongsberg Automotive ASA (KOA.OL) Stock Price, News, Quote & History - Yahoo! Finance Canada",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBVWkxiTGxRSWRSQTRxeF96TUg2UWlZTGprTEZsRExfb2h6YllwQ1RVR0tOdWtneTV0bGowbGVJb203eHJFTUlJYlFRUHlwMDR3UUs0Vg?oc=5",
-          "date": "Sun, 09 Jul 2017 15:10:36 GMT"
-        },
-        {
-          "publisher": "www.tipranks.com",
-          "title": "Kongsberg Automotive Consolidates Swedish Operations in Mullsjö - TipRanks",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPX0x2RVNYTFNwd0VXVXlzNXFmRmhFa0o2UWdCR0NoV1N4ZDUyNVNFZjJrWE5NTGdRc2lqRm5CdWRGXzVjVy1sY0tPVWlrN1l5LUdQWVpkVEZjS2JrSUhzWTZEMnBEcVI3LU1XdktkRE0wZkFTVVg3dmE3QzNVV0RLWWdsaUVwd005aVNXOWJPbUhtT0l3SW93VU9jWnF6eUJGb2FHQmV0aFY2SGNNTXRqRjh2MjRnUQ?oc=5",
-          "date": "Mon, 22 Sep 2025 07:00:00 GMT"
-        }
-      ],
-      "provider": "Google News",
-      "nextCheck": "2026-12-22T11:39:55.851711+00:00",
-      "fallback": false,
-      "note": ""
-    },
-    "Leverandører": {
-      "url": "https://news.google.com/rss/search?q=%28Nexteer+OR+Schaeffler+OR+%22Knorr-Bremse%22+OR+%22ZF+Friedrichshafen%22+OR+%22Bosch+Mobility%22%29+%28steering+OR+%22by-wire%22+OR+%22commercial+vehicles%22+OR+results%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
-      "status": "ok",
-      "updated": "2026-12-22T10:32:10.418685+00:00",
-      "articles": [
-        {
-          "publisher": "newsroom.knorr-bremse.com",
-          "title": "Knorr-Bremse delivers another strong quarter - Newsroom Knorr-Bremse",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPc05wSnEtVW84WjlOMjRjeWF6ZldlVktvcGpmZFd1RktYLWRxbzVnbjRORlkwRWhvTU5lNi14M0s0XzJXMnBKcklWUnJCOF9DM2RoeERmTFl2LS1KY0RkVHNTaE40aWUtWDNVbDJ3OWROZ0ZreU1oblhCaVlub2JRbnhsd21tc29qT0E?oc=5",
-          "date": "Wed, 28 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "thebrakereport.com",
-          "title": "Knorr-Bremse Q3 Results: Operating EBIT Margin Rises to 14.6% - The BRAKE Report",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9wdkdVMDk4dUR0d3RnOS1KWDh4OWJSR0JkX0VqYnI4cFJNaHBqU0M0T1JmOXdmbkxDOS03ZUpMVWVuUlU2QVg2NTZzTFlPOXctRzBIWEcwQndVZkVKZkRnVHF6UU9LNVU?oc=5",
-          "date": "Thu, 29 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "autonews.gasgoo.com",
-          "title": "Nexteer's New Liuzhou Plant Officially Opens - Gasgoo",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVk5oV2twUExGV25MR0FONDVrS0lqMkpDMHZqenVROFlCNmhUNGVVdWFaTjYwTXB1RkY5M1ZXbHpYSXA4X2JrR0lvVWtQa2I3b09jc2JxOW5vNTZqTFkxY24yMjh3NmMwM0pyN29wbDZlNEVJZ2J5R3psUGo2Y2JkWDJHRXdBRWJ2U3pwcHNzUzFZRExFa1JNTVB2OGQwMWxIQWxhcHNSY2o?oc=5",
-          "date": "Tue, 29 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.fleetequipmentmag.com",
-          "title": "Schaeffler Showcases Integrated Steer-by-Wire, Active Suspension Technologies - Fleet Equipment Magazine",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNV0RqajZDcjM3YmVZYXlMWTVQVjdHRnZzT0RkVk9Wemt6TnBzSTFSNVBsb3owY3cxX0k2d0V3ZzBvbUlMNjdMUE9hZEdhSjlITEEtanNaU250RjU1TzVqMlRmTW8tMGctXzNUWm5YWmxvclFpaWx3R2V5STBXX0p6VGROYw?oc=5",
-          "date": "Thu, 24 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.mlive.com",
-          "title": "Workforce reduction confirmed at Nexteer Automotive operations in Saginaw County - MLive.com",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOVm9tNF8yb20zOVVBY1Eya3dFTTVtczg0ejB1LTJhMUdMYmNpaVo4MUtheWtDWTZTdmY0dS00cVN4cHZseEp4WmFKQS1FOEhNQWNEeGlQSWNmbUxESnZxdklvZkRQSVJxb2hGRy1BWVB3aFRQNllDeWV1dGhoV0lZX3VPYmo2QWNHVVpaSjVCQnpRa3ZxWmlHcjZzYUdlN2tpMlU0OVJBX3J6N01oNzdzUGdZT083aXJKekVrX05IWEpIQXp2WGtZVjNNdXRSaENxaDVJ?oc=5",
-          "date": "Tue, 10 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.brakeandfrontend.com",
-          "title": "Steer by Wire Separates Wheel Control From Driver Feedback - Brake & Front End",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSlVlRVhqUnF6SlJLcW1RYU1BSEJ4UFVVZnFFSEFMVkhJZ1hfOXUwdDEwUjZ5cjJoZE5FS0RLdzl0ejlZVVF1Zl9TejlTUkxSVmt0QjVoX3dKSUc1Y3FzRHB1RjV4eVVia25oZmNMZExac1VwVDZkblVYRWJxVWl4amU4TzVjVmgwQXdFVDdUMTBQeGJWd1o4?oc=5",
-          "date": "Fri, 25 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "finance.yahoo.com",
-          "title": "Why Nexteer Automotive Group (SEHK:1316) Fell Even As Profit Rose - Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOeVY5dThITmtYRGYzV18xU19DVzdsTmNUUk9DcTdFdVlGMmpsVXVuQWxGZ0hYMnBuTTkyYXRGWV83QzVuSE92UktQbDhVT1VEZldpWm1NWnJYR21UdEIzRzhjdUlDYnNYWW12TEhQWUFiT1ktS1J0ZlVRT01Yd3JhTmxxTjU0Y3FrSWdmd0Y1ajVFQkpXVExtSk5lbHhPTFk?oc=5",
-          "date": "Sat, 19 Dec 2026 10:09:09 GMT"
-        },
-        {
-          "publisher": "www.just-auto.com",
-          "title": "Nexteer opens assembly plant in Brazil to supply steering systems to BYD - Just Auto",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBZX2d0NkcwbXVRRFFESVgzNUYydXM5Rkozd3g2ZC1McEFKejdiSVpFZ2pId1dvQWd2QWw1cUN5QTZjZXNvZnM0bkROdDBGXzh0RW1aOVpiazFCX3ZGREVES0tqYVhSSHdqUjJVaHotRmgzdlNORWc?oc=5",
-          "date": "Fri, 23 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.trendingtopics.eu",
-          "title": "Auto Supplier Schaeffler Cuts 3,460 Jobs, Bets on Robots - trendingtopics.eu",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5zRUxuVzFQc3VzS1UzYlNLLW9mYS1VR2txclluRlVXcm9Tb2lpS3BQWS1RMTZWUF93Vk1MbS1yT0lIaEN2RGo1M1NUUE45eEludGhXaHRvTkRtdWNZTlJWTEx6OWxHVW54clpF?oc=5",
-          "date": "Tue, 03 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.metaintro.com",
-          "title": "Nexteer Automotive Announces Staffing Adjustments in Saginaw - Metaintro",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5Wc1NzbTVJOGlVUGlTZlFsTWkwWUJDamc4UWhqZ1VSQzBUZUZtLUdTMU96NjZSWEhWOWNFbDlRcU05RHphRFVscnFYWVFkTzFNbFlJakZSd1pNeEhrdGh6MWhBTlNnMjhXcWl4a3JTUQ?oc=5",
-          "date": "Wed, 11 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.autoevolution.com",
-          "title": "GM Recalls Chevy Express and GMC Savana Vans for Potential Steering Gear Assembly Issue - autoevolution",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPY29Qc3NLcTJSUHdadWJiV1BUODc5Q0FaRWhsaDVYNk9sQTJUMDltb21saGhuRUdaM2V2RU00TFh3VW5vcEFFckxhcXhKQVhsVnVIYWFfT0VXdHpPMGI4eDh4VXA1ak9NeFJ0Z2tLTk1MTXhTQTNyT3lCcHZwekJIMzJfUVVQb1RhcDBEaG0td3d0LXhsVEl1MEZ5MVlvaTQ3Q1pqQnhwYlgzLS1obmpaeUJBUGFNSmE0RzN5OWlwZmJUT2E2c3VuVUdIRE14b0E?oc=5",
-          "date": "Thu, 05 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "es.tradingview.com",
-          "title": "Knorr-Bremse Targets €10B Revenue, 16% Margin in Growth Beyond Push - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPNFFnaHp0YjVKSnBJTC1lcW5IV252Snc0aU1vbXRFLWhMcmJHTkJKcG5RT01BRmRWTnpJU0NMeWhNa3pGYnR1azVSN1FWVkxjcGczUHpTZHEyWEtPdDhCTVVOQ3RhRzZSX1JPLTAyaFdzTjBKUURCd0V1dHU0Ykd5dXY4b1MxdUxmdk1FSkFiTk9xNlF5UURoc1ZZOWc0N043TzFwMFEzblBnN1JqNDY3b28tXzRQbXlSZ2FfeU5abWpjZw?oc=5",
-          "date": "Wed, 07 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "thebrakereport.com",
-          "title": "Knorr-Bremse Brings Rail Brake-by-Wire to Trenitalia Service - The BRAKE Report",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBfbEUwVThXeDBEYWpwZGtzVGdIQ3JlcHhWSm9rMF83cHMxQXQ1a2ZmR1RJbF9DbHdTcU9xdng1VzZQTmo5bWcxMFBQWjAyRkxYZ2Rlbm5RaDJZdExtTlU1dmVOdEx1YmNORWJYSUVBcFVOb0xJS2MyZVN3?oc=5",
-          "date": "Thu, 24 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "finance.yahoo.com",
-          "title": "Nexteer Enters New Autonomous Mobility Markets with Class 7 & 8 Production Launch and Heavy Equipment Program Award - Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOall0QnN6N25ndDRScGFwQVg2OWViUktzQ2xETGV3UHdEWWxzNHFWLTAzNkNoVHBkV0NXSEVyU1pmcVZMaGQwQmROUklYaGl3UlI4LW1GMFhEZzY2cVF3bWxVTTVQVVEzSmhQWDFuaUdHRW1MejdPZnhvcU5ic1F5LU9UT1FZTk96M1RaakpUNVBZc2NRWG9ZNVFOV3pBdW5iX0hCVmpB?oc=5",
-          "date": "Tue, 08 Dec 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.mlive.com",
-          "title": "Nexteer announces ‘staffing adjustments’ at Saginaw County plant — but provides few specifics - MLive.com",
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQaVNYN0JIVWVTdnhQX3Z3SDhmQlZla253T3p6OEpESjdkRlNGNHhFQmFZVkhZS0NMUVBrVWdDMmt5bkE1OFNkUzd6Q3BwY2dBZll0Umx1bkFhVDJaV0p5VzZmczRSczAyR3cwbk83ZExKZVVKXzZVLVM2MHNVaTJDdm8tbG5rZ01SRUFDYjZBYnpvamt2cXlldWRBdXBPSmRDYm9GQXFvYXk3YzBzNkgwR2d3SWJ4WExkdE14X1ZPSWFEeU9UQ3lOdElYWk8yaTNFdTEyOEJFS0thQ0t0X2Vn?oc=5",
-          "date": "Tue, 10 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "autonews.gasgoo.com",
-          "title": "How Humanoid Robots Could Reshape Schaeffler’s Manufacturing and Services - Gasgoo",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNUUl2eUdpRndYYUxJQUNqRFpvRFlfbUg1bl91UTVOTDhCVUNURWl2QjNXTTNPazBCd1lVY250OXNoRHlmMjlPU2NKS2RBMDM5SWYwcTd3MmdXQURRaEUxT1l2VzFWdlBZbDdMSzdteEhacE1rby1HZTAwSVJyZmMwM3BudURaSi1LWmRSQi1jb1FReW95cmtLN3dsRDNjUWxJUVMycjRydzlCNTNGT01PbHN2TUtPYU5XQmVZQ2tvcW9xU2pCcHNCUTlaazlXZGc?oc=5",
-          "date": "Sun, 25 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "finance.yahoo.com",
-          "title": "Nexteer's HMDD Wins Innovation Awards from PACE Pilot, CES and AutoTech Breakthrough - Yahoo Finance",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVHQ1Vm9GSXloaFpUTXJoZE13YUFNMzVYZTdsbXNpUll2NEozRlRZcHlqc2JoVDJMb0d1SmZpRkNtT2xKTWFhRnlid0tTWVRkazJucGxQSTlzSUpJbG1TRXNXRndaV1dtSjl0MEtTNUJSd29rNmdUSnpLeFhwdVFpdV9XVXliQURXOU1PSjJ3eFNQazVFenBlSHNmNEMyUQ?oc=5",
-          "date": "Wed, 18 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "autonews.gasgoo.com",
-          "title": "Schaeffler Showcases Latest Technologies at China Automotive Symposium - Gasgoo",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNM25UZFMwVm15RDk3dzNUb1dRNzMzNXZYS09kOVJzMXFxU2JFYU1sWHA4Sjg4SjU5Ty04ZmZZZWZFUHhjVlNfZnp3WlNSX2o0Z3ljMy11cFB5T05ka1p3QmI1Nzg0ZzY5ckxXY2NMRGNUQldmX2JMLXpfSWwtS3ZqcE5yT0tOV3hjRVhVbjRWcnQ2QmROenlpbVlLUHBwd01aUEU5N0RZVUlWdGlzWlFGdERMYUJseS1NMl9qblRNUzJBQVRmY0ZfX0tNQzQ?oc=5",
-          "date": "Fri, 06 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "thebrakereport.com",
-          "title": "Knorr-Bremse Expands China Supplier Base, Plans Higher Local Sourcing - The BRAKE Report",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUnB0Nk1QNjY5U290emREaW5LRDNUTF96SnptdXU4MWdFNFN5aE1WVkJYRW80MHFaZU9HUTNCS2ZsY1ZMNWdoMnhGZ0ZJWjFCY0pSODd6blJtV3pWbXVXLXp1cjZUY3Z2YUZVX2ZfLU50bXF1SERaOFo5empUZUNwSkR1NA?oc=5",
-          "date": "Tue, 27 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.linkedin.com",
-          "title": "Schaeffler India Q2 FY27 Results: Net profit rises 20.7% to ₹349 crore, revenue up 26.9% - CNBC TV18 - LinkedIn",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTF9ndTBueE93WTJTeHpEcUQ3dHZQaFFWZG1JeWZ2aVFFVjVyalpRRlRmb1MxcTZab0lJcy14S21GNkdTYTZPVEFoSFVfZjJoSEg1VndJOGZ3aWV6QnBtbFlrcjFqTnAyYjZOM2R6SlMtcWt2RXhjWjNZV0JOYjVuRi1tQjF4WnNuMExSVWxsNkd0dTdaNkJ0bkhXLUp5Y0xFVlVxUjRnRUFsQ2pFVEVXdzdRWlhaYzJ4V3c?oc=5",
-          "date": "Tue, 27 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "themachinemaker.com",
-          "title": "Nexteer Automotive Opens New Plant in Liuzhou - Machine Maker",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNaDhwMWVpdkRZR0xuVXlLM3hHcjB5LVhVR3pueWxrbGQwRW9pSU5zM0VhTVI5NWo3RHNnUDFYalhKbEwzR2c4TW05b0JXMTUyRlFuOHhtVkFPMXkxdnNPSmJjOTY4RmVhWWpEWVNMZm9TUHRCaFpFazd4QTctMGFHMnNqdGxUdw?oc=5",
-          "date": "Wed, 30 Sep 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.zf.com",
-          "title": "ZF's Active Safety Technology Solutions - ZF Friedrichshafen",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQSGxSOU1pZEZkVGg5ZG9tby1pUFA3ZGxYUE5MWGZPX21zOThxSWdxcDRwcjFvX3VaY0ZZNFE3MXhrTGdNWU95RVBBVXRlbzdwVF9feEVJLXFaLXpOVUVZUWFLZnlyd2pURHdVVUF5N3UxcmxNM1pwQTdXLVFoWW04X0ZkVGJNdw?oc=5",
-          "date": "Wed, 14 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.tradingview.com",
-          "title": "Schaeffler India Q3 2026 Earnings Call Is Live - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPWXh6cV85V0g0NW93LVRxOUk0NnZrbWEydVFPWV81Mnl0T21tOWMtX3gzTXF5bmp2VkNaNXR2ZGNZRWdlVXNsUTU4U3ZZNmpKMFBoeGVsVHdnRXU3SlF5Vnk1aWtIckRtYlMwYldGQWVKNFRTZ20yVzFlT3ZnUEl5bGFCcHhBc3NrZzR3eVNhTFNtMlhNMmNNTlkwS0ZicVhVdVlYWGsxOWNpWFlkSWJqX0hsZXJZQQ?oc=5",
-          "date": "Wed, 28 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "simplywall.st",
-          "title": "Surprised By Nexteer Automotive Group's Slide? What Investors Overlooked - Simply Wall St",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNSnZUWWdtQ2FfY3VSdG42VmlFbGM4QU84enBGUVozQVVmWFdiMnhMY25VcmYxM19EbFllRmNFVjk2NnVFOG9OX3FvX2dTYUZUU3lpa1JYdXQ5TVBIdkhYSXlUeUF5ajNNYlB0RkN2b2lvWkdiaEJPdnBaN1FxQ2lpT09uc19pUGplX3JYT1QzX0RRSjBGREhmQ2twYUpwS0RidzllTC0wUmlyTkYxbHptbVItT1lEVTdaWFI1OGtVc0Fad3daQUdxamE1OW42bEhBR0QwazVEdm4tcFFwaTREeW1IUdIB6AFBVV95cUxOQUxvNTZEQ1FwSi01SzhfZ3Q0WFVoVERvTmZGQnNiSHBSbGdoVEtvaEJ4Vk85bVBxRk11d0ViUG02Z1lsQS1VS2xBNUU4UmdVTFlYS3E3b3pyVzl4Z1Q3U1ZOWmxZZHJ5WWJ6TE5aWWQtYlZpeTJJUkRpWlprSTJPVldlUjE3WTBoRnBNaE9McUczZlNxbm1iaGVkWjBFT3JXQkZDaVNSeE8wSVM0Ylpqd1FuT0pQbURpcGlXcENENXgwRzFBYXBLck5haDdXM2VMUmtSaDFieFNkQml4NTJiaERwa09NMFNu?oc=5",
-          "date": "Thu, 12 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.cnbctv18.com",
-          "title": "Schaeffler India shares decline after Q2 results, but there is a bigger trigger in store - CNBC TV18",
-          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTFI1ajBBbHE5LWVJd2dqYkxZbmZZS28tNmdkZndQNndjMERqV2VWZDNKV3Z1UVhYSUUxUEQwMHBMd1ExSTd1dnBtLU1WcjNDM0V4SmRDdGxHRFhKZmgtTUQ1VnZsS2JRSUMtQXZNRnVJWXdfbHFNZTExMHZpUFpQMGNoaURnaHgtWThBODNTUjFHUnpxT2s0Mk9RZUREbEJKUS1UQ2V6SmZ0eXljTkZsS0FnLV93WVA0WnhqTDlmREJSa01FOXFnME92Q2RFZzFYeWlEbDNCelViaS1hTl9oRHpR0gHnAUFVX3lxTE5lYzVqQjRyX3FQa3Fwa0ZrTC1IU2s1aHZqMHNTc1FMTnpYOFM2ejJvQy1mNENsdHgxMkZ6cnZaZ1BYVlZXOWpWa1FtUi02MldsZVZFMGtQbGxYQmUxOXdLY0hPNjJZaU0wSzh2QlR6a0VjbTRBMFdtMDBOVnRoaWlMVkxHb1NCNDBHVzV3X3VxYWNtRzhtSDl3aE9WQ01RckxNdGRTeE9YcG9BMjhtNzNvZ25YS0tlWkhUZEZYTzd5SkR0dlBGN3NHcUFKRHgyMXJ4TVQ5dkJwVnBBbjJnU093MFhhSnhSYw?oc=5",
-          "date": "Wed, 28 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.tradingview.com",
-          "title": "News by CNBC TV18 on TradingView, 2026-10-27 — cnbctv:f3bf50d76094b:0 - TradingView",
-          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5LUGhwQlNXd25vQXdVVUdOV2NCOTNiZ0JkRGlWU09OM3Q2cHZ2c0hEaWYwUnd3WEFnRDh6VzV5Q084WHFWSG96X01tb01lSWVtaGs0UUprY25tYmNJU2tGWDJqM3NKMEk?oc=5",
-          "date": "Tue, 27 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.railway.supply",
-          "title": "Knorr-Bremse Q3 rail orders fall 10.9% year over year on delayed deals - Railway Supply",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYW5qMklDQk8weVlaWlc5aDhPTU0wSnU5ek5mbHBYVm9xNk9jLVRDYlo2WkpLZndVTWJXZlEtMGxDLW5fWVhTdjhBbXp5RDFiSWo3eWcwcnFKRzhKb3JQU3gxc3JnM1JPdWczUzFMUU02TGRYVnNZZkFMTUdZTkNQWFk2b2F6SlV4azN5amhEb3Z1OHkxOEVfYWJzMDZkUQ?oc=5",
-          "date": "Mon, 02 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.kotakneo.com",
-          "title": "Schaeffler India Shares in Focus as Schaeffler AG Plans ₹3,188 Crore Block Deal at ₹3,400 Per Share - Kotak Neo",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxONGJBSFYzeTg1dGpxSjNCUHR3b2FtSWo2TmE2d2tCR2VEYzkwQXIyR0VpNmY2NV8tODN5eFRVeFctVG9WMHE1eUpnUVRiZG9FWHJFcms2SFFMMDc4NGhqMk1xUnhUVDRvT0dvM1VvTjdrRkk0WlFXOHhLT0JJYW9LdVJKWXZVQm4ybEV3MmVQeXNjdDVGM1pUQjZPY0dhQUk?oc=5",
-          "date": "Wed, 25 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "themachinemaker.com",
-          "title": "Nexteer Opens New Assembly Facility Near BYD Plant in Brazil - Machine Maker",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxORTB5TnV2UHVxbGRPV1JnNVNqUkQwakdyWUVLNktiN096N25oOVVSOS1GTlpyeUpvWDVYUnVJdGl4T2VIVW9xc0hNbmpDMnJDZ2w0ejFxTXduTXlOektndUJ2RzFVX1IyYWJzQU5TaEE0Y2lQVWtGQ1ZDQU5RaGRPMzc4S01pdkZqSVRBbDNfSU5qUFgwM1dxbnJ3?oc=5",
-          "date": "Sat, 21 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.manilatimes.net",
-          "title": "Nexteer Announces First Share Repurchase Programme of Up to US$60 Million - The Manila Times",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNdmEtVDdTNzcwVkFra3pZTmxiQmUtTFJxNzlBSnB2SVpBbkF1OTF4U1B6dk1ta2MwSVIzUEhIbHI1ZGhybmhWeTVwbV8wYUpGRDZfYTVtTTNDVWJmQ2QtSmpYRmx0d1o4RXN2bE9aQnBORlJRZWFTZ3RlOUJVU0NlelNMb016NVZaTUM1TDBNLU5EY2RRU2JwVVhJYjAtMzktUEd1Um9reU5teTdOZXA1OTU0YkxLVXl2N1RDOVE0OGU2d1RGeHRTWkxmN2M5MHI1UVdKd1ljMGI2eUQ30gHiAUFVX3lxTFBER0gwaG1EMzVQTGVQUnhVWmdsOUJWZWM5QXRGeC10WE1JWU0zTDNqRWt1Z3BNcGF5VkMxLUJzaVBIOFRhQVRZTWtIWDFzWjZWejBWRmthRXBrMmJ5OUZWSGdSdF9SVU80d2pyMURSdWhMMU9CUjdnc2haUS03ejFqMWpmZnJRckRwRjBfNEJndnU4MjZqczVXTGlYYWIzNC1SOG9sZF9ELUFZbUIxbm1iQS0yVzR0RmJLa2RjQ2dhZ3EtSG1xblRYX0l2NlBVbnVPR2R6dkoxREJHckFydmdKZkE?oc=5",
-          "date": "Thu, 12 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.livemint.com",
-          "title": "Schaeffler India block deal: Schaeffler AG likely to sell 6% stake at ₹3,400 apiece; deal size ₹3,188 crore: Report - Livemint",
-          "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQVkhOTjY3bHVyZFhVLXZ2S00yLTE2NG83QUlTTUZVSXljbzdQazdIektKdGczM0RVcUFQaUM4MFNsZUxieFVGaVUtdGU2Zk5nMnNXMHBIc1pVYnFpOXppdzR5dkVFOVhJSEJ0QWltcEFoakViR1lsaTVhZzFJVk9PSzByNjljSTFYcFJYREVUR0dQeUJ2YzBaS1daXzd5ZDdUNDVPRnpkQzRTZTVyZl9mUkpSZVdsb2hUdFprZUVMbW5TdUx1MGZHeEtTZDdSSUE1LUtLWlJteVJFbHBiVlk4M1A0QTNJYTJuejdmeEkzZ2VSRkc5Y3Y4SUZ6QjFIWkdmcUtyNTZYQ2ZCbG84TFHSAZMCQVVfeXFMTVVUblpkVlZDdlZyZkF0MFh3UXdqaHZpSlZFRkxMUFRFSnFQbk9aZmk4UGVPRl9sQlJuQ3ZxUXFBRzFobGl6RVRYSjVmcDFGVHR4dmJha2lPLW94UGg0akF1eEd1MXhEU0Y5b0dBRm5IODRfaFJacUZ1ODNGVDRtb2tteVRNeTFXenY4dk5Kb0E1RDVmU2ZGZjlzZEM5VVhmN1lGV2xtQzFDbGxyNEpXR2ItV3FxMUw1VmNBVUlJTWdLMXQ1M0dkQlpnX3kwOFdzc0JSYlVFNUxKRjlzRHZlSEVlS0MwMTZRQUJtNWE4QUNKWTlfbUpXUVJmdlNtMUhyeWFnT2kxZl9tOFZEV3BHLUpGWTg?oc=5",
-          "date": "Wed, 25 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "bwautoworld.com",
-          "title": "Schaeffler India Q3 Revenue Rises 27.4% To Rs 3,006 Cr, Margins Narrow - BW Auto World",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPeHNGT0dMVUNkNnlSd1BsaVJkTVVGYllkWkdRVE5sSVJqOXBPVEszallwYmtOVXJKVVl0M2tFc2FINTFYdExwRGpVMVRsVzdpZVg5aXdxQmtnMGZlaXJDWHVjWmt4ckFselJrS200NlM1dWhWY1A4bjZkb0ZSdTl1NVJuTGs1WHZfUC1WSE9Ja3ppTjhEb3o2Q2YzaFBBU2dkX2dySnNpRm9JN28?oc=5",
-          "date": "Wed, 28 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.multibagg.ai",
-          "title": "Schaeffler India promoter holding falls to 20.78% after sale - Multibagg AI",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPSVZFWmhqbGtJcUVaRmc0a2hyc1Q3Nm5QaU1vMFNLb3JSZGF0YUNCUXVMLUM4amtoQkZkVHcyMEF4OHVlUjFnRmwySHNPUWRQOVFGajRtSFF2MzVfR2xBZ0kwYlV5ektkUU9HY0FFSEtDN2NXa25seko1ZC1NUV95eG43Z0E0b2lmaU1CZEJ0SGdoSzFYWVBIVGE1bkh6WEdnWXU4blNJc0l5akdCeXpzZWFxQ182NmM?oc=5",
-          "date": "Thu, 26 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.multibagg.ai",
-          "title": "Schaeffler Schweinfurt Beteiligungs GmbH Discloses Share Sale - Multibagg AI",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNNTJZYzE2VDRYTXJRY2lqUHVOZU1TVktHRmIzYi1zeHl3QkhzLTBzVFA0bmVnSzI5LWQyRU9OZHZJU0pqQ1ROS0k4Sk1qZmtBUm12Um41dDB4TDVITUh3UFhrazJZOXMtd29hVWJsWGU2UGw4Vk5rQnFZV1pyZGNBSXN3VXBzSWs0SV9zNTRfRXFxUVl6akc2dVdlN05fRWtfZEpPRHBJOVNsamQ5cDVjMndXcjJkMm1q?oc=5",
-          "date": "Thu, 26 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.multibagg.ai",
-          "title": "Schaeffler India Vehicle Lifetime Solutions revenue rises 67% - Multibagg AI",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQa3NNY1VPQ05oVDhzRU04LVJTVk1PLWZ5RE5WNF9KREcteXpzeWZHSFdlUkRnSHVuNnVFNm10dk9yVFl2UlNtRkVVc0FJdjB5Q0k2Mkd2WldqQnNNbkdtcERyaXZwMGRYeDdlWUFyUU42Z0diY3FSeUlXMlRqTjdqckltSkI3LUtzSGQtcjNLRWZ3bE5Ha1NjczVpdGhmLVJuWDBKM1hpRll4OHJpbklDZGliWW5CWEph?oc=5",
-          "date": "Sun, 01 Nov 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.multibagg.ai",
-          "title": "Schaeffler India Q3 cash flow hits Rs 41 crore amid inventory build - Multibagg AI",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPX0VPcWlBVVVBM05GVXdlMFhkeTk5RHFEMlRtVVpDcGhrZGxOUmhUWTV2bXF2MzBVLUZCNzRLeTNQNUlTRjZDZ0N4aXN4TFF3QWFwQmVORHd1LWx2QzNMVlNrdDEtdGlsYUtkR2xHdWgwNFpPMkQxdk1kWndfLUdCR3N3bXN5VTJnT3Jad1BnMGp4aVNiMzI1eEF5TGZSbGVwaFZDOExPVVRuVTUwUkNPcGRxY3Q?oc=5",
-          "date": "Thu, 05 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.multibagg.ai",
-          "title": "Schaeffler India promoter stake falls to 67.63% after sale - Multibagg AI",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMUl5SjNUdHgtSEJVYk1HM1RjRHo2VGlVek9aQlFXdHItTDFudzFwVGh0c2d2ZVNwcDFoenVUdzNBWmhvMGFHUVNIdE1BNWNwU24xV1JTaWMyZ3VGc1N6Z3lvV2w1RU00QmptaHB2NFlMYVg0ZHdNOGZ5NkUwUGswQWVJMWo4aGZmZHR0cUVLUlNMeDk4TjRfT2I3T05YOE9rU0RMSVVMZzdxaGVPRG5PRWFRRW1wS0p4aWlaNXVtNA?oc=5",
-          "date": "Thu, 26 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.cnbctv18.com",
-          "title": "Schaeffler India Block Deal: Schaeffler AG likely to sell 6% stake at ₹3,400 floor price - CNBC TV18",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPU1BlX1EtVHBaU21kR0dLR084UGJkUnBhakx6dDRoNE5xNGtLTlhFcHlBLWl4OGZkbDJQZXBrZkpuamhLclltdW16WGptZ2lMTXNfaEhENFVCT3RNYjFOZlNSVFAxOUtEX0hHUjRxQ2J0YWllT09KNXVHZXAxZ1EwcXZEOWFvcW41WXpOd3BaTFBQajlmdEdTRzhFaGhOSUdfQzRGZjBBREk5RWM1dUJUN3BjWUZaaWlMaVRibmc3Mi1uSVlIcGVrWkUzdDRMSnpXMnRGaG5GMlJrRXFxTi0zRWxFZ0paQdIB6wFBVV95cUxOaDZxdVF5RXhmWXBjVUxFclBySDBoT3hqSU5QVzY3OFV5TEgtZU5ublU3VW1NcUxhTC04NzAtaE93UDYySUVVeFR6cEZPOGZwalduclpIQTNkMEx2VzNLYmpLVE43QWpfN0VybDhXYTlHTmJLWGR3TkprdW1sSlJkR1UwSklLZjlCSjU5NThfZ1BlUUxURG54NEs0RTA5eWVXTmhoRHd3dWlWcEVJVXZLUUZhVndVb2p5VmF5NkZvNmFLSlIzYWJQc1FaMGlpQVF3Z2p5YWpCc1hUZUV3eEQ5X1Y0RG1GMnBkZlVB?oc=5",
-          "date": "Wed, 25 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.ndtvprofit.com",
-          "title": "Stock Picks Today: Asian Paints, Trent, TCS, Suzlon Energy, And More On Brokerages' Radar - NDTV Profit",
-          "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQNXlDYXJtSzdJQVZndGlIRWNOeGg0OWFWNEx0SERKeHc5UnJiZXF6Q2piQnNLTW9VWVd0UVBvc0tNWHVaTEUwNmUwQmY4WFJ4dUFkMWE5dkQ2bVU3dGwxQ3lOVkZET2VZYjJlNzZ6bU1jMENlUXU1TEVQWXdmZ3ZSQnR6OGxQV0R2SnU2Nl83eEpLNkl3LVAyNTNmaU1CZ0I3aWZjQUhhRVY3U2M0QmEtcEZmTzJDaUh5enVuSnFxOW5pSTQxdEJJRmRnZ214aE13Y1RWZU1nYmk1M3dKUjF6enNiOWljQU5BR3labE5XSjRoZ0VEel9IbXFjVEl2VHFiWkZzcmltVXUxQzdhaGRocFFic3FzVktTZDYzcGdmUdIBpwJBVV95cUxPTjB0b29NR212VWpxdHMwdWJvWXZoQ1JDV19ZTGVGd0JQeEZ2NEstcVNNUXU1ZlZmVDlvNmdrMmc0ZTliX1lQZnpaUFBhNHhIMS1TcnJjVkU1WmZhVTF1QU54WHZkYjRuT3pfZ2lHRURLYWZKcm5LVVJhdTUwQmVYTE5HeE5rZ0E5eUt5Y1JocXJxSlk1WGQtRDlfc3JXY0c2c3RZNDhjT3h5N3ZXdktTaUdJckN5UE5mdDQ0RzRjZHYxWjEwSjNYcEF2WWhkeHMyMC0wb3VjU2FTMm5aLXdfcTdOTGxkbG1iei1iZlZkd0hCaXJMVEU4REt4dGJ1Y0h0WDVOQTVVVDZub0FLWmNuUnM1ZEhHTlhMNjNuNTRHMmN5a1piYzNj?oc=5",
-          "date": "Fri, 30 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.multibagg.ai",
-          "title": "Schaeffler India revenue grows 27.4% as cash flow falls | Market News & Analysis - Multibagg AI",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQjZmRU5MVWJXWVJjOFRJQ2hmTmpQT0pVVm9xdld4eXdZT1BFZVFiNUxBSjE5TzRfT0VzX19EVGh1UU5wSnZYWmVlTTNwNUV2V05BWjQ3clI0V3U5NUVtXzV6Tk93eGhkbzFxVnRoMEprblBUdnd4NWNybW1PVkdNZW9fdkpuVmdlZHU5bGk0Rl94Z1g0bUxNeVRxSy16UWRfMHlCajNGOWFEZw?oc=5",
-          "date": "Sun, 01 Nov 2026 07:00:00 GMT"
-        }
-      ],
-      "provider": "Google News",
-      "nextCheck": "2026-12-22T11:32:10.418685+00:00",
-      "fallback": false,
-      "note": ""
-    },
     "Børsmeldinger": {
       "url": "https://live.euronext.com/en/listview/company-press-release/59247",
       "status": "ok",
-      "updated": "2026-12-22T11:24:55.851711+00:00",
+      "updated": "2026-12-22T12:10:57.401525+00:00",
       "articles": [
         {
           "title": "KOA01 Satisfaction of condition for exercise of Call Option",
@@ -1357,7 +1357,7 @@
     "Investor Relations": {
       "url": "https://www.kongsbergautomotive.com/investor-relations/",
       "status": "ok",
-      "updated": "2026-12-22T11:24:55.851711+00:00",
+      "updated": "2026-12-22T12:10:57.401525+00:00",
       "fingerprint": "b3877a1c8d2fb098b58e95724c5643343d4e442ed841ab41a7328e5f3fcc599f",
       "changed": false,
       "last_change": "2026-12-22T09:45:08.696449+00:00",
@@ -1368,7 +1368,7 @@
     "Shortregister": {
       "url": "https://ssr.finanstilsynet.no/Home/Details/NO0003033102",
       "status": "ok",
-      "updated": "2026-12-22T11:24:55.851711+00:00",
+      "updated": "2026-12-22T12:10:57.401525+00:00",
       "total": 0.0,
       "rows": [
         [
@@ -1744,7 +1744,7 @@
     "Steer By Wire": {
       "url": "https://www.kongsbergautomotive.com/products-services/commercial-vehicles/steer-by-wire/road-wheel-actuator-5000/",
       "status": "ok",
-      "updated": "2026-12-22T11:24:55.851711+00:00",
+      "updated": "2026-12-22T12:10:57.401525+00:00",
       "fingerprint": "05d394b9e3d0f22b683ac57e70558c59619e27c399190b67da47cc521c29751f",
       "changed": false,
       "last_change": null,
@@ -1753,7 +1753,7 @@
     "Valuta": {
       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
       "status": "ok",
-      "updated": "2026-12-22T11:24:55.851711+00:00",
+      "updated": "2026-12-22T12:10:57.401525+00:00",
       "rates": {
         "EUR/NOK": 10.6535,
         "USD/NOK": 9.950032688895115,
@@ -1764,7 +1764,7 @@
     "Selskap": {
       "url": "https://www.kongsbergautomotive.com/media-news/press-releases/",
       "status": "ok",
-      "updated": "2026-12-22T11:24:55.851711+00:00",
+      "updated": "2026-12-22T12:10:57.401525+00:00",
       "articles": [
         {
           "title": "December 22, 2026 KOA01 – Satisfaction of condition for exercise of Call Option",
@@ -1893,14 +1893,14 @@
       "url": "https://marketdata.euronext.com/data-reporting-service/trades-file",
       "quote": {
         "price": 2.12,
-        "at": "2026-12-22T11:08:37.224069+00:00",
-        "publication": "2026-12-22T11:08:37.224110+00:00",
+        "at": "2026-12-22T11:49:54.152129+00:00",
+        "publication": "2026-12-22T11:49:54.152148+00:00",
         "notice": "© 2026 Euronext N.V. All Rights Reserved. The information, data, analysis and delayed (pre- and post-)trade data contained herein (i) include the proprietary information of Euronext and its content providers, (ii) may not be copied or further disseminated, by any media whatsoever, except as specifically authorized by Euronext, (iii) do not constitute investment advice, (iv) are provided solely for informational purposes and (v) are not warranted to be complete, accurate or timely.",
         "isin": "NO0003033102",
         "venue": "XOSL",
         "currency": "NOK"
       },
-      "updated": "2026-12-22T11:25:02.207157+00:00",
+      "updated": "2026-12-22T12:11:02.800747+00:00",
       "status": "ok",
       "window": "CURRENT_TRADING_DAY"
     },
@@ -1928,12 +1928,12 @@
     },
     "Utvidet søk": {
       "status": "ok",
-      "updated": "2026-12-22T11:24:55.851711+00:00",
+      "updated": "2026-12-22T12:10:57.401525+00:00",
       "provider": "Bing News",
-      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28produkcja+OR+fabryka+OR+zwolnienia+OR+zak%C5%82ad%29&format=rss&setlang=pl",
-      "note": "Polen",
+      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28Werk+OR+Stellenabbau+OR+Lenkung+OR+Auftrag%29&format=rss&setlang=de",
+      "note": "Tyskland",
       "articles": [],
-      "nextCheck": "2026-12-22T11:54:55.851711+00:00"
+      "nextCheck": "2026-12-22T12:40:57.401525+00:00"
     }
   },
   "feedState": {
@@ -1941,7 +1941,7 @@
     "Bing News": {}
   },
   "financials": {
-    "archiveAt": "2026-12-22T11:24:55.851711+00:00",
+    "archiveAt": "2026-12-22T12:10:57.401525+00:00",
     "alternate": {},
     "reports": {
       "2025Q4": {
@@ -2522,7 +2522,7 @@
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive--strong-earnings-momentum-and-cash-generation-in-a-stabilizing-market/": "2026-12-22",
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/koa01--satisfaction-of-condition-for-exercise-of-call-option/": "2026-12-22"
     },
-    "attempt": "2026-12-22T11:24:55.851711+00:00"
+    "attempt": "2026-12-22T12:10:57.401525+00:00"
   },
   "searchLog": {
     "Styring og tungtransport": {
@@ -2572,7 +2572,7 @@
       "count": 0
     },
     "Tyskland": {
-      "at": "2026-12-22T05:43:46.537049+00:00",
+      "at": "2026-12-22T12:10:57.401525+00:00",
       "count": 0
     },
     "Leverandørkjeden": {
@@ -2581,49 +2581,30 @@
     }
   },
   "discovery": {
-    "tlimagazine.com": {
-      "due": "2026-12-22T23:24:55.851711+00:00",
-      "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
-      "specialist": true,
-      "checked": "2026-12-22T09:45:08.696449+00:00",
-      "fails": 1,
-      "reason": "TimeoutError"
-    },
-    "www.just-auto.com": {
-      "due": "2026-12-22T19:24:55.851711+00:00",
-      "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
-      "sample": "https://www.just-auto.com/news/nexteer-puts-steer-by-wire-into-series-production/",
-      "specialist": true,
-      "feed": "https://www.just-auto.com/feed/",
-      "checked": "2026-12-22T11:24:55.851711+00:00",
-      "fails": 0
-    },
     "electrek.co": {
-      "due": "2026-12-22T03:39:41.561869+00:00",
+      "due": "2026-12-22T20:10:57.401525+00:00",
       "rows": [],
       "seen": "2026-12-22T10:32:10.418685+00:00",
       "sample": "https://electrek.co/2025/08/11/looks-like-rivian-is-working-on-a-steer-by-wire-system/",
       "specialist": true,
       "feed": "https://electrek.co/feed/",
-      "checked": "2026-12-21T19:39:41.561869+00:00",
+      "checked": "2026-12-22T12:10:57.401525+00:00",
       "fails": 0
     },
     "www.roadandtrack.com": {
-      "due": "2026-12-22T03:39:41.561869+00:00",
+      "due": "2026-12-22T20:10:57.401525+00:00",
       "rows": [],
       "seen": "2026-12-22T10:32:10.418685+00:00",
       "sample": "https://www.roadandtrack.com/car-culture/a63968623/guided-by-electrons-may-2025/",
       "specialist": true,
       "feed": "https://www.roadandtrack.com/sitemap_google_news.xml",
-      "checked": "2026-12-21T19:39:41.561869+00:00",
+      "checked": "2026-12-22T12:10:57.401525+00:00",
       "fails": 0
     },
     "www.thetrucker.com": {
       "due": "2026-12-22T04:20:33.200989+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://www.thetrucker.com/feed",
       "checked": "2026-12-21T20:20:33.200989+00:00",
@@ -2640,7 +2621,7 @@
     "www.fleetequipmentmag.com": {
       "due": "2026-12-22T05:11:57.023102+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://www.fleetequipmentmag.com/feed/",
       "checked": "2026-12-21T21:11:57.023102+00:00",
@@ -2649,7 +2630,7 @@
     "www.brakeandfrontend.com": {
       "due": "2026-12-22T05:36:38.124964+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://www.brakeandfrontend.com/feed/",
       "checked": "2026-12-21T21:36:38.124964+00:00",
@@ -2658,7 +2639,7 @@
     "www.all-about-industries.com": {
       "due": "2026-12-22T13:43:46.537049+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://www.all-about-industries.com/rss/news.xml",
       "checked": "2026-12-22T05:43:46.537049+00:00",
@@ -2667,7 +2648,7 @@
     "carnewschina.com": {
       "due": "2026-12-22T14:33:27.496203+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://carnewschina.com/homepage/feed/",
       "checked": "2026-12-22T06:33:27.496203+00:00",
@@ -2676,7 +2657,7 @@
     "www.fleetowner.com": {
       "due": "2026-12-22T14:33:27.496203+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://www.fleetowner.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
       "checked": "2026-12-22T06:33:27.496203+00:00",
@@ -2686,7 +2667,7 @@
     "themachinemaker.com": {
       "due": "2026-12-22T15:51:25.592987+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://themachinemaker.com/feed/",
       "checked": "2026-12-22T07:51:25.592987+00:00",
@@ -2695,7 +2676,7 @@
     "www.moderntiredealer.com": {
       "due": "2026-12-22T16:48:56.805936+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://www.moderntiredealer.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
       "checked": "2026-12-22T08:48:56.805936+00:00",
@@ -2704,7 +2685,7 @@
     "www.bulktransporter.com": {
       "due": "2026-12-22T16:48:56.805936+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://www.bulktransporter.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
       "checked": "2026-12-22T08:48:56.805936+00:00",
@@ -2713,7 +2694,7 @@
     "seekingalpha.com": {
       "due": "2026-12-22T17:45:08.696449+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "sample": "https://seekingalpha.com/news/4588611-class-8-truck-sales-improve-in-april-ahead-of-the-seasonal-slowdown-period",
       "feed": "https://seekingalpha.com/sitemap_news.xml",
       "checked": "2026-12-22T09:45:08.696449+00:00",
@@ -2723,7 +2704,7 @@
     "www.theverge.com": {
       "due": "2026-12-22T18:32:10.418685+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "feed": "https://www.theverge.com/rss/index.xml",
       "checked": "2026-12-22T10:32:10.418685+00:00",
@@ -2732,20 +2713,30 @@
     "www.marketscale.com": {
       "due": "2026-12-22T18:32:10.418685+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "feed": "https://www.marketscale.com/news/rss.xml",
       "checked": "2026-12-22T10:32:10.418685+00:00",
+      "fails": 0
+    },
+    "www.just-auto.com": {
+      "due": "2026-12-22T19:24:55.851711+00:00",
+      "rows": [],
+      "seen": "2026-12-22T12:10:57.401525+00:00",
+      "sample": "https://www.just-auto.com/news/nexteer-puts-steer-by-wire-into-series-production/",
+      "specialist": true,
+      "feed": "https://www.just-auto.com/feed/",
+      "checked": "2026-12-22T11:24:55.851711+00:00",
       "fails": 0
     },
     "www.powerprogress.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.ajot.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.prnewswire.com": {
       "due": "",
@@ -2756,17 +2747,17 @@
     "www.linkedin.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.cnbctv18.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.railway.supply": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.moneycontrol.com": {
       "due": "",
@@ -2839,17 +2830,17 @@
     "www.mayerbrown.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.jpmorgan.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.consultancy.eu": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.investing.com": {
       "due": "",
@@ -2860,12 +2851,12 @@
     "mexico-now.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.cbia.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.barrons.com": {
       "due": "",
@@ -2881,55 +2872,55 @@
     "www.snsinsider.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true
     },
     "www.nexteer.com": {
       "due": "",
       "rows": [],
       "specialist": true,
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.tradingview.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true
     },
     "www.marketscreener.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "sample": "https://www.marketscreener.com/news/kongsberg-automotive-koa01-a-satisfaction-of-condition-for-exercise-of-call-option-ce7850d3de8bfe25"
     },
     "www.reveliolabs.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "app.dealroom.co": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "simplywall.st": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true
     },
     "finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "sample": "https://finance.yahoo.com/markets/stocks/articles/why-nexteer-automotive-group-sehk-100909162.html"
     },
     "uk.finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "sample": "https://uk.finance.yahoo.com/news/kongsberg-automotive-ob-koa-q3-061245210.html"
     },
     "www.lse.co.uk": {
@@ -2941,20 +2932,20 @@
     "news.cision.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "sample": "https://news.cision.com/kongsberg-automotive-asa/r/kongsberg-automotive-to-divest-its-ldc-business-unit-to-suprajit-engineering-limited,c3442578"
     },
     "www.autonews.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "sample": "https://www.autonews.com/suppliers/auto-supplier-lear-pay-202-million-kongsberg-automotives-seating-unit"
     },
     "ca.finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.freep.com": {
       "due": "",
@@ -2973,20 +2964,20 @@
     "www.fortunebusinessinsights.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true
     },
     "www.ttnews.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "sample": "https://www.ttnews.com/articles/class-8-orders-april-2026"
     },
     "www.freightwaves.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true
     },
     "markets.financialcontent.com": {
@@ -3004,7 +2995,7 @@
     "www.ccjdigital.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true
     },
     "www.wsj.com": {
@@ -3022,7 +3013,7 @@
     "thebrakereport.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true
     },
     "www.aftermarketnews.com": {
@@ -3033,7 +3024,7 @@
     "www.gurufocus.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.tipranks.com": {
       "due": "",
@@ -3062,19 +3053,19 @@
     "www.logisticsmgmt.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "sample": "https://www.logisticsmgmt.com/article/preliminary_class_8_truck_net_orders_see_strong_november_numbers",
       "specialist": true
     },
     "au.finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00"
+      "seen": "2026-12-22T12:10:57.401525+00:00"
     },
     "www.overdriveonline.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "sample": "https://www.overdriveonline.com/equipment/article/16580679/kenworths-usedtruck-warranty-options-class-8-orders-up-twofoldplus",
       "specialist": true
     },
@@ -3085,24 +3076,39 @@
       "sample": "https://www.reuters.com/markets/europe/kongsberg-automotive-cuts-costs-amid-weak-truck-market-affecting-150-jobs-2025-07-03/",
       "specialist": true
     },
-    "www.truckpartsandservice.com": {
-      "due": "2026-12-22T23:24:55.851711+00:00",
+    "www.automotiveworld.com": {
+      "due": "2026-12-23T00:10:57.401525+00:00",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
+      "seen": "2026-12-22T12:10:57.401525+00:00",
+      "specialist": true,
+      "reason": "no feed",
+      "fails": 1
+    },
+    "www.truckingdive.com": {
+      "due": "2026-12-23T00:10:57.401525+00:00",
+      "rows": [],
+      "seen": "2026-12-22T12:10:57.401525+00:00",
       "specialist": true,
       "reason": "403",
       "fails": 1
     },
-    "www.daimlertruck.com": {
-      "due": "2026-12-22T23:24:55.851711+00:00",
+    "www.trucknews.com": {
+      "due": "",
       "rows": [],
-      "seen": "2026-12-22T11:24:55.851711+00:00",
-      "specialist": true,
-      "reason": "302",
-      "fails": 1
+      "seen": "2026-12-22T12:10:57.401525+00:00",
+      "specialist": true
     }
   },
   "events": [
+    {
+      "title": "Kongsberg Automotive confirms condition met for call option on senior secured bonds - www.marketscreener.com",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQldEYWxQYmlpQ3RtUTBUTG5EZHhBbHpYNGVyRjNNcG8xUmFpbFpsTzQ5QVhxUHRQX1Mwak5WcUlQY0g3Qy1YcGk4b1ctLTJMZ2JJeVdVZ0JveU41QmtUOWdDTktwVnByN01BakNic2pINDJUQ0tUbm1TWWRVOWIwQVpPeTQ1eG9wQ0RKZC1QMWEtX1dHRzdiVWlTUmFlZFFrMUVHTVlDMW9LY0Q4RW8xVGNNZFZoQ0tyMzhuVVdmNVRiVzBhVnRoSjFBOWhmMi1mNHc?oc=5",
+      "date": "2026-12-22T09:33:06+00:00",
+      "day": false,
+      "kind": "Medier",
+      "found": "2026-12-22T12:10:57.401525+00:00",
+      "publisher": "www.marketscreener.com"
+    },
     {
       "title": "KOA01 Satisfaction of condition for exercise of Call Option",
       "url": "https://live.euronext.com/en/listview/company-press-release/59247#202612221017-438a07d111",
