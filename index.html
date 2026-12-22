@@ -463,12 +463,29 @@ function renderAwards(data){
  Array.from($('awardtabs').children).forEach((b,i)=>{b.classList.toggle('active',i===awardIndex);b.setAttribute('aria-pressed',String(i===awardIndex));b.onclick=()=>{awardIndex=i;renderAwards(data)}})
  $('awardtop').innerHTML='<a href="#kontrakter">Kontrakter · '+periodName(last)+'　'+fmt(latest.total)+' mill. euro'+(series[prev]?'　'+pct(latest.total,series[prev].total)+' fra forrige kvartal':'')+' ↓</a>'
 }
+// The December 2026 KOA01 call has separate disclosure stages. Classify today's
+// satisfaction notice separately from the conditional call; never infer payment.
+function bondConditionKey(a){
+ const t=a.title.toLowerCase(),day=new Date(a.date).toLocaleDateString('sv-SE',{timeZone:'Europe/Oslo'})
+ const direct=/koa01|kongsberg automotive/.test(t)
+ if(!direct)return ''
+ if(/satisfaction of condition.*call option|condition (?:has been )?(?:met|satisfied|fulfilled).*call option|condition.*remboursement des obligations.*est remplie/.test(t)||(day==='2026-12-22'&&/to redeem all outstanding bonds on 29 december/.test(t)))return 'bond-condition-'+day
+ return ''
+}
+function confirmedBondCondition(a){
+ return ['Børs','Selskap'].includes(a.kind)&&!!bondConditionKey(a)&&/koa01.*satisfaction of condition.*call option/i.test(a.title)
+}
+function bondConditionDetails(a){
+ return bondConditionKey(a)==='bond-condition-2026-12-22'?'Alle utestående obligasjoner innløses 29. desember 2026.':'Vilkåret er bekreftet oppfylt. Se børsmeldingen for innløsningsdato og øvrige detaljer.'
+}
 function eventInfo(a){
  if(a.kind==='Nettside')return ['Steer By Wire','En endring i teksten er ikke bekreftelse på en godkjenning eller kontrakt.']
  if(a.kind==='Rapport')return ['Kvartalsrapport','Se kontrollerte regnskapstall og kontrakter per segment.']
  if(a.kind==='Konkurrent')return ['Konkurrentnytt','Sjekk kjøretøyklasse og om meldingen gjelder en tildeling eller produksjonsstart.']
  const title=a.title
  if(a.kind==='Short')return ['Shortregister','Endringen gjelder offentlig rapporterte posisjoner.']
+ if(confirmedBondCondition(a))return ['Innløsning av obligasjon',bondConditionDetails(a)]
+ if(bondConditionKey(a))return ['Innløsning av obligasjon','Omtale av oppfylt vilkår. Se den offisielle meldingen for bekreftelse.']
  if(/exercise of call option|bond redemption/i.test(title))return ['Innløsning av obligasjon','KOA har varslet innløsning. Følg oppgjør og eventuell premie ved refinansieringen.']
  if(/financ|refinans|loan|facility|facilities|interest savings/i.test(title)&&!/financial results|financial calendar/i.test(title))return ['Finansiering','Sjekk rentekostnad, avdrag og vilkår for utbytte.']
  if(/invitation|calendar|reminder/i.test(title))return ['Kalender','Sjekk tidspunkt for neste presentasjon eller rapport.']
@@ -490,9 +507,14 @@ function eventGroups(items,hours,now){
   if(!Number.isFinite(age)||age<0||age>=hours*3600000||seen.has(a.url))continue
   seen.add(a.url)
   const [topic,why]=eventInfo(a)
-  const key=a.kind==='Konkurrent'&&/nexteer/i.test(a.title)&&/heavy equipment/i.test(a.title)&&/class 7|truck program/i.test(a.title)?'nx'+a.date.slice(0,7):a.kind==='Bransje'&&topic!=='Andre meldinger'?'br'+topic:topic==='Finansiering'?'finance'+a.date.slice(0,7):a.url
+  const key=bondConditionKey(a)|| (a.kind==='Konkurrent'&&/nexteer/i.test(a.title)&&/heavy equipment/i.test(a.title)&&/class 7|truck program/i.test(a.title)?'nx'+a.date.slice(0,7):a.kind==='Bransje'&&topic!=='Andre meldinger'?'br'+topic:topic==='Finansiering'?'finance'+a.date.slice(0,7):a.url)
   if(!groups.has(key))groups.set(key,{topic,why,items:[],priority:({Rapport:0,Nettside:0,Selskap:0,Short:0,Konkurrent:0,Medier:1,Bransje:2})[a.kind]??3})
-  if(a.kind==='Selskap'){groups.get(key).priority=0;groups.get(key).items.splice(groups.get(key).items.filter(x=>x.kind==='Selskap').length,0,a)}else groups.get(key).items.push(a)
+  const g=groups.get(key)
+  if(bondConditionKey(a)){
+   g.items.push(a)
+   g.items.sort((x,y)=>Number(confirmedBondCondition(y))-Number(confirmedBondCondition(x))||Number(y.kind==='Børs')-Number(x.kind==='Børs')||Date.parse(y.date)-Date.parse(x.date))
+   if(confirmedBondCondition(g.items[0])){g.priority=0;[g.topic,g.why]=eventInfo(g.items[0])}
+  }else if(a.kind==='Selskap'){g.priority=0;g.items.splice(g.items.filter(x=>x.kind==='Selskap').length,0,a)}else g.items.push(a)
  }
  return [...groups.values()].sort((a,b)=>a.priority-b.priority||Date.parse(b.items[0].date)-Date.parse(a.items[0].date))
 }
@@ -509,6 +531,7 @@ function activityView(){
  $('eventitems').innerHTML=gs.map(({topic,why,items})=>{
   const a=items[0],date=a.day?new Date(a.date).toLocaleDateString('nb-NO',{timeZone:'Europe/Oslo'}):time(a.date)
   let title=a.title
+  if(confirmedBondCondition(a))title='KOA01: Vilkåret er oppfylt'
   if(a.kind==='Selskap'&&/2026\/koa01--exercise-of-call-option/.test(a.url))title='KOA01 · Varsel om innløsning av obligasjonslånet'
   if(a.kind==='Selskap'&&/2026\/.*signs-new-five-year-bank-financing/.test(a.url)){title='KOA inngår femårig bankavtale med DNB og Danske Bank';why='Låneramme på 175 mill. euro. KOA anslår 3,5 mill. euro i årlig rentebesparelse ved daværende gjeldsnivå.'}
   return '<div class="event"><small>'+esc(a.kind)+' · '+esc(date)+' · '+esc(topic)+'</small><b>'+link(a.url,title)+'</b>'+(why?'<p>'+why+'</p>':'')+(items.length>1?'<details><summary>Flere treff om temaet ('+(items.length-1)+')</summary>'+list(items.slice(1).map(x=>({...x,date:time(x.date)})))+'</details>':'')+'</div>'
@@ -764,20 +787,24 @@ function digest(data,now,health){
  $('visitNow').onclick=()=>jump(baseline?0:168)
  $('dayNow').onclick=()=>jump(24)
  const call=activity.find(a=>a.url.includes('/2026/koa01--exercise-of-call-option/'))
+ const confirmed=activity.find(a=>a.kind==='Børs'&&bondConditionKey(a)==='bond-condition-2026-12-22'&&confirmedBondCondition(a))||activity.find(a=>bondConditionKey(a)==='bond-condition-2026-12-22'&&confirmedBondCondition(a))
+ const subsequent=confirmed&&activity.find(a=>['Børs','Selskap'].includes(a.kind)&&Date.parse(a.date)>Date.parse(confirmed.date)&&/KOA01|NO0013260943/i.test(a.title)&&/completed|redeemed|repaid|cancelled|withdrawn/i.test(a.title))
  const update=activity.find(a=>['Børs','Selskap'].includes(a.kind)&&Date.parse(a.date)>Date.parse('2026-12-11T23:00Z')&&/KOA01|redemption|call option|refinancing/i.test(a.title))
  const due=day<='2026-12-22'?'22. des. · Frist for å oppfylle eller frafalle vilkåret for innløsning av KOA01.':'29. des. · Planlagt innløsning av KOA01. Sjekk om vilkåret er avklart.'
  const notice='https://storage.mfn.se/5ee51cba-703a-413c-b576-0e18ee18cc92/no0013260943-kongsberg-automotive-asa-call-notice-from-nt-20261211-5881490-1.pdf'
  const next=$('agenda').querySelector('strong')?.closest('.row')
  const fallback=next?'<a href="#agenda">'+esc(next.querySelector('b').textContent)+' · '+esc(next.querySelector('span').textContent.replace('Neste · ',''))+' ›</a>':'<a href="#agenda">Finanskalender ›</a>'
- $('dueNow').innerHTML='<b>Følg med</b> '+(call&&day>='2026-12-11'&&day<='2026-12-29'?(update?link(update.url,update.title):link(day<='2026-12-22'?call.url:notice,due)):fallback)
+ $('dueNow').innerHTML='<b>Følg med</b> '+((call||confirmed)&&day>='2026-12-11'&&day<='2026-12-29'?(subsequent?link(subsequent.url,subsequent.title):confirmed?link(confirmed.url,'KOA01: Vilkåret er oppfylt · Innløsning 29. des.'):update?link(update.url,update.title):link(day<='2026-12-22'?call.url:notice,due)):fallback)
  if(health.issues.length)$('dueNow').innerHTML+='<a href="#kilder"> Se mangler i dekningen ›</a>'
 }
 
 function deskKey(a){
  const t=a.title.toLowerCase()
+ const condition=bondConditionKey(a)
+ if(condition)return condition
  if(/class 8/i.test(t)&&/orders?/i.test(t))return 'class8'+a.date.slice(0,10)+(/decline|down|fall|drop/i.test(t)?'down':'')
  if(/nexteer/.test(t)&&/heavy equipment/.test(t)&&/class 7|truck program/.test(t))return 'nx'+a.date.slice(0,7)
- if(/conditional bond redemption|exercise of call option/.test(t)&&!/fulfilled|satisfied|withdraw|cancel|completed/.test(t))return 'bond'+a.date.slice(0,7)
+ if(/conditional bond redemption|exercise of call option/.test(t)&&!/fulfilled|satisfied|satisfaction|condition met|withdraw|cancel|completed/.test(t))return 'bond'+a.date.slice(0,7)
  if(/bank financ|bank facilit|refinances with €175|3.5m annual interest/.test(t))return 'bank'+a.date.slice(0,7)
  return t.replace(/ - [^-]+$/,'').replace(/[^a-z0-9æøå]/g,'')||a.url
 }
@@ -794,7 +821,10 @@ function deskRows(items,hours,since,now){
   const key=direct+deskKey(a)+(['Short','Nettside','Rapport'].includes(a.kind)?a.url:'')
   if(!groups.has(key))groups.set(key,{direct,fresh,items:[]})
   const g=groups.get(key)
-  if(a.kind==='Selskap'&&g.items[0]?.kind!=='Selskap')g.items.unshift(a)
+  if(bondConditionKey(a)){
+   g.items.push(a)
+   g.items.sort((x,y)=>Number(confirmedBondCondition(y))-Number(confirmedBondCondition(x))||Number(y.kind==='Børs')-Number(x.kind==='Børs')||Date.parse(y.date)-Date.parse(x.date))
+  }else if(a.kind==='Selskap'&&g.items[0]?.kind!=='Selskap')g.items.unshift(a)
   else g.items.push(a)
   g.fresh=g.fresh||fresh
  }
@@ -827,7 +857,8 @@ function describeStory(g){
  if(a.date.startsWith('2026-12-17')&&/class 8 truck sales surge 60% despite monthly decline/i.test(t)){heading='Tunge lastebiler i november · 60,3 % opp fra i fjor, 14,7 % ned fra oktober';why='Salgstallene gir et signal om etterspørselen. KOAs leveranser avhenger av produksjonen hos kundene.'}
  if(/paccar to expand quebec truck production/i.test(t))heading='PACCAR vil utvide lastebilproduksjonen i Québec'
  if(deskKey(a)==='nx2026-12'){heading='Nexteer starter produksjon av styring for tunge lastebiler';why='Løsningen beholder hydraulikken. Den viser konkurranse om automatisert styring, men bekrefter ingen endring i KOAs kontrakter.'}
- if(deskKey(a)==='bond2026-12'){heading='KOA varslet betinget innløsning av obligasjonslånet 11. desember';why='Vilkåret må oppfylles eller frafalles innen 22. desember. Planlagt oppgjør er 29. desember.'}
+ if(deskKey(a)==='bond2026-12'){heading='KOA varslet betinget innløsning av obligasjonslånet 11. desember';why='Opprinnelig varsel: frist 22. desember, med planlagt oppgjør 29. desember.'}
+ if(confirmedBondCondition(a)){topic='Innløsning av obligasjon';heading='KOA01: Vilkåret er oppfylt';why=bondConditionDetails(a)}
  return {a,topic,heading,meta,bank,why}
 }
 function story(g){
@@ -857,7 +888,7 @@ function glance(now){
   btn.innerHTML='<small><b>'+label+'</b>'+date+(g?.fresh?' · Ny siden sist':'')+'<span aria-hidden="true">↘</span></small>'+esc(g?describeStory(g).heading:'Ingen relevante treff · Se nyhetsoversikt')
   if(g){
    const desc=describeStory(g)
-   if(desc.why&&(!direct||!deskKey(a).startsWith('bond')))btn.innerHTML+='<span class="reason">'+esc(desc.why)+'</span>'
+   if(desc.why&&(!direct||!deskKey(a).startsWith('bond')||confirmedBondCondition(a)))btn.innerHTML+='<span class="reason">'+esc(desc.why)+'</span>'
   }
   btn.onclick=()=>{
    spotlight=a?.url||null
