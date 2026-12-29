@@ -243,6 +243,7 @@ def rss_read(url,source):
         channel=ET.fromstring(res.read(4000000)).find('channel')
     if channel is None: raise ValueError('Ugyldig RSS')
     rows=[]
+    valid_item=False
     for x in channel.findall('item'):
         title=(x.findtext('title') or '').strip()
         href=x.findtext('link') or ''
@@ -255,16 +256,18 @@ def rss_read(url,source):
                 parts=urllib.parse.urlsplit(href)
             if not title or parts.scheme!='https' or not parts.hostname: continue
         except (ValueError,TypeError,OverflowError): continue
+        valid_item=True
         if source in feed_names[:2] and not re.search(r'kongsberg\s*automotive|\bKOA01\b',title,re.I): continue
-        if source==feed_names[1] and not re.search(r'warrant(?:ies|y)|recall|lawsuit|litigation|dispute|court|garanti|rettssak',title,re.I): continue
+        if source==feed_names[1] and not re.search(r'warrant(?:ies|y)|recall|lawsuit|litigation|dispute|court|garanti|rettssak|søksmål|rettstvist|tilbakekalling',title,re.I): continue
         origin=x.find('source')
         domain=publisher(origin.get('url','')) if origin is not None else None
         if not domain and parts.hostname not in ('news.google.com','www.bing.com','bing.com'): domain=publisher(href)
         rows.append(dict(publisher=domain,title=title[:320],url=href,date=x.findtext('pubDate')))
         if len(rows)>=40: break
-    if not rows and source not in ('Oppfølging','Utvidet søk') and (len(channel.findall('item')) or source!=feed_names[1]):
+    if not rows and source not in ('Oppfølging','Utvidet søk') and source!=feed_names[1]:
         raise ValueError('Ingen relevante RSS-treff')
-    if not rows and not channel.findtext('title'): raise ValueError('Tom kanal')
+    if not rows and channel.findall('item') and not valid_item: raise ValueError('Uleselige RSS-poster')
+    if not rows and not (channel.findtext('title') or '').strip(): raise ValueError('Tom kanal')
     return rows
 
 def pause_until(error,failures):
@@ -309,13 +312,17 @@ def news_sources(prior):
                 result[name]=dict(url=url,status='ok',updated=now,articles=rows,provider=provider,
                     nextCheck=(clock+datetime.timedelta(minutes=delay)).isoformat(),
                     fallback=provider!='Google News',note=' · '.join(notes))
-                break
+                if rows: break
+                notes.append(provider+' uten relevante treff')
             except Exception as exc:
                 code=getattr(exc,'code',None)
-                notes.append(provider+' '+str(code or 'utilgjengelig'))
+                reason=str(exc) if type(exc) is ValueError and str(exc) in ('Tom kanal','Ugyldig RSS','Uleselige RSS-poster','Ingen relevante RSS-treff') else 'utilgjengelig'
+                notes.append(provider+' '+str(code or reason))
                 if code in (403,429,503):
                     failures=meta.get('failures',0)+1
                     state[provider]=dict(retry=pause_until(exc,failures),failures=failures,code=code)
+        if name in result and not result[name]['articles']:
+            result[name]['note']=' · '.join(notes)
         if name not in result:
             result[name]=dict(url=sources[name],status='error',error=' · '.join(notes),updated=olditem.get('updated'),articles=[])
     return result,state
