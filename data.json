@@ -1,20 +1,10 @@
 {
-  "attempt": "2026-12-29T09:01:20.729594+00:00",
+  "attempt": "2026-12-29T09:47:31.840919+00:00",
   "sources": {
-    "Garantier og rettstvister": {
-      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28warranty+OR+lawsuit+OR+litigation%29&format=rss&setlang=en-US",
-      "status": "ok",
-      "updated": "2026-12-29T09:01:20.729594+00:00",
-      "articles": [],
-      "provider": "Bing News",
-      "nextCheck": "2026-12-29T10:01:20.729594+00:00",
-      "fallback": true,
-      "note": "Google News uten relevante treff · Bing News uten relevante treff"
-    },
     "Nyheter": {
       "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22&hl=en&gl=GB&ceid=GB:en",
       "status": "ok",
-      "updated": "2026-12-29T08:50:20.303828+00:00",
+      "updated": "2026-12-29T09:47:31.840919+00:00",
       "articles": [
         {
           "publisher": "uk.finance.yahoo.com",
@@ -35,16 +25,16 @@
           "date": "Tue, 22 Dec 2026 15:41:35 GMT"
         },
         {
-          "publisher": "www.marketscreener.com",
-          "title": "Kongsberg Automotive confirms condition met for call option on senior secured bonds - marketscreener.com",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQldEYWxQYmlpQ3RtUTBUTG5EZHhBbHpYNGVyRjNNcG8xUmFpbFpsTzQ5QVhxUHRQX1Mwak5WcUlQY0g3Qy1YcGk4b1ctLTJMZ2JJeVdVZ0JveU41QmtUOWdDTktwVnByN01BakNic2pINDJUQ0tUbm1TWWRVOWIwQVpPeTQ1eG9wQ0RKZC1QMWEtX1dHRzdiVWlTUmFlZFFrMUVHTVlDMW9LY0Q4RW8xVGNNZFZoQ0tyMzhuVVdmNVRiVzBhVnRoSjFBOWhmMi1mNHc?oc=5",
-          "date": "Tue, 22 Dec 2026 09:33:06 GMT"
-        },
-        {
           "publisher": "www.automotiveworld.com",
           "title": "Kongsberg Automotive cleared in Russia sanctions inquiry - Automotive World",
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQd2ZtdU5xOVdxLUwyTG9IV1Z4ZkxKTGJ1MWdocHhZMk0zaUtCQW1HOGVLNFlLMjk1S2M5c0dpR1luX19PT2c5SGU3dUxZajlOcW0tbGNEQnAwUnk2QWYzV0xHSG9mbE5qZXl1LWlHY2l5Q0pqSk16SE1SUmxuSlF2VjdFdy03V21NNWpJa2p6TVpaMkdBeWRzSk9B?oc=5",
           "date": "Wed, 14 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "www.marketscreener.com",
+          "title": "Kongsberg Automotive confirms condition met for call option on senior secured bonds - marketscreener.com",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQldEYWxQYmlpQ3RtUTBUTG5EZHhBbHpYNGVyRjNNcG8xUmFpbFpsTzQ5QVhxUHRQX1Mwak5WcUlQY0g3Qy1YcGk4b1ctLTJMZ2JJeVdVZ0JveU41QmtUOWdDTktwVnByN01BakNic2pINDJUQ0tUbm1TWWRVOWIwQVpPeTQ1eG9wQ0RKZC1QMWEtX1dHRzdiVWlTUmFlZFFrMUVHTVlDMW9LY0Q4RW8xVGNNZFZoQ0tyMzhuVVdmNVRiVzBhVnRoSjFBOWhmMi1mNHc?oc=5",
+          "date": "Tue, 22 Dec 2026 09:33:06 GMT"
         },
         {
           "publisher": "stockinvest.us",
@@ -258,7 +248,7 @@
         }
       ],
       "provider": "Google News",
-      "nextCheck": "2026-12-29T09:05:20.303828+00:00",
+      "nextCheck": "2026-12-29T10:02:31.840919+00:00",
       "fallback": false,
       "note": ""
     },
@@ -1086,10 +1076,20 @@
       "fallback": false,
       "note": ""
     },
+    "Garantier og rettstvister": {
+      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28warranty+OR+lawsuit+OR+litigation%29&format=rss&setlang=en-US",
+      "status": "ok",
+      "updated": "2026-12-29T09:01:20.729594+00:00",
+      "articles": [],
+      "provider": "Bing News",
+      "nextCheck": "2026-12-29T10:01:20.729594+00:00",
+      "fallback": true,
+      "note": "Google News uten relevante treff · Bing News uten relevante treff"
+    },
     "Børsmeldinger": {
       "url": "https://live.euronext.com/en/listview/company-press-release/59247",
       "status": "ok",
-      "updated": "2026-12-29T09:01:20.729594+00:00",
+      "updated": "2026-12-29T09:47:31.840919+00:00",
       "articles": [
         {
           "title": "Kongsberg Automotive completes new bank financing with DNB and Danske Bank",
@@ -1360,7 +1360,7 @@
     "Investor Relations": {
       "url": "https://www.kongsbergautomotive.com/investor-relations/",
       "status": "ok",
-      "updated": "2026-12-29T09:01:20.729594+00:00",
+      "updated": "2026-12-29T09:47:31.840919+00:00",
       "fingerprint": "d36a0dcc939f69bbab47a48130aeb1550e04cfcab01a131a9b84dd513677f44e",
       "changed": false,
       "last_change": "2026-12-29T08:50:20.303828+00:00",
@@ -1372,7 +1372,7 @@
     "Shortregister": {
       "url": "https://ssr.finanstilsynet.no/Home/Details/NO0003033102",
       "status": "ok",
-      "updated": "2026-12-29T09:01:20.729594+00:00",
+      "updated": "2026-12-29T09:47:31.840919+00:00",
       "total": 0.0,
       "rows": [
         [
@@ -1748,7 +1748,7 @@
     "Steer By Wire": {
       "url": "https://www.kongsbergautomotive.com/products-services/commercial-vehicles/steer-by-wire/road-wheel-actuator-5000/",
       "status": "ok",
-      "updated": "2026-12-29T09:01:20.729594+00:00",
+      "updated": "2026-12-29T09:47:31.840919+00:00",
       "fingerprint": "05d394b9e3d0f22b683ac57e70558c59619e27c399190b67da47cc521c29751f",
       "changed": false,
       "last_change": null,
@@ -1757,7 +1757,7 @@
     "Valuta": {
       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
       "status": "ok",
-      "updated": "2026-12-29T09:01:20.729594+00:00",
+      "updated": "2026-12-29T09:47:31.840919+00:00",
       "rates": {
         "EUR/NOK": 10.6288,
         "USD/NOK": 9.954856233024257,
@@ -1768,7 +1768,7 @@
     "Selskap": {
       "url": "https://www.kongsbergautomotive.com/media-news/press-releases/",
       "status": "ok",
-      "updated": "2026-12-29T09:01:20.729594+00:00",
+      "updated": "2026-12-29T09:47:31.840919+00:00",
       "articles": [
         {
           "title": "December 29, 2026 Kongsberg Automotive completes new bank financing with DNB and Danske Bank",
@@ -1901,14 +1901,14 @@
       "url": "https://marketdata.euronext.com/data-reporting-service/trades-file",
       "quote": {
         "price": 2.14,
-        "at": "2026-12-29T08:42:38.190411+00:00",
-        "publication": "2026-12-29T08:42:38.190445+00:00",
+        "at": "2026-12-29T09:30:15.999368+00:00",
+        "publication": "2026-12-29T09:30:15.999402+00:00",
         "notice": "© 2026 Euronext N.V. All Rights Reserved. The information, data, analysis and delayed (pre- and post-)trade data contained herein (i) include the proprietary information of Euronext and its content providers, (ii) may not be copied or further disseminated, by any media whatsoever, except as specifically authorized by Euronext, (iii) do not constitute investment advice, (iv) are provided solely for informational purposes and (v) are not warranted to be complete, accurate or timely.",
         "isin": "NO0003033102",
         "venue": "XOSL",
         "currency": "NOK"
       },
-      "updated": "2026-12-29T09:01:24.133127+00:00",
+      "updated": "2026-12-29T09:47:34.583725+00:00",
       "status": "ok",
       "window": "CURRENT_TRADING_DAY"
     },
@@ -1936,25 +1936,12 @@
     },
     "Utvidet søk": {
       "status": "ok",
-      "updated": "2026-12-29T08:50:20.303828+00:00",
+      "updated": "2026-12-29T09:47:31.840919+00:00",
       "provider": "Bing News",
-      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28Cluses+OR+fermeture+OR+gr%C3%A8ve+OR+emplois+OR+usine%29&format=rss&setlang=fr",
-      "note": "Frankrike",
-      "articles": [
-        {
-          "publisher": "www.zonebourse.com",
-          "title": "Kongsberg Automotive confirme que la condition d’exercice de l’option de remboursement des obligations senior garanties est remplie",
-          "url": "https://www.zonebourse.com/actualite-bourse/kongsberg-automotive-confirme-que-la-condition-da-exercice-de-la-option-de-remboursement-des-oblig-ce7850d3de8af420",
-          "date": "Tue, 22 Dec 2026 02:32:00 GMT"
-        },
-        {
-          "publisher": "www.marketscreener.com",
-          "title": "Kongsberg Automotive : KOA01 – Satisfaction of condition for exercise of Call Option",
-          "url": "https://www.marketscreener.com/news/kongsberg-automotive-koa01-a-satisfaction-of-condition-for-exercise-of-call-option-ce7850d3de8bfe25",
-          "date": "Tue, 22 Dec 2026 01:24:00 GMT"
-        }
-      ],
-      "nextCheck": "2026-12-29T09:20:20.303828+00:00"
+      "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28produkcja+OR+fabryka+OR+zwolnienia+OR+zak%C5%82ad%29&format=rss&setlang=pl",
+      "note": "Polen",
+      "articles": [],
+      "nextCheck": "2026-12-29T10:17:31.840919+00:00"
     },
     "Direkte · tlimagazine.com": {
       "status": "ok",
@@ -1975,7 +1962,7 @@
     "Bing News": {}
   },
   "financials": {
-    "archiveAt": "2026-12-29T09:01:20.729594+00:00",
+    "archiveAt": "2026-12-29T09:47:31.840919+00:00",
     "alternate": {},
     "reports": {
       "2025Q4": {
@@ -2557,7 +2544,7 @@
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/koa01--satisfaction-of-condition-for-exercise-of-call-option/": "2026-12-29",
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-completes-new-bank-financing-with-dnb-and-danske-bank/": "2026-12-29"
     },
-    "attempt": "2026-12-29T09:01:20.729594+00:00"
+    "attempt": "2026-12-29T09:47:31.840919+00:00"
   },
   "searchLog": {
     "Styring og tungtransport": {
@@ -2603,7 +2590,7 @@
       "count": 2
     },
     "Polen": {
-      "at": "2026-12-28T19:03:25.728495+00:00",
+      "at": "2026-12-29T09:47:31.840919+00:00",
       "count": 0
     },
     "Tyskland": {
@@ -2631,41 +2618,23 @@
       "checked": "2026-12-29T08:50:20.303828+00:00",
       "fails": 0
     },
-    "www.all-about-industries.com": {
-      "due": "2026-12-29T17:01:20.729594+00:00",
-      "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
-      "specialist": true,
-      "feed": "https://www.all-about-industries.com/rss/news.xml",
-      "checked": "2026-12-29T09:01:20.729594+00:00",
-      "fails": 0
-    },
-    "carnewschina.com": {
-      "due": "2026-12-29T17:01:20.729594+00:00",
-      "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
-      "specialist": true,
-      "feed": "https://carnewschina.com/homepage/feed/",
-      "checked": "2026-12-29T09:01:20.729594+00:00",
-      "fails": 0
-    },
     "www.fleetowner.com": {
-      "due": "2026-12-29T02:09:36.682662+00:00",
+      "due": "2026-12-29T17:47:31.840919+00:00",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true,
       "feed": "https://www.fleetowner.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
-      "checked": "2026-12-28T18:09:36.682662+00:00",
+      "checked": "2026-12-29T09:47:31.840919+00:00",
       "fails": 0,
       "sample": "https://www.fleetowner.com/equipment/news/55423023/class-8-truck-orders-surge-in-november-as-fleets-prepare-for-2027-and-beyond"
     },
     "www.thetrucker.com": {
-      "due": "2026-12-29T02:09:36.682662+00:00",
+      "due": "2026-12-29T17:47:31.840919+00:00",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true,
       "feed": "https://www.thetrucker.com/feed",
-      "checked": "2026-12-28T18:09:36.682662+00:00",
+      "checked": "2026-12-29T09:47:31.840919+00:00",
       "fails": 0
     },
     "www.fleetequipmentmag.com": {
@@ -2680,7 +2649,7 @@
     "themachinemaker.com": {
       "due": "2026-12-29T03:56:10.928206+00:00",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true,
       "feed": "https://themachinemaker.com/feed/",
       "checked": "2026-12-28T19:56:10.928206+00:00",
@@ -2698,7 +2667,7 @@
     "www.bulktransporter.com": {
       "due": "2026-12-29T04:36:09.043666+00:00",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true,
       "feed": "https://www.bulktransporter.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
       "checked": "2026-12-28T20:36:09.043666+00:00",
@@ -2707,7 +2676,7 @@
     "seekingalpha.com": {
       "due": "2026-12-29T05:21:20.488946+00:00",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "sample": "https://seekingalpha.com/news/4588611-class-8-truck-sales-improve-in-april-ahead-of-the-seasonal-slowdown-period",
       "feed": "https://seekingalpha.com/sitemap_news.xml",
       "checked": "2026-12-28T21:21:20.488946+00:00",
@@ -2726,7 +2695,7 @@
     "www.marketscale.com": {
       "due": "2026-12-29T05:35:22.707425+00:00",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "feed": "https://www.marketscale.com/news/rss.xml",
       "checked": "2026-12-28T21:35:22.707425+00:00",
       "fails": 0
@@ -2768,10 +2737,28 @@
       "checked": "2026-12-29T08:50:20.303828+00:00",
       "fails": 0
     },
+    "www.all-about-industries.com": {
+      "due": "2026-12-29T17:01:20.729594+00:00",
+      "rows": [],
+      "seen": "2026-12-29T09:47:31.840919+00:00",
+      "specialist": true,
+      "feed": "https://www.all-about-industries.com/rss/news.xml",
+      "checked": "2026-12-29T09:01:20.729594+00:00",
+      "fails": 0
+    },
+    "carnewschina.com": {
+      "due": "2026-12-29T17:01:20.729594+00:00",
+      "rows": [],
+      "seen": "2026-12-29T09:47:31.840919+00:00",
+      "specialist": true,
+      "feed": "https://carnewschina.com/homepage/feed/",
+      "checked": "2026-12-29T09:01:20.729594+00:00",
+      "fails": 0
+    },
     "www.powerprogress.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.ajot.com": {
       "due": "",
@@ -2787,17 +2774,17 @@
     "www.linkedin.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.cnbctv18.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.railway.supply": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.moneycontrol.com": {
       "due": "",
@@ -2807,7 +2794,7 @@
     "www.mobilityoutlook.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "fortune.com": {
       "due": "",
@@ -2852,7 +2839,7 @@
     "www.theglobeandmail.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "sample": "https://www.theglobeandmail.com/investing/markets/stocks/KGAUF/pressreleases/8352590/kongsberg-automotive-lifts-earnings-and-unveils-new-dividend-policy/"
     },
     "markets.ft.com": {
@@ -2864,17 +2851,17 @@
     "www.mayerbrown.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.jpmorgan.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.consultancy.eu": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.investing.com": {
       "due": "",
@@ -2885,32 +2872,32 @@
     "mexico-now.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.cbia.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.barrons.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.reveliolabs.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "app.dealroom.co": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "uk.finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "sample": "https://uk.finance.yahoo.com/news/kongsberg-automotive-ob-koa-q3-061245210.html"
     },
     "www.lse.co.uk": {
@@ -2922,12 +2909,12 @@
     "ca.finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.comparably.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.aftermarketnews.com": {
       "due": "",
@@ -2948,17 +2935,17 @@
     "stockinvest.us": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "au.finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "tradersunion.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "www.nasdaq.com": {
       "due": "",
@@ -2971,15 +2958,6 @@
       "rows": [],
       "seen": "2026-12-28T21:35:22.707425+00:00"
     },
-    "www.usatoday.com": {
-      "due": "2026-12-29T21:01:20.729594+00:00",
-      "rows": [],
-      "seen": "2026-12-27T08:26:53.149259+00:00",
-      "sample": "https://www.usatoday.com/story/cars/research/2026/01/05/steer-by-wire-meaning-cars-using-technology/87971401007/",
-      "specialist": true,
-      "reason": "402",
-      "fails": 1
-    },
     "www.tipranks.com": {
       "due": "",
       "rows": [],
@@ -2988,13 +2966,13 @@
     "www.autonews.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "sample": "https://www.autonews.com/suppliers/auto-supplier-lear-pay-202-million-kongsberg-automotives-seating-unit"
     },
     "www.logisticsmgmt.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true
     },
     "kdhnews.com": {
@@ -3007,7 +2985,7 @@
     "www.overdriveonline.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "sample": "https://www.overdriveonline.com/equipment/article/16580679/kenworths-usedtruck-warranty-options-class-8-orders-up-twofoldplus",
       "specialist": true
     },
@@ -3022,7 +3000,7 @@
       "due": "",
       "rows": [],
       "specialist": true,
-      "seen": "2026-12-29T09:01:20.729594+00:00"
+      "seen": "2026-12-29T09:47:31.840919+00:00"
     },
     "auto.economictimes.indiatimes.com": {
       "due": "",
@@ -3038,7 +3016,7 @@
     "www.volvogroup.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true
     },
     "www.globalchinaev.com": {
@@ -3050,40 +3028,40 @@
     "www.marketscreener.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "sample": "https://www.marketscreener.com/news/kongsberg-automotive-koa01-a-satisfaction-of-condition-for-exercise-of-call-option-ce7850d3de8bfe25",
       "specialist": true
     },
     "simplywall.st": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true
     },
     "finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true,
       "sample": "https://finance.yahoo.com/markets/stocks/articles/why-nexteer-automotive-group-sehk-100909162.html"
     },
     "news.cision.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true,
       "sample": "https://news.cision.com/kongsberg-automotive-asa/r/kongsberg-automotive-to-divest-its-ldc-business-unit-to-suprajit-engineering-limited,c3442578"
     },
     "www.fortunebusinessinsights.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true
     },
     "www.ttnews.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true,
       "sample": "https://www.ttnews.com/articles/class-8-orders-april-2026"
     },
@@ -3095,13 +3073,13 @@
     "www.freightwaves.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true
     },
     "www.ccjdigital.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true
     },
     "www.msn.com": {
@@ -3121,15 +3099,23 @@
     "www.tradingview.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true
     },
-    "www.daimlertruck.com": {
-      "due": "2026-12-29T21:01:20.729594+00:00",
+    "www.automotiveworld.com": {
+      "due": "2026-12-29T21:47:31.840919+00:00",
       "rows": [],
-      "seen": "2026-12-29T09:01:20.729594+00:00",
+      "seen": "2026-12-29T09:47:31.840919+00:00",
       "specialist": true,
-      "reason": "302",
+      "reason": "no feed",
+      "fails": 1
+    },
+    "www.truckpartsandservice.com": {
+      "due": "2026-12-29T21:47:31.840919+00:00",
+      "rows": [],
+      "seen": "2026-12-29T09:47:31.840919+00:00",
+      "specialist": true,
+      "reason": "403",
       "fails": 1
     }
   },
