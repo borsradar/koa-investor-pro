@@ -758,16 +758,13 @@ def basket_file(loc,span,asof):
 
 MARKS=(*range(554,985,15),985)
 GERMAN=['DE0005439004','DE000SHA0100','DE000DTR0CK8','DE0005190003','DE0007100000','DE0007664039']
-def cboe(asof):
+def cboe_point(asof,doc,mark):
     local=asof.astimezone(OSLO)-datetime.timedelta(minutes=15)
     minute=local.hour*60+local.minute
-    mark=max((m for m in MARKS if m<minute),default=None)
+
     if not mark or minute>1030:return {}
     end=local.replace(hour=mark//60,minute=mark%60,second=59,microsecond=999999).astimezone(UTC)
     start=end-datetime.timedelta(minutes=30)
-    url='https://www-api.cboe.com/europe/equities/transparency_data/get_file_map?category=equities&venue=dxe&trade_type=trade'
-    doc=json.loads(urllib.request.urlopen(url,timeout=12).read(4000000))
-    print('Cboe map',str(doc)[:290])
     links={}
     for u in re.findall(r'https://cdn\.cboe\.com/data/europe/equities/[a-zA-Z0-9_./-]+\.csv',str(doc)):
         if 'pretrade' in u:continue
@@ -793,8 +790,26 @@ def cboe(asof):
             if not (start<=trade<=end and trade<=pub<=asof-datetime.timedelta(minutes=15) and 0<price<100000):continue
             if row[1] not in result or trade>result[row[1]][0]:result[row[1]]=(trade,price)
     if not result:raise ValueError('ingen avstemte handler')
-    print('Cboe tickers',sorted(result))
+    print('Cboe tickers',mark,sorted(result))
     return {end.astimezone(OSLO).strftime('%Y-%m-%d %H:%M'):{k:v[1] for k,v in result.items()}}
+
+
+def cboe(asof,old):
+    local=asof.astimezone(OSLO)-datetime.timedelta(minutes=15)
+    minute=local.hour*60+local.minute
+    mark=max((m for m in MARKS if m<minute),default=None)
+    if not mark or minute>1030:return {}
+    url='https://www-api.cboe.com/europe/equities/transparency_data/get_file_map?category=equities&venue=dxe&trade_type=trade'
+    doc=json.loads(urllib.request.urlopen(url,timeout=12).read(4000000))
+    result=cboe_point(asof,doc,mark)
+    # Fill one earlier observation on startup. Limit requests and respect provider errors.
+    for m in (824,719,599):
+        key=local.strftime('%Y-%m-%d ')+f'{m//60:02}:{m%60:02}'
+        if m<mark and key not in old:
+            try:result.update(cboe_point(asof,doc,m))
+            except Exception as exc:print('Cboe history',str(exc)[:80])
+            break
+    return result
 
 def benchmarks(previous,asof):
     local=asof.astimezone(OSLO)
@@ -810,7 +825,7 @@ def benchmarks(previous,asof):
     with ThreadPoolExecutor(max_workers=3) as pool:
         jobs={loc:pool.submit(basket_file,loc,'CURRENT_TRADING_DAY',asof) for loc in ['OSL','PAR','MIL']}
         try:
-            more=cboe(asof)
+            more=cboe(asof,alt)
             for key,items in more.items():
                 alt.setdefault(key,{}).update(items)
         except Exception as e: errors.append('Cboe '+str(e)[:65])
