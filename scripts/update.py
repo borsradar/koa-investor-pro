@@ -786,13 +786,18 @@ if market.get('quote',{} ) and market['quote'].get('notice'):
     out['autoEurope']=benchmarks(old.get('autoEurope',{}),datetime.datetime.now(UTC))
 
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
-def cboe_links():
-    url='https://www.cboe.com/markets/eu/equities/transparency-data/'
-    with urllib.request.urlopen(url,timeout=12) as r:
-        page=r.read(6000000).decode('utf8','replace')
-    print('Cboe data links',len(page),[u for u in re.findall(r'<script[^>]*src="([^"]+)',page) if 'transparen' in u or 'europe' in u][-6:])
-    for term in ('eqt_posttrade','eqt_pretrade','delayed_data','transparency_data','CEUX','postTrade'):
-        i=page.find(term)
-        if i>=0: print('Cboe feed',page[i-60:i+120])
-try: cboe_links()
-except Exception as e: print('Cboe feed',str(e)[:90])
+def cboe_files():
+    page=urllib.request.urlopen('https://www.cboe.com/markets/eu/equities/transparency-data/',timeout=15).read(3000000).decode()
+    files=re.findall(r'<script[^>]*src="([^"]+)',page)
+    print('Cboe files',files[-6:])
+    for term in ['eqt_pretrade','BATE','transparency-data','delayed_data']:
+        print('Cboe labels',term,page.count(term),page[page.rfind(term)-55:page.rfind(term)+105])
+    for path in files[-6:]:
+        u=urllib.parse.urljoin('https://www.cboe.com/',path)
+        if urllib.parse.urlsplit(u).hostname not in ('www.cboe.com','cdn.cboe.com') or not u.endswith('.js'): continue
+        txt=urllib.request.urlopen(u,timeout=12).read(6000000).decode()
+        for term in ['eqt_pretrade','eqt_posttrade','delayed_data','transparency_data','transparency-data/','CEUX']:
+            i=txt.find(term)
+            if i>=0: print('Cboe listing',path[-40:],txt[i-100:i+140])
+try: cboe_files()
+except Exception as e: print('Cboe',str(e)[:90])
