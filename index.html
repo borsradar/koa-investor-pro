@@ -356,6 +356,15 @@ td,th,.entry,details{border-color:var(--rule)}
  #desk .fact{min-height:44px}
  #cashPath,#wc,#capacity,#scenarios{scroll-margin-top:70px}
 }
+#loanBox{background:#eef5ff;border-radius:16px;padding:14px 16px;margin:12px 0;overflow-wrap:anywhere}
+#loanSummary>strong{font-size:clamp(21px,4vw,26px);color:#064d9d;letter-spacing:-.04em}
+#loanSummary>small{color:#224974;font-weight:600;margin-bottom:4px}
+#cashPath .lineCheck{justify-content:start;flex-wrap:nowrap;min-height:44px}
+#cashPath #countLine{width:20px;height:20px;flex:none;accent-color:#0763cf}
+#bankStep{padding:9px 12px;font-size:16px;border-radius:10px;border:1px solid #c9d9eb;background:white;color:#123975;min-height:44px}
+#loanMath .flowLine{border-color:#d7e4f4}
+#loanMath .flowLine span{min-width:0}
+@media(max-width:600px){#loanBox{padding:12px}#loanBox .flowLine{font-size:13px}}
 </style><main><div id="rail"><a href="#home" id="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="brandGradient" x2=".8" y2="1"><stop stop-color="#4bc0ff"/><stop offset=".55" stop-color="#0670ff"/><stop offset="1" stop-color="#2339c8"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#brandGradient)"/><g stroke="white" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M10 27a13 13 0 1 1 20 0" opacity=".6"/><path d="M14 24a8 8 0 1 1 12 0"/><path d="M20 20 31 9"/></g><circle cx="20" cy="20" r="3" fill="white"/></svg>Børsradar</a><button id="more" aria-expanded="false" aria-controls="sections"><span id="moreLabel">Meny</span><svg viewBox="0 0 24 24"><path d="M5 8h14M5 16h14"/></svg></button><nav id="sections" aria-label="Hovedmeny"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><a href="#industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Marked</a><a href="#stock"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17l6-6 4 3 7-8M15 6h6v6"/></svg>Aksjen</a><a href="#value"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/></svg>Verdsettelse</a><a href="#data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12l3 3 5-6"/></svg>Kilder</a></nav></div><div id="dock" role="navigation" aria-label="Snarveier"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><button id="allPages" aria-expanded="false" aria-controls="sections"><svg viewBox="0 0 24 24"><path d="M4 12h.1m7.9 0h.1m7.9 0h.1" stroke-width="3.5"/></svg>Mer</button></div>
 <div id="titlebar"><div><small id="dayline">KOA · Oslo Børs</small><h1>Kongsberg Automotive</h1></div><a id="ticker" href="#kurs">Henter kurs …</a></div>
 <header id="mast"><a href="#kilder" id="stamp">Kontrollerer kilder …</a></header><div class="page" id="home"><section id="desk" aria-label="Aksjonæroversikt">
@@ -978,6 +987,51 @@ function cashEstimate(plan,index,release,share,fx){
  const target=Math.max(0,profit)*share/100
  return {closing,operating,qCash,full,profit,target,policy:target*per,covered:Math.max(0,Math.min(target,full))*per,threshold:release-full,required:release-full+target,per}
 }
+const loanState={countLine:true,reserve:0,limit:3.75}
+function cashRoom(result,netDebt,settings){
+ if(!result||![result.qCash,result.target,result.per,netDebt,settings.reserve,settings.limit].every(Number.isFinite)||result.per<=0||settings.reserve<0||![3.75,3.5,3.25,3].includes(settings.limit))return null
+ // Q3 2026 balance rolled forward with the Q4 cash bridge. No new distribution borrowing.
+ const unrestricted=92.6-1.4
+ const refinancing=110+25-100
+ const cash=unrestricted-refinancing+result.qCash
+ const line=settings.countLine?75:0
+ const available=cash+line
+ const floor=25*1.30,limit=settings.limit*.70
+ const ebitda=48.6-32.7+50.7
+ const debt=netDebt-result.qCash
+ const gates=[['Likviditetskrav',available-floor],['Gjeldsgrad',limit*ebitda-debt],['Kontanter etter egen reserve',cash-settings.reserve]]
+ const binding=gates.reduce((a,b)=>a[1]<=b[1]?a:b)
+ const room=Math.max(0,binding[1])
+ const paid=Math.min(result.target,room)
+ return {cash,line,available,floor,limit,ebitda,debt,gates,binding,room,paid,kr:room*result.per,dividend:paid*result.per,afterCash:cash-paid,afterLiquidity:available-paid,afterRatio:(debt+paid)/ebitda}
+}
+function loanPanel(){
+ return '<div id="loanBox"><div id="loanSummary" aria-live="polite"></div><details id="loanOptions"><summary>Se lånevilkår og endre sikkerhetsreserve</summary>'+
+ '<label class="lineCheck"><input type="checkbox" id="countLine" '+(loanState.countLine?'checked':'')+'>Ta med ubrukt trekkramme i likviditeten</label>'+
+ '<label for="cashReserve">Minste kontantbeholdning etter utbytte <b id="reserveText"></b></label><input type="range" id="cashReserve" min="0" max="80" step="1" value="'+loanState.reserve+'">'+
+ '<label for="bankStep">Bankens grense før sikkerhetsmargin<select id="bankStep">'+[3.75,3.5,3.25,3].map(n=>'<option value="'+n+'" '+(n===loanState.limit?'selected':'')+'>'+fmt(n,2)+'×</option>').join('')+'</select></label>'+
+ '<div id="loanMath"></div></details></div>'
+}
+function showRoom(result,report){
+ const r=cashRoom(result,report?.values?.debt?.[0],loanState)
+ if(!r){$('loanSummary').textContent='Mangler grunnlag for å beregne utbytterom.';$('loanMath').textContent='';return}
+ const row=(label,n)=>'<div class="flowLine"><span>'+label+'</span><b>'+fmt(n,2)+'</b></div>'
+ const kr=n=>fmt(n,3)+' kr'
+ $('reserveText').textContent=fmt(loanState.reserve,0)+' mill. €'
+ $('loanSummary').innerHTML='<small>Med eksisterende kontanter · Q4 2026</small><strong>'+kr(r.dividend)+' per aksje</strong>'+
+ '<p>Ved '+cashChoice.share+' % av estimert årsresultat, begrenset av kontanter og lånetesten. Av dette krever '+kr(Math.max(0,r.dividend-result.covered))+' per aksje midler utover årets beregnede kontantoverskudd.</p>'+
+ '<p>Teknisk grense uten nytt lån til utbytte <b>'+kr(r.kr)+' per aksje</b>. Første begrensning er '+r.binding[0].toLowerCase()+'. '+(loanState.reserve===0&&r.binding[0].startsWith('Kontanter')?'Dette ville tømt den beregnede frie kontantbeholdningen. ':'')+'Grensen er ikke et utbytteforslag.</p>'
+ $('loanMath').innerHTML='<h3>Modellert utbytterom · mill. €</h3>'+
+ row('Kontanter ekskl. sperrede midler ved Q3',92.6-1.4)+row('Netto innfrielse med egne midler',-35)+row('Q4 etter utbetalinger og premie',result.qCash)+row('Beregnet kontantbeholdning',r.cash)+row('Ubrukt trekkramme medregnet',r.line)+row('Likviditet før utbytte',r.available)+
+ row('Netto gjeld før utbytte',r.debt)+row('Justert EBITDA, siste 12 mnd. ved Q3',r.ebitda)+
+ '<h3>Tre grenser · mill. €</h3>'+r.gates.map(([label,n])=>row(label,n)).join('')+
+ '<p>Vi bruker laveste grense, minst null. Etter valgt utbetaling på '+fmt(r.paid,2)+' mill. € har modellen '+fmt(r.afterCash)+' mill. € i kontanter, '+fmt(r.afterLiquidity)+' mill. € i likviditet og '+fmt(r.afterRatio,2)+'× netto gjeld/EBITDA.</p>'+
+ '<p>Styrets normale sikkerhetsmargin tolkes som 25 × 1,30 = 32,5 mill. € i minste likviditet og '+fmt(loanState.limit,2)+' × 0,70 = '+fmt(r.limit,3)+'× som øvre gjeldsgrad. Banken tillater tilgjengelig ubrukt trekkramme i likviditetstesten. Den er ikke regnet som kontanter. Bankgrensen faller fra 3,75× til 3,00× innen Q4 2028.</p>'+
+ '<p>Vi antar at 100 mill. € i nytt lån og 35 mill. € i egne midler erstatter obligasjonen på 110 og fordringsfinansieringen på 25. Faktisk trekk er ikke oppgitt. Premien er allerede trukket fra i Q4. Modellen holder øvrig gjeld uendret, bruker rapportert justert EBITDA som tilnærming og tar ikke med endringer etter årsskiftet. Bankens beregningsgrunnlag kan avvike.</p>'+
+ '<p>Konsernets kontanter sier ikke hvor mye morselskapet kan dele ut. Fri egenkapital, tilgang til datterselskapenes kontanter, andre lånebegrensninger og godkjenning må avklares.</p>'+
+ '<p>'+link(report.url+'#page=18','Q3-balanse')+' · '+link(loanURL,'Nye lånevilkår')+' · '+link('https://storage.mfn.se/f7765cea-a2cc-4352-9b9c-641e131ef689/kongsberg-automotive-completes-new-bank-financing-with-dnb-and-danske-bank.pdf','Gjennomføring')+' · '+link(policyURL,'Utbyttepolitikk')+'</p>'
+}
+
 function flowCard(data){
  const fin=data.financials,plans=fin.projections||{},records=fin.reports,box=$('cashPath')
  const last=Object.keys(records).sort().at(-1)
@@ -994,12 +1048,14 @@ function flowCard(data){
  const available=!!cashEstimate(plan,1,flow.cases[1].release,50,rate)
  const intro=periodName(key)+' · scenario'
  const tag=available?'Arbeidskapital og utbytte':'Arbeidskapital og kontantstrøm'
- const oldOpen=box.querySelector('details')?.open
+ const oldOpen=box.querySelector('#cashOptions')?.open
+ const oldLoan=box.querySelector('#loanOptions')?.open
+ const offer=available&&key==='2026Q4'&&last==='2026Q3'
  const fixed=plan.base.map(x=>link(records[x]?.url||'',periodName(x))).join(' · ')
  const items=flow.cases.map((c,i)=>'<button type="button" data-case="'+i+'">'+['Lav','Basis','Høy'][i]+'</button>').join('')
  box.innerHTML='<div class="flowHead"><div><small>'+intro+'</small><h2>'+tag+'</h2></div><div role="group" aria-label="Velg scenario" id="flowSwitch">'+items+'</div></div>'+
- '<div id="flowNumbers" aria-live="polite"></div><details '+(oldOpen?'open':'')+'><summary>'+(available?'Prøv egen kapitalfrigjøring og utbytteandel':'Se beregningen')+'</summary>'+
- (available?'<label for="releaseRange">Frigjort arbeidskapital <b id="releaseValue"></b></label><input id="releaseRange" type="range" min="-15" max="35" step="0.1"><div class="rangeEnds"><span>Binder 15 mill. €</span><span>Frigjør 35 mill. €</span></div><label for="payRange">Andel av årsresultatet <b id="payValue"></b></label><input id="payRange" type="range" min="0" max="50" step="5"><button type="button" id="resetFlow">Tilbake til basis</button><div id="flowBridge"></div>':'')+
+ '<div id="flowNumbers" aria-live="polite"></div>'+(offer?loanPanel():'')+'<details id="cashOptions" '+(oldOpen?'open':'')+'><summary>'+(available?'Prøv egen kapitalfrigjøring og utbytteandel':'Se beregningen')+'</summary>'+
+ (available?'<label for="releaseRange">Frigjort arbeidskapital <b id="releaseValue"></b></label><input id="releaseRange" type="range" min="-15" max="35" step="0.1"><div class="rangeEnds"><span>Binder 15 mill. €</span><span>Frigjør 35 mill. €</span></div><label for="payRange">Andel av årsresultatet <b id="payValue"></b></label><input id="payRange" type="range" min="0" max="50" step="5"><button type="button" id="resetFlow">Nullstill kvartal og utbytteandel</button><div id="flowBridge"></div>':'')+
  '<h3>Forutsetninger</h3><p>Basis gjentar prosentvis endring i arbeidskapital fra samme periode året før, fra '+fmt(flow.priorStart)+' til '+fmt(flow.priorEnd)+' mill. €. Lav og høy flytter frigjøringen like langt under og over basis. Ett års sesongmønster gir stor usikkerhet.</p>'+
  '<p>Kontantstrøm fra drift = anslått EBIT + frigjort kapital + '+fmt(flow.residual)+' mill. €. Siste ledd er medianen av driftskontantstrøm minus EBIT pluss økning i arbeidskapital de tre siste kvartalene. Valuta, skatt og avsetninger kan gi store avvik.</p>'+
  (available?'<p>Årsresultatet bygger på rapportert resultat til september og anslått EBIT for Q4, fratrukket '+fmt(flow.netFinance)+' mill. € i netto finanskostnader og '+fmt(flow.premium)+' mill. € i innløsningspremie. Vi antar hele premien kostnadsført og betalt i Q4, 20 % skatt på positivt kvartalsresultat og ingen skattefordel ved tap. Andre refinansieringskostnader er ukjente.</p>'+
@@ -1017,6 +1073,7 @@ function flowCard(data){
   $('flowNumbers').innerHTML='<p>'+title+'<b>'+fmt(Math.abs(release))+' mill. €</b> mot '+periodName(last)+' · EBIT '+fmt(plan.cases[i].ebit)+' mill. €'+(cashChoice.release!==null?' · Eget valg':'')+'</p><div class="flowMetrics">'+figures+(result?metric(cashChoice.share+' % av årsresultatet',result.policy,'kr/aksje',3)+metric('Dekket av årets kontantstrøm',result.covered,'kr/aksje',3):'')+'</div>'+
    (result?'<p class="flowNote">'+(result.full<0?'Året mangler '+fmt(-result.full)+' mill. € før utbytte. En utbetaling vil kreve andre midler.':result.full<result.target?'Årets kontantstrøm dekker deler av valgt utbetaling.':'Årets kontantstrøm dekker valgt beløp i modellen.')+' Utbytte er ikke vedtatt.</p>':'')
   if(!result)return
+  if(offer)showRoom(result,records[last])
   $('releaseRange').value=release
   $('releaseValue').textContent=fmt(release)+' mill. €'
   $('payRange').value=cashChoice.share
@@ -1026,6 +1083,12 @@ function flowCard(data){
  }
  for(const b of $('flowSwitch').children)b.onclick=()=>{cashChoice.index=Number(b.dataset.case);cashChoice.release=null;refresh()}
  if(available){
+  if(offer){
+   $('loanOptions').open=!!oldLoan
+   $('countLine').onchange=e=>{loanState.countLine=e.target.checked;refresh()}
+   $('cashReserve').oninput=e=>{loanState.reserve=Number(e.target.value);refresh()}
+   $('bankStep').onchange=e=>{loanState.limit=Number(e.target.value);refresh()}
+  }
   $('releaseRange').oninput=e=>{cashChoice.release=Number(e.target.value);refresh()}
   $('payRange').oninput=e=>{cashChoice.share=Number(e.target.value);refresh()}
   $('resetFlow').onclick=()=>{Object.assign(cashChoice,{index:1,release:null,share:50});refresh()}
