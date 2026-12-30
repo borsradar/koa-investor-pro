@@ -1,10 +1,10 @@
 {
-  "attempt": "2026-12-30T15:18:42.023691+00:00",
+  "attempt": "2026-12-30T16:18:32.759834+00:00",
   "sources": {
     "Nyheter": {
       "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22&hl=en&gl=GB&ceid=GB:en",
       "status": "ok",
-      "updated": "2026-12-30T15:18:42.023691+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [
         {
           "publisher": "uk.finance.yahoo.com",
@@ -248,24 +248,24 @@
         }
       ],
       "provider": "Google News",
-      "nextCheck": "2026-12-30T15:33:42.023691+00:00",
+      "nextCheck": "2026-12-30T16:33:32.759834+00:00",
       "fallback": false,
       "note": ""
     },
     "Garantier og rettstvister": {
       "url": "https://www.bing.com/news/search?q=%22Kongsberg+Automotive%22+%28warranty+OR+lawsuit+OR+litigation%29&format=rss&setlang=en-US",
       "status": "ok",
-      "updated": "2026-12-30T14:38:21.609628+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [],
       "provider": "Bing News",
-      "nextCheck": "2026-12-30T15:38:21.609628+00:00",
+      "nextCheck": "2026-12-30T17:18:32.759834+00:00",
       "fallback": true,
       "note": "Google News uten relevante treff · Bing News uten relevante treff"
     },
     "Styring": {
       "url": "https://news.google.com/rss/search?q=%28Nexteer+OR+Schaeffler+OR+ZF+OR+Bosch%29+%28%22Class+8%22+OR+%22Class+7%22+OR+%22steer+by+wire%22+OR+%22redundant+steering%22+OR+%22heavy+equipment%22+OR+%22autonomous+truck%22%29+when%3A32d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
-      "updated": "2026-12-30T14:38:21.609628+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [
         {
           "publisher": "finance.yahoo.com",
@@ -314,17 +314,23 @@
           "title": "Abandonment of the Orient - [New] Rexroth Hydraulic Motor A2FM2361WVZB040 - 다아라",
           "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1ZUmhJVHBwV3FIc1lHZklDelVJd2hIdWNKY00wbDhZdjB5dFpweEtkRnctVy1HdnhWX0JvY3dxT2hsOHJGeXU4eWg2TkIzN3ZrZnZxSmgySkNlb3VaS0ZYeVQ0dURHbGVjZEE?oc=5",
           "date": "Sun, 27 Dec 2026 20:01:37 GMT"
+        },
+        {
+          "publisher": "www.fortunebusinessinsights.com",
+          "title": "Automotive Multi Link Suspension Market Size, Share [2034] - Fortune Business Insights",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPaVlCSmE0a0JUcW1nZ3U2RVJoMndoU2RfeGhya096MjJiX1V5NUVaVmhGSHFsSi1uZHJUeDM4X1BHNWhGMzBJUTFPVy12cXJhQUsyVlpJa3NOdnJBMWxJUzNWd2d4ZHJodUxzZzNqT3R4R2RuZ1VfaVlvQXJONzBXVDlkTmFDTGU1dmxZZ2RhZw?oc=5",
+          "date": "Mon, 07 Dec 2026 08:00:00 GMT"
         }
       ],
       "provider": "Google News",
-      "nextCheck": "2026-12-30T15:38:21.609628+00:00",
+      "nextCheck": "2026-12-30T17:18:32.759834+00:00",
       "fallback": false,
       "note": ""
     },
     "Lastebilmarked": {
       "url": "https://news.google.com/rss/search?q=%28%22Class+8%22+OR+%22Daimler+Truck%22+OR+%22Volvo+Trucks%22+OR+TRATON%29+%28orders+OR+production+OR+deliveries+OR+demand%29+when%3A45d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
-      "updated": "2026-12-30T14:38:21.609628+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [
         {
           "publisher": "www.ttnews.com",
@@ -387,6 +393,12 @@
           "date": "Tue, 15 Dec 2026 08:00:00 GMT"
         },
         {
+          "publisher": "www.bulktransporter.com",
+          "title": "Reports: Class 8 orders hit record as freight fundamentals firm - Bulk Transporter",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZnZMbi1KRHFUbHlia1EzTy1kamltR21GRzdPc0NtNmFvcmJqM0tTZXhuQTZ1aTNseUQ5Z3hqVGFjcGt4TG1uNEdRWjFVSG40dTI5WXhkV2FlSUR4MkpsNmdPS2ZST3h4YmF1djVHdFlNTVRtMGI2X04xNkptQ1d1amdkSEZRUVIyMXJaUnExWjFvTU8ydXFjdGM2dUdtYzRBZU1xZ2dfdWt6NWF0MjVpaDdWVHMyZFJ2?oc=5",
+          "date": "Wed, 30 Dec 2026 13:12:35 GMT"
+        },
+        {
           "publisher": "www.powerprogress.com",
           "title": "Preliminary Class 8 orders up 192% in November - Power Progress",
           "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPeDRLdFJGbWZUNUl1TXFWanBGeUZZQ3FEOThSY19WdFVJZ1pPMXNNb2dMTV9MYVE0NEc3T09DSFZFeWlibktDQWFnb1loOE9VVHZJNlBkMEk1clFHakhJcG1YTXh1MTYwWkxxRExaVFZtalJubXBwaDhKZVhiN2tjVHI4OTZvdWgteU5wQXFZNDFGUldDVTBrRl9jVFU?oc=5",
@@ -397,12 +409,6 @@
           "title": "Preliminary Class 8 truck net orders see strong November numbers - Logistics Management",
           "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVS1WX2ZEbEtjT3dRTllLR25TQWoxMlhORU1hOG4wZjYzM1dWTEtWVjBndld2X00yck9obnZVd21yMkVERHZBeUNaRTJLRFlJcHg5cVpkRU15dzA5MWxPRXhhdzkzSWJXYjVRRll5WFQzSkpEZlFXOGl5Q3hocHJTQkR5TjQzNzVzS0dtcHBmd09uVTRFa1pXNUtYVDFPX0gwYXNKeA?oc=5",
           "date": "Mon, 07 Dec 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.bulktransporter.com",
-          "title": "Reports: November Class 8 truck orders top 50,000 - Bulk Transporter",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSmFJWjVuMEJhLWYwSm1oQXBVdGhacDVycWNSYTVUU2pLMmQwR3NteE8tNlItU3hiTmk1YVpHLUVHeHpMM2RYTlAzeHBPSU5zZlc1OXJ3S0lBTG1tcmNjSzdEY2dDS0NGcWwzZ3NjYW15ZEJzRi1lYjhpVnd3RTczVHBRTElHLXdVTmF3RUxaY2pvV0xTS0t2NVdjeWJJbkd5NUMzc215R08zVnBPckgw?oc=5",
-          "date": "Wed, 09 Dec 2026 08:00:00 GMT"
         },
         {
           "publisher": "www.ttnews.com",
@@ -445,6 +451,12 @@
           "title": "Hydrogen Proven in Real-World Operations: Mercedes-Benz GenH2 Trucks complete customer trials successfully - Daimler Truck",
           "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQaWdpQjExRld5QzZFT1JGS1VUNmJ2RjRCVEw3ZmdUNFlteEp6Qk9qOFVqOThpTDdqNDlQQ1lIMV9rbDBreGdac3pJdGRJMDdQRjNvWGpQZXQ4VmdlS2Z0UFZQclFrejRnZ0ptYkF0OHVrNE9YZHhOM01ZdXRvNGpISnJUN2ZuZnBvS3pfTTFzVmhkNnZXZVR5QlJiaUtnUjZPVkZXMUZMZGpvVVgwa01sRXFaTHZ4MmsyWnJzYkhmb1BUY0NfLWFWZ1VTdHJvVVR0TlZMTmx4OTFCNnFZTm5nbFgyUWVyeVprdGt5TWJxVjg3STdrcTZ5NjNMVHY?oc=5",
           "date": "Tue, 08 Dec 2026 09:09:07 GMT"
+        },
+        {
+          "publisher": "www.bulktransporter.com",
+          "title": "Reports: November Class 8 truck orders top 50,000 - Bulk Transporter",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSmFJWjVuMEJhLWYwSm1oQXBVdGhacDVycWNSYTVUU2pLMmQwR3NteE8tNlItU3hiTmk1YVpHLUVHeHpMM2RYTlAzeHBPSU5zZlc1OXJ3S0lBTG1tcmNjSzdEY2dDS0NGcWwzZ3NjYW15ZEJzRi1lYjhpVnd3RTczVHBRTElHLXdVTmF3RUxaY2pvV0xTS0t2NVdjeWJJbkd5NUMzc215R08zVnBPckgw?oc=5",
+          "date": "Wed, 09 Dec 2026 08:00:00 GMT"
         },
         {
           "publisher": "www.ttnews.com",
@@ -559,23 +571,17 @@
           "title": "Culina orders 1,051 Volvo trucks in record fleet deal - Trans.INFO",
           "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQRWVMekNKcUpGS18zUkUxTkFRellYa0JwR0tMUkJ5cmVpVkFQd0ZNTnlTUC1DSUMxWEpyaUdpbWM3QUxrX2c2QVdlR2FZYzVZMHBBVUcxdVRNWDZJYjk5dUhRcndfaVJ4akQzeU1BTy1JRWJqem1kMXVsbnp0U0JZejREdHd0VmZrRHc?oc=5",
           "date": "Fri, 20 Nov 2026 08:00:00 GMT"
-        },
-        {
-          "publisher": "www.truckersnews.com",
-          "title": "November sales of Class 8 trucks up 192% over same month in 2025 - Truckers News",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTnFsWjV3dHlweFZCSnh0NUREZUREeW9aSXdFMzJ0T3FfcERsYVMxSHRQUFVSZ3pKT0I0OHZNaWc1bUdTTnZjck1kY2NiVkRqOVZmOTNpLVZ4OUotN2lteDVmUG1nc2RWZUNIdnNSYlZKUExQZTRDLTNFWmJVVGIxd0pJb2RYb3ZqM19JZ1MyZE5YQ2Z6VkFUbWtVMWFtdmxwV25YekxDa1llaDFGX3NWY0dHSk0tTDg?oc=5",
-          "date": "Fri, 04 Dec 2026 08:00:00 GMT"
         }
       ],
       "provider": "Google News",
-      "nextCheck": "2026-12-30T15:38:21.609628+00:00",
+      "nextCheck": "2026-12-30T17:18:32.759834+00:00",
       "fallback": false,
       "note": ""
     },
     "Leverandører": {
       "url": "https://news.google.com/rss/search?q=%28Nexteer+OR+Schaeffler+OR+%22Knorr-Bremse%22+OR+%22ZF+Friedrichshafen%22+OR+%22Bosch+Mobility%22%29+%28steering+OR+%22by-wire%22+OR+%22commercial+vehicles%22+OR+results%29+when%3A90d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
-      "updated": "2026-12-30T14:38:21.609628+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [
         {
           "publisher": "newsroom.knorr-bremse.com",
@@ -684,6 +690,12 @@
           "title": "Knorr-Bremse Expands China Supplier Base, Plans Higher Local Sourcing - The BRAKE Report",
           "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNUnB0Nk1QNjY5U290emREaW5LRDNUTF96SnptdXU4MWdFNFN5aE1WVkJYRW80MHFaZU9HUTNCS2ZsY1ZMNWdoMnhGZ0ZJWjFCY0pSODd6blJtV3pWbXVXLXp1cjZUY3Z2YUZVX2ZfLU50bXF1SERaOFo5empUZUNwSkR1NA?oc=5",
           "date": "Tue, 27 Oct 2026 07:00:00 GMT"
+        },
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Nexteer Expands Brazil Footprint with New Camaçari Facility Supporting BYD Production - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNd2VBcERpa0dnNnZvVF9wSm5FMnYtcmptZGJlRzBuY09DbHJpR09fejBkb1F0T3NHZ1Z2QmRObi02UnRvakhORDcycW05dE5Rb3BaMlFJQkliSTdvdXpTS2NQeE8tcFp5WmZHdzlyX2tLM3ptSGM1R0pkZmw1eW5fZ0ZFMTAxNjRLalBIU0ZkZ09lUVM2UlNvUmpHRWJEalk?oc=5",
+          "date": "Wed, 21 Oct 2026 07:00:00 GMT"
         },
         {
           "publisher": "simplywall.st",
@@ -810,23 +822,17 @@
           "title": "BYD Stock Outlook Gets Support From Brazil Expansion - Simply Wall St",
           "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOMmdzX2ZpZnhvZjVicGVZTzJyb1FkblRvZnNyRzBxMmswZ0pSYmdreFN3aHBUZk8wZVNfSC0wWmNPbllaMEZjaFV4dmhFdVV2SVBDMUxCUW9Yd0I4NTE1Q3FnaGlETVJuWGg5QzhIZVJuSy04Q0pORHZaMjI1YkRmWEtHQTU5RUhCeGQ5QmFFVnJyZmJqT1pBSTJXX3MzVF9OZDRfUzZ0MWU5bUhoOGI2TjFVM3JVakVVckg1TXB30gHDAUFVX3lxTE1VSkVPRkpVQ2JTV1RDZHpYSVpVX1AzZjJ6Nk9ubzN2Z3pPeHNXV0xzZGxrOTA0N0Y4Q0N4MzI4R3dUei1IMXpjMXRLd0w3TXV2bkpvRTh6ZTVzNHZCRWxIaUdNUGVhZ19Da3ZXM0dvUFNnY2pxNE81eW0xQi1GbktMTE1LeHRqbkMzdnJ0emJwTlhOMnBCSDdUZXJKTnROMDNvRmRGWHJTV2RaQzVOeEtTWnoxOTMtMzRUMnk3NkVGT2FKZw?oc=5",
           "date": "Sun, 25 Oct 2026 07:00:00 GMT"
-        },
-        {
-          "publisher": "www.moneycontrol.com",
-          "title": "Schaeffler Ind Standalone September 2026 Net Sales at Rs 3,005.79 crore, up 27.36% Y-o-Y - Moneycontrol.com",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPS3FwcC14U2Q5SDVnR0JSdFgzU0tjYUFQcWEwWUduUHBHQms3R2s4OW1fendnTURmM3BvQWxPQ2stRk9EdXcwNlUybnhIczYwRERHRndiRHVCYTRnSjZrTjVFNGxrNGdOV3BYZ05neUl3MUY4Z3FocGJ5aHRyV1hLLXRwMTFuUUx4VXRONUxWaVdsTzVYLWl2RlNJWW9tU2RldFJnTXZROWp2bnQ2Y3kxZnVYbXY3TkdfMlA5U2JGLVlGZ09tTEg0UThWaUdoYjBfTG1QTDhBMFByTnQwSzlWZmZjU0hzUdIB6wFBVV95cUxOQWFSblFxdEQ4NHhNbU9JUWZBLWhpMFNXMzVLR3R2dmM1VWZyczNIRGJBeXR3VWJkSm0xb052R19WRFJTWUZLMW1qM0JHcmwwTlVkRTdIcWxpeVRRcVNYeFJfMklZWllBeGJQb3JxNEx5M3pkQUswRzVrTWlnQkJpaGM5UHN2N1ZJd0FNUEhjQ1pHX3l6S3ZCY05EOVBGN0hVZHN5bG5CVmdyaktRNUU3QURIU1NnNnlSWW9VVXlMMUFXNms1Q2ZHSG9OQU9PdDV3azhBNWJ3NE5kd0RuU0YzeFJpNGJYblZiX1RJ?oc=5",
-          "date": "Wed, 16 Dec 2026 08:00:00 GMT"
         }
       ],
       "provider": "Google News",
-      "nextCheck": "2026-12-30T15:38:21.609628+00:00",
+      "nextCheck": "2026-12-30T17:18:32.759834+00:00",
       "fallback": false,
       "note": ""
     },
     "Bransjenyheter": {
       "url": "https://news.google.com/rss/search?q=automotive+supplier+steer+by+wire&hl=en&gl=GB&ceid=GB:en",
       "status": "ok",
-      "updated": "2026-12-30T14:38:21.609628+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [
         {
           "publisher": "www.automotive-iq.com",
@@ -1070,14 +1076,14 @@
         }
       ],
       "provider": "Google News",
-      "nextCheck": "2026-12-30T15:38:21.609628+00:00",
+      "nextCheck": "2026-12-30T17:18:32.759834+00:00",
       "fallback": false,
       "note": ""
     },
     "Børsmeldinger": {
       "url": "https://live.euronext.com/en/listview/company-press-release/59247",
       "status": "ok",
-      "updated": "2026-12-30T15:18:42.023691+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [
         {
           "title": "Kongsberg Automotive completes new bank financing with DNB and Danske Bank",
@@ -1348,7 +1354,7 @@
     "Investor Relations": {
       "url": "https://www.kongsbergautomotive.com/investor-relations/",
       "status": "ok",
-      "updated": "2026-12-30T15:18:42.023691+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "fingerprint": "d36a0dcc939f69bbab47a48130aeb1550e04cfcab01a131a9b84dd513677f44e",
       "changed": false,
       "last_change": "2026-12-29T08:50:20.303828+00:00",
@@ -1360,7 +1366,7 @@
     "Shortregister": {
       "url": "https://ssr.finanstilsynet.no/Home/Details/NO0003033102",
       "status": "ok",
-      "updated": "2026-12-30T15:18:42.023691+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "total": 0.0,
       "rows": [
         [
@@ -1736,7 +1742,7 @@
     "Steer By Wire": {
       "url": "https://www.kongsbergautomotive.com/products-services/commercial-vehicles/steer-by-wire/road-wheel-actuator-5000/",
       "status": "ok",
-      "updated": "2026-12-30T15:18:42.023691+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "fingerprint": "05d394b9e3d0f22b683ac57e70558c59619e27c399190b67da47cc521c29751f",
       "changed": false,
       "last_change": null,
@@ -1745,7 +1751,7 @@
     "Valuta": {
       "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
       "status": "ok",
-      "updated": "2026-12-30T15:18:42.023691+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "rates": {
         "EUR/NOK": 10.6225,
         "USD/NOK": 10.024063414173822,
@@ -1756,7 +1762,7 @@
     "Selskap": {
       "url": "https://www.kongsbergautomotive.com/media-news/press-releases/",
       "status": "ok",
-      "updated": "2026-12-30T15:18:42.023691+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [
         {
           "title": "December 29, 2026 Kongsberg Automotive completes new bank financing with DNB and Danske Bank",
@@ -1888,48 +1894,85 @@
     "Euronext MiFID II": {
       "url": "https://marketdata.euronext.com/data-reporting-service/trades-file",
       "quote": {
-        "price": 2.135,
-        "at": "2026-12-30T14:58:41.024490+00:00",
-        "publication": "2026-12-30T14:58:41.024512+00:00",
+        "price": 2.14,
+        "at": "2026-12-30T15:25:01.036688+00:00",
+        "publication": "2026-12-30T15:25:01.037268+00:00",
         "notice": "© 2026 Euronext N.V. All Rights Reserved. The information, data, analysis and delayed (pre- and post-)trade data contained herein (i) include the proprietary information of Euronext and its content providers, (ii) may not be copied or further disseminated, by any media whatsoever, except as specifically authorized by Euronext, (iii) do not constitute investment advice, (iv) are provided solely for informational purposes and (v) are not warranted to be complete, accurate or timely.",
         "isin": "NO0003033102",
         "venue": "XOSL",
         "currency": "NOK"
       },
-      "updated": "2026-12-30T15:18:47.910054+00:00",
+      "updated": "2026-12-30T16:18:39.284636+00:00",
       "status": "ok",
       "window": "CURRENT_TRADING_DAY"
     },
     "Oppfølging": {
-      "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22+%28recall+OR+litigation+OR+settlement+OR+warranty+OR+lawsuit+OR+garantisak+OR+s%C3%B8ksm%C3%A5l%29+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
+      "url": "https://news.google.com/rss/search?q=%28Nexteer+OR+Bosch+OR+ZF+OR+Schaeffler%29+%28%22steer+by+wire%22+OR+%22steering+actuator%22+OR+%22Class+8%22+OR+%22heavy+equipment%22%29+when%3A30d&hl=en-US&gl=US&ceid=US%3Aen",
       "status": "ok",
-      "updated": "2026-12-30T14:38:21.609628+00:00",
-      "articles": [],
+      "updated": "2026-12-30T16:18:32.759834+00:00",
+      "articles": [
+        {
+          "publisher": "finance.yahoo.com",
+          "title": "Nexteer Enters New Autonomous Mobility Markets with Class 7 & 8 Production Launch and Heavy Equipment Program Award - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOall0QnN6N25ndDRScGFwQVg2OWViUktzQ2xETGV3UHdEWWxzNHFWLTAzNkNoVHBkV0NXSEVyU1pmcVZMaGQwQmROUklYaGl3UlI4LW1GMFhEZzY2cVF3bWxVTTVQVVEzSmhQWDFuaUdHRW1MejdPZnhvcU5ic1F5LU9UT1FZTk96M1RaakpUNVBZc2NRWG9ZNVFOV3pBdW5iX0hCVmpB?oc=5",
+          "date": "Tue, 08 Dec 2026 08:00:00 GMT"
+        }
+      ],
       "provider": "Google News",
-      "note": "Garantier og tvister",
-      "nextCheck": "2026-12-30T15:38:21.609628+00:00"
+      "note": "Styring og tungtransport",
+      "nextCheck": "2026-12-30T17:18:32.759834+00:00"
     },
     "Utvidet søk": {
       "status": "ok",
-      "updated": "2026-12-30T15:18:42.023691+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "provider": "Google News",
-      "url": "https://news.google.com/rss/search?q=%22Kongsberg+Automotive%22+%28kontrakt+OR+utbytte+OR+resultat+OR+fabrikk+OR+nedbemanning+OR+refinansiering%29+when%3A30d&hl=no&gl=NO&ceid=NO%3Ano",
-      "note": "Norske medier",
+      "url": "https://news.google.com/rss/search?q=%28Scania+OR+PACCAR+OR+Iveco+OR+TRATON+OR+%22Volvo+Group%22%29+%28orders+OR+deliveries+OR+production+OR+guidance%29+when%3A30d&hl=en&gl=US&ceid=US%3Aen",
+      "note": "Lastebilprodusenter",
       "articles": [
         {
-          "publisher": "finanswatch.no",
-          "title": "DNB og Danske Bank overtar finansieringen av Kongsberg Automotive - FINANSWATCH.no",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8tSUg0QkprcXNkRHJPaWFTQk5uaWJfSF9JbGZ6RGhQYTdFa1dnaXhnVXotSzFMc1Zhd0RlTHFuNWdNSlAyZGY2S1hSd1RBVTdoLTJTamlwWEFZcTR0YnRLUHhLeFdhdw?oc=5",
-          "date": "Tue, 29 Dec 2026 10:43:44 GMT"
+          "publisher": "www.volvogroup.com",
+          "title": "Big order: Idaho-based Giltner Transportation orders 100 new Volvo trucks - Volvo Group",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOZ3NmRGtCRjd6dkFVTFBYYmFkM3BLcVU5ZHpfdXFvU2UzS0Nkbm41ZXBmSnNwZDJwaEluR00xTFducWpVOXRmeFVGYjZTOFR5czJzckVyYUpjVThaWmNrd0JZblBzZ3d4SjNwWnVHb2dmQXE4eGpnQ09Dczdta21FQnJLVHJCd1FoSnQ2VXdwR2ZnWXVPbUJOY2ppbTB0WHV6THNDZi1vVy0wdDhOX0xhM3F2cnpDNEdWOWlDeVFsWFpvbXFQcVl3?oc=5",
+          "date": "Wed, 09 Dec 2026 10:44:38 GMT"
+        },
+        {
+          "publisher": "www.automotiveworld.com",
+          "title": "PIMK orders 280 Iveco S-Way trucks in multi-energy renewal - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNOGNKLWx0U0ZINmppYnhYeTVzWlF3dWRCa280TUpwaVRSSU9GZ2hOd1VlcUIxSTFpc2hVcTVhMjZoakR0VHExSFFFaTBKcDhNLTlkVllZWWtJYmxMSGppMXBmQzlCMENzajNqN0prNFVjbmRieGp0UnlxaWMwMmhUTklRek8ybVVQMGVTeFoxZzVEX3ExN3lmNFN6bzc?oc=5",
+          "date": "Fri, 11 Dec 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.truckingdive.com",
+          "title": "How 3 truck makers are navigating the Class 8 order rebound - Trucking Dive",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU3pOSkdDaFljTEdua1RpWTlJSDVTYXFmUERtcHFBYkZSWElXaVZ2Rk9xM1JRc2RNNTFvYV8zMC1LamNwYjBlVVU3ZGkzWlM3WkhnOXVLNnZ3LWN2RHFqTTI3cUVfckVJN3NCWGV6UjNqYmFHS2hJVFJyR2d6TmxVZ3EwNUxyRllvT2EtVHRnUkZfYlE2djZia2w4dXhDVGpWUXVz?oc=5",
+          "date": "Tue, 15 Dec 2026 08:00:00 GMT"
+        },
+        {
+          "publisher": "www.automotiveworld.com",
+          "title": "Paccar output to peak in 2028, staying short of 2023 record - Automotive World",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSjRRbmxnVGhmOG5oODVuQjZhbVFCdDZYUHVyOEFpUGlOT3NURWdBOVcyTk9TTTJHdmY0amJDQ1NRWVBkTTZsVGdNRE9XSUQ4YTJHQjNiSThwQmUxTGNqVVpvMGNWSUtGN1BScEx4U3RJZDNLWmVaZzFLdmtTYnEwUHVST1Jqc091MDFoWm1sWVJWZXh6X0ZRTGRxNms?oc=5",
+          "date": "Fri, 11 Dec 2026 08:50:45 GMT"
+        },
+        {
+          "publisher": "trans.info",
+          "title": "Truck deliveries rise across Europe in Q3, but Iveco is losing margin - Trans.INFO",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9GbC1iRm44cjVJbDB2eEVEdUVCMHNZUDg3OEFsOUlLZlVHeEdlV2sxd0RoSlR5RkE5M1NXWlFJQnkyZG1aeWJFWG0wTzBjNnlyREFVSDhMMnFfY0pKZEdtMzNoWm41ZUxXeXBxZHBrbW5HMTB0c3lPZWJmYw?oc=5",
+          "date": "Mon, 21 Dec 2026 11:39:18 GMT"
+        },
+        {
+          "publisher": "canadianautodealer.ca",
+          "title": "PACCAR to expand Quebec truck production - Canadian Auto Dealer",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOeFg3VmFGNTVVdHVRSEk2M3NLMTNFX042Y2VzdEtfc1hHenk4bE9yQlVhSThySWh0b2RBUnpEczIzUmo2dFBrbHE0VHp5YVg3T3VjMmtjODBwZ3hQb1BZLTI5Q0dVZHRSV3JBckV3RFFwdTV6cnJzN2FtOXBybnFPWGl5ZjA1QQ?oc=5",
+          "date": "Wed, 16 Dec 2026 16:31:34 GMT"
         }
       ],
-      "nextCheck": "2026-12-30T15:48:42.023691+00:00"
+      "nextCheck": "2026-12-30T16:48:32.759834+00:00"
     },
     "Direkte · tlimagazine.com": {
       "status": "ok",
       "provider": "RSS/Atom eller nyhetskart",
       "url": "https://tlimagazine.com/feed/",
-      "updated": "2026-12-30T14:38:21.609628+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [
         {
           "title": "Class 8 truck orders hit a record as fleets end their wait",
@@ -1942,7 +1985,7 @@
       "status": "ok",
       "provider": "RSS/Atom eller nyhetskart",
       "url": "https://www.fleetequipmentmag.com/feed/",
-      "updated": "2026-12-30T14:38:21.609628+00:00",
+      "updated": "2026-12-30T16:18:32.759834+00:00",
       "articles": [
         {
           "title": "ACT Research: Used Class 8 Retail Prices Rise 10% as Sales Fall",
@@ -2186,7 +2229,7 @@
           "revision": false
         }
       },
-      "checked": "2026-12-30T15:18:42.023691+00:00",
+      "checked": "2026-12-30T16:18:32.759834+00:00",
       "errors": [],
       "initialized": true,
       "baseline": [
@@ -2201,7 +2244,7 @@
       ],
       "pending": 0
     },
-    "archiveAt": "2026-12-30T15:18:42.023691+00:00",
+    "archiveAt": "2026-12-30T16:18:32.759834+00:00",
     "alternate": {},
     "reports": {
       "2025Q4": {
@@ -2882,11 +2925,11 @@
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/koa01--satisfaction-of-condition-for-exercise-of-call-option/": "2026-12-30",
       "https://www.kongsbergautomotive.com/media-news/press-releases/2026/kongsberg-automotive-completes-new-bank-financing-with-dnb-and-danske-bank/": "2026-12-30"
     },
-    "attempt": "2026-12-30T15:18:42.023691+00:00"
+    "attempt": "2026-12-30T16:18:32.759834+00:00"
   },
   "searchLog": {
     "Styring og tungtransport": {
-      "at": "2026-12-30T06:55:46.815269+00:00",
+      "at": "2026-12-30T16:18:32.759834+00:00",
       "count": 1
     },
     "Omstilling": {
@@ -2920,7 +2963,7 @@
       "count": 1
     },
     "Lastebilprodusenter": {
-      "at": "2026-12-30T10:45:31.603265+00:00",
+      "at": "2026-12-30T16:18:32.759834+00:00",
       "count": 6
     },
     "Frankrike": {
@@ -2942,7 +2985,7 @@
   },
   "discovery": {
     "tlimagazine.com": {
-      "due": "2026-12-30T15:38:21.609628+00:00",
+      "due": "2026-12-30T17:18:32.759834+00:00",
       "rows": [
         {
           "title": "Class 8 truck orders hit a record as fleets end their wait",
@@ -2953,11 +2996,11 @@
       "seen": "2026-12-25T13:59:58.463131+00:00",
       "specialist": true,
       "feed": "https://tlimagazine.com/feed/",
-      "checked": "2026-12-30T14:38:21.609628+00:00",
+      "checked": "2026-12-30T16:18:32.759834+00:00",
       "fails": 0
     },
     "www.fleetequipmentmag.com": {
-      "due": "2026-12-30T15:38:21.609628+00:00",
+      "due": "2026-12-30T17:18:32.759834+00:00",
       "rows": [
         {
           "title": "ACT Research: Used Class 8 Retail Prices Rise 10% as Sales Fall",
@@ -2968,13 +3011,13 @@
       "seen": "2026-12-29T18:09:21.773885+00:00",
       "specialist": true,
       "feed": "https://www.fleetequipmentmag.com/feed/",
-      "checked": "2026-12-30T14:38:21.609628+00:00",
+      "checked": "2026-12-30T16:18:32.759834+00:00",
       "fails": 0
     },
     "seekingalpha.com": {
       "due": "2026-12-30T17:58:16.797887+00:00",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "sample": "https://seekingalpha.com/news/4588611-class-8-truck-sales-improve-in-april-ahead-of-the-seasonal-slowdown-period",
       "feed": "https://seekingalpha.com/sitemap_news.xml",
       "checked": "2026-12-30T09:58:16.797887+00:00",
@@ -2993,7 +3036,7 @@
     "www.marketscale.com": {
       "due": "2026-12-30T19:37:47.493252+00:00",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "feed": "https://www.marketscale.com/news/rss.xml",
       "checked": "2026-12-30T11:37:47.493252+00:00",
       "fails": 0
@@ -3038,7 +3081,7 @@
     "www.all-about-industries.com": {
       "due": "2026-12-30T22:05:35.470794+00:00",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true,
       "feed": "https://www.all-about-industries.com/rss/news.xml",
       "checked": "2026-12-30T14:05:35.470794+00:00",
@@ -3047,7 +3090,7 @@
     "carnewschina.com": {
       "due": "2026-12-30T22:06:30.059665+00:00",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true,
       "feed": "https://carnewschina.com/homepage/feed/",
       "checked": "2026-12-30T14:06:30.059665+00:00",
@@ -3056,7 +3099,7 @@
     "www.fleetowner.com": {
       "due": "2026-12-30T22:06:30.059665+00:00",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true,
       "feed": "https://www.fleetowner.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
       "checked": "2026-12-30T14:06:30.059665+00:00",
@@ -3066,7 +3109,7 @@
     "themachinemaker.com": {
       "due": "2026-12-30T22:07:22.161528+00:00",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true,
       "feed": "https://themachinemaker.com/feed/",
       "checked": "2026-12-30T14:07:22.161528+00:00",
@@ -3084,7 +3127,7 @@
     "www.bulktransporter.com": {
       "due": "2026-12-30T22:08:35.135470+00:00",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true,
       "feed": "https://www.bulktransporter.com/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D",
       "checked": "2026-12-30T14:08:35.135470+00:00",
@@ -3103,7 +3146,7 @@
     "www.powerprogress.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.ajot.com": {
       "due": "",
@@ -3119,17 +3162,17 @@
     "www.linkedin.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.cnbctv18.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.railway.supply": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.moneycontrol.com": {
       "due": "",
@@ -3139,7 +3182,7 @@
     "www.mobilityoutlook.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "fortune.com": {
       "due": "",
@@ -3184,7 +3227,7 @@
     "www.theglobeandmail.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "sample": "https://www.theglobeandmail.com/investing/markets/stocks/KGAUF/pressreleases/8352590/kongsberg-automotive-lifts-earnings-and-unveils-new-dividend-policy/"
     },
     "markets.ft.com": {
@@ -3196,17 +3239,17 @@
     "www.mayerbrown.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.jpmorgan.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.consultancy.eu": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.investing.com": {
       "due": "",
@@ -3217,32 +3260,32 @@
     "mexico-now.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.cbia.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.barrons.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.reveliolabs.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "app.dealroom.co": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "uk.finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "sample": "https://uk.finance.yahoo.com/news/kongsberg-automotive-ob-koa-q3-061245210.html"
     },
     "www.lse.co.uk": {
@@ -3254,7 +3297,7 @@
     "ca.finance.yahoo.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.comparably.com": {
       "due": "",
@@ -3290,7 +3333,7 @@
     "tradersunion.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.nasdaq.com": {
       "due": "",
@@ -3311,7 +3354,7 @@
     "www.autonews.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "sample": "https://www.autonews.com/suppliers/auto-supplier-lear-pay-202-million-kongsberg-automotives-seating-unit"
     },
     "auto.economictimes.indiatimes.com": {
@@ -3319,32 +3362,23 @@
       "rows": [],
       "seen": "2026-12-28T14:34:11.466045+00:00"
     },
-    "finance.yahoo.com": {
-      "due": "2026-12-31T03:18:42.023691+00:00",
-      "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
-      "specialist": true,
-      "sample": "https://finance.yahoo.com/economy/articles/class-8-truck-orders-rise-194840295.html",
-      "reason": "no feed",
-      "fails": 1
-    },
     "news.cision.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true,
       "sample": "https://news.cision.com/kongsberg-automotive-asa/r/kongsberg-automotive-to-divest-its-ldc-business-unit-to-suprajit-engineering-limited,c3442578"
     },
     "www.fortunebusinessinsights.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true
     },
     "www.ttnews.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true,
       "sample": "https://www.ttnews.com/articles/class-8-orders-april-2026"
     },
@@ -3356,7 +3390,7 @@
     "www.freightwaves.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true
     },
     "www.ccjdigital.com": {
@@ -3382,18 +3416,18 @@
     "www.tradingview.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true
     },
     "kalkine.co.uk": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "www.logisticsmgmt.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true
     },
     "kdhnews.com": {
@@ -3413,58 +3447,71 @@
     "www.overdriveonline.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true
     },
     "trans.info": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true
     },
     "www.volvogroup.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true
     },
     "www.marketscreener.com": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00"
-    },
-    "www.trucknews.com": {
-      "due": "2026-12-31T03:18:42.023691+00:00",
-      "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
-      "specialist": true,
-      "reason": "403",
-      "fails": 1
-    },
-    "www.truckersnews.com": {
-      "due": "2026-12-31T03:18:42.023691+00:00",
-      "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
-      "specialist": true,
-      "reason": "403",
-      "fails": 1
+      "seen": "2026-12-30T16:18:32.759834+00:00"
     },
     "simplywall.st": {
       "due": "",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true
     },
-    "www.truckpartsandservice.com": {
-      "due": "2026-12-31T03:18:42.023691+00:00",
+    "www.automotiveworld.com": {
+      "due": "2026-12-31T04:18:32.759834+00:00",
       "rows": [],
-      "seen": "2026-12-30T15:18:42.023691+00:00",
+      "seen": "2026-12-30T16:18:32.759834+00:00",
       "specialist": true,
-      "reason": "403",
+      "reason": "no feed",
       "fails": 1
+    },
+    "www.thetrucker.com": {
+      "due": "2026-12-31T04:18:32.759834+00:00",
+      "rows": [],
+      "seen": "2026-12-30T16:18:32.759834+00:00",
+      "specialist": true,
+      "reason": "ParseError",
+      "fails": 1
+    },
+    "www.daimlertruck.com": {
+      "due": "",
+      "rows": [],
+      "seen": "2026-12-30T16:18:32.759834+00:00",
+      "specialist": true
+    },
+    "www.truckingdive.com": {
+      "due": "",
+      "rows": [],
+      "seen": "2026-12-30T16:18:32.759834+00:00",
+      "specialist": true
     }
   },
   "events": [
+    {
+      "title": "Reports: Class 8 orders hit record as freight fundamentals firm - Bulk Transporter",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZnZMbi1KRHFUbHlia1EzTy1kamltR21GRzdPc0NtNmFvcmJqM0tTZXhuQTZ1aTNseUQ5Z3hqVGFjcGt4TG1uNEdRWjFVSG40dTI5WXhkV2FlSUR4MkpsNmdPS2ZST3h4YmF1djVHdFlNTVRtMGI2X04xNkptQ1d1amdkSEZRUVIyMXJaUnExWjFvTU8ydXFjdGM2dUdtYzRBZU1xZ2dfdWt6NWF0MjVpaDdWVHMyZFJ2?oc=5",
+      "date": "2026-12-30T13:12:35+00:00",
+      "day": false,
+      "kind": "Bransje",
+      "found": "2026-12-30T16:18:32.759834+00:00",
+      "publisher": "www.bulktransporter.com"
+    },
     {
       "title": "KOAO.XD Interactive Stock Chart | Kongsberg Automotive ASA Stock - Yahoo Finance",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9oUTFVRUZBeThwek9xM1E0T2d0NlJvb3VMWjNmelUxLWVFaml2UVhyYlpnbkc5aTlZR09Ra0lIcDYtZXpYLWNTcmtrd3lLR1Fo?oc=5",
@@ -4821,7 +4868,7 @@
       "NL0011585146",
       "IT0003073266"
     ],
-    "checked": "2026-12-30T15:18:51.736931+00:00",
+    "checked": "2026-12-30T16:18:44.252540+00:00",
     "rows": {
       "2026-12-16 09:59": [
         2.09,
@@ -5718,6 +5765,34 @@
         2.897,
         388.5,
         2.274
+      ],
+      "2026-12-30 16:14": [
+        2.135,
+        12.035,
+        8.762,
+        10.75,
+        29.0,
+        32.94,
+        10.36,
+        2.38,
+        6.425,
+        2.90025,
+        389.0,
+        2.274
+      ],
+      "2026-12-30 16:25": [
+        2.14,
+        12.035,
+        8.742,
+        10.74,
+        29.01,
+        32.94,
+        10.35,
+        2.38,
+        6.42,
+        2.903,
+        388.75,
+        2.276
       ]
     },
     "extra": {},
@@ -5811,6 +5886,18 @@
         "NL0015001KT6": 10.36,
         "FR0000121147": 8.744,
         "IT0000076536": 2.38
+      },
+      "2026-12-30 16:25": {
+        "NL0011585146": 388.75,
+        "NL00150001Q9": 2.9015,
+        "FR0000124570": 10.74,
+        "FR001400AJ45": 32.93,
+        "IT0000076536": 2.38,
+        "NL0015001KT6": 10.35,
+        "FR0000131906": 29.01,
+        "FR0000121147": 8.744,
+        "IT0005278236": 6.42,
+        "FR0013176526": 12.035
       }
     },
     "errors": []
