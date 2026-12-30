@@ -218,6 +218,31 @@ if(typeof sourceHealth==='function'){
  check(slides({...data.financials,decks:{docs:{[url]:{...d,found:null}}}}).length===0)
  slides(data.financials)
 }
+{
+ const fin=data.financials,f=fin.reports
+ check($('todayBrief').querySelectorAll('.fact').length>=2)
+ check($('targets').textContent.includes('Ledelsens mål'))
+ check($('scenarios').textContent.includes('Treffsikkerhet'))
+ if(f['2026Q3']?.cashDetails && f['2026Q2']?.capital){
+  const keys=['2025Q4','2026Q1','2026Q2','2026Q3']
+  const d=distribution(f,keys)
+  check(d.amount===0 && Math.abs(d.after+10.1)<.01 && Math.abs(d.policy-9.8)<.01)
+  check(!Number.isFinite(distribution({...f,'2026Q3':{...f['2026Q3'],cashDetails:null}},keys).amount))
+  check(Math.abs(capitalDays(f,'2026Q3').dso-78.96)<.01)
+  check(!distribution(f,keys.slice(1)))
+  if($('costInput')){
+   $('costInput').value='90,2'
+   $('buyInput').value='98'
+   $('buyInput').oninput()
+   check($('cycle').textContent.includes('Kontantsyklus')&&!$('cycle').textContent.includes('NaN'))
+  }
+ }
+ if(fin.projections?.['2026Q4']){
+  scenarioPanel({...fin,reports:{...f,'2026Q4':{values:{revenue:[180],ebit:[9]}}}},'2026Q4')
+  check($('scenarios').textContent.includes('180,0') && $('scenarios').textContent.includes('+8,4'))
+  scenarioPanel(fin,Object.keys(f).sort().at(-1))
+ }
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
