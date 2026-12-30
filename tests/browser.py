@@ -243,6 +243,36 @@ if(typeof sourceHealth==='function'){
   scenarioPanel(fin,Object.keys(f).sort().at(-1))
  }
 }
+{
+ const fin=data.financials, plan=fin.projections?.['2026Q4']
+ if(plan?.flow){
+  const rate=10.6435
+  const scenarios=plan.flow.cases.map((c,i)=>cashEstimate(plan,i,c.release,50,rate))
+  const [low,base,high]=scenarios
+  check(low.closing===153.8 && low.covered===0)
+  check(Math.abs(base.closing-142.8)<.01 && Math.abs(base.operating-24.9)<.01 && Math.abs(base.full+1.5)<.01)
+  check(base.policy.toFixed(3)==='0.108' && base.covered===0 && high.covered.toFixed(3)==='0.124')
+  check(cashEstimate(plan,1,30,0,rate).covered===0 && !cashEstimate(plan,1,30,50,NaN))
+  const preview={...data,sources:{...data.sources,Valuta:{status:'ok',rates:{'EUR/NOK':rate},updated:data.attempt}},financials:{...fin,reports:Object.fromEntries(Object.entries(fin.reports).filter(([k])=>k<'2026Q4'))}}
+  flowCard(preview)
+  check($('cashPath').textContent.includes('142,8') && $('flowSwitch').children.length===3)
+  $('flowSwitch').children[2].click()
+  check($('flowNumbers').textContent.includes('0,124'))
+  $('cashPath').querySelector('details').open=true
+  $('payRange').value='0'
+  $('payRange').dispatchEvent(new Event('input'))
+  check($('flowNumbers').textContent.includes('0,000'))
+  $('releaseRange').value='-5'
+  $('releaseRange').dispatchEvent(new Event('input'))
+  check($('flowNumbers').textContent.includes('158,8'))
+  $('resetFlow').click()
+  check($('flowNumbers').textContent.includes('142,8') && $('payRange').value==='50')
+  check($('cashPath').scrollWidth<=$('cashPath').clientWidth+1)
+  flowCard({...preview,sources:{}})
+  check(!$('releaseRange') && !$('cashPath').textContent.includes('NaN'))
+  flowCard(data)
+ }
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
@@ -252,7 +282,7 @@ assert chrome, 'Chrome required'
 with tempfile.TemporaryDirectory() as folder:
     path = Path(folder) / 'test.html'
     path.write_text(page)
-    for width in [390, 1280]:
+    for width in [375, 390, 430, 1280]:
         dom = subprocess.check_output([chrome, '--headless', '--disable-gpu',
             '--disable-background-networking', '--user-data-dir='+folder+'/profile',
             f'--window-size={width},900', '--dump-dom', path.as_uri()], timeout=45, text=True)
