@@ -146,6 +146,77 @@ def parse(text,period):
     unresolved=bool(re.search(r'(?:warranty|recall).{0,120}(?:remain unresolved|not yet settled|no final agreement)',compact))
     return dict(capital=capital(pages),awards=contract_awards(pages,period),values=values,topics=topics,unresolved=unresolved,pages=len([p for p in pages if p.strip()]))
 
+DECK_ARCHIVES=[BASE.split('/media-news')[0]+'/investor-relations/'+p+'/' for p in ('other-reports-and-presentations','events--presentations','financial-reports')]
+DECK_SEEDS={
+ 'https://www.kongsbergautomotive.com/globalassets/investor-relations/events-and-presentations/events--presentations-2025/kongsberg-automotive-cmd-2025.pdf':'CMD 2025',
+ 'https://storage.mfn.se/a/kongsberg-automotive/7614b4c3-cc7c-4b8d-b576-9f7b00acb122/presentation-interim-2026-q3.pdf':'Q3 2026'}
+FOCUS={
+ 'Margin og mål':r'EBIT margin|financial targets?|financial ambitions?',
+ 'Arbeidskapital':r'working capital|\bNWC\b',
+ 'Utbytte':r'dividend|payout ratio',
+ 'Steer by Wire':r'steer.by.wire|road wheel actuator|\bSbW\b',
+ 'Kontrakter':r'contract awards?|new business wins?|new contracts?|order intake',
+ 'Kostnader og omstilling':r'restructur|cost savings|footprint|cost reduction',
+ 'Garantier og tvister':r'warrant(?:y|ies)|litigation|lawsuit|legal dispute',
+ 'Gjeld og finansiering':r'leverage|refinancing|net interest.bearing debt'}
+def deck_links(page,base):
+    for href,label in re.findall(r'<a\b[^>]*?href=["\x27]([^"\x27]+)["\x27][^>]*>(.*?)</a>',page,re.I|re.S):
+        url=urljoin(base,html.unescape(href))
+        if not allowed(url) or not urlsplit(url).path.lower().endswith('.pdf'):continue
+        name=unquote(urlsplit(url).path.split('/')[-1])
+        text=' '.join(html.unescape(re.sub('<[^>]*>',' ',label)).split())
+        desc=(text+' '+name).replace('_',' ').replace('-',' ')
+        if not re.search(r'presentat|capital markets? day|\bcmd\b|earnings call',desc,re.I):continue
+        year=re.search(r'20\d\d',desc)
+        if year and int(year[0])<2026 and not re.search('cmd|capital market',desc,re.I):continue
+        if year and int(year[0])<2025:continue
+        yield url,(text.split('PDF Document')[0].strip() or name)[:120]
+
+def analyse_deck(text):
+    pages=text.split('\f')
+    if len(text.strip())<180 or not re.search('Kongsberg\s*Automotive',text,re.I):raise ValueError('Uleselig presentasjon')
+    topics={};signals=[]
+    for i,p in enumerate(pages,1):
+        clean=' '.join(p.split())
+        for topic,pattern in FOCUS.items():
+            if re.search(pattern,clean,re.I):topics.setdefault(topic,[]).append(i)
+        for line in p.splitlines():
+            line=' '.join(line.split())
+            if len(line)>210:continue
+            nums=re.findall(r'(?<![\d.,])(\d{1,2}(?:[.,]\d+)?)\s*%',line)
+            if len(nums)!=1:continue
+            n=float(nums[0].replace(',','.'))
+            if re.search(r'\b(?:not|no longer|earlier|previous|former|old|prior|withdrawn|adjusted|from|below|above|at least)\b|[<>≤≥]',line,re.I):continue
+            if re.search('EBIT margin',line,re.I) and re.search(r'(long.term|target|ambition)',line,re.I) and n<=25:
+                signals.append(dict(kind='margin',value=n,page=i))
+            if re.search(r'up to',line,re.I) and re.search('dividend',clean,re.I) and re.search('net (profit|income)',line,re.I):
+                signals.append(dict(kind='payout',value=n,page=i))
+    return dict(topics={k:v[:6] for k,v in topics.items()},signals=signals[:8],digest=hashlib.sha256(' '.join(text.split()).encode()).hexdigest())
+
+def decks(previous,articles,now):
+    old=previous.get('decks',{})
+    docs=dict(old.get('docs',{}))
+    links=dict(DECK_SEEDS)
+    errors=[]
+    pages=DECK_ARCHIVES+[a['url'] for a in articles[:18] if a.get('url','').startswith(BASE) and re.search(r'capital market|\bcmd\b|presentation|results|quarter|Q[1-4]',a.get('title',''),re.I)][:4]
+    for page in pages:
+        try:links.update(deck_links(read(page).decode('utf8','replace'),page))
+        except Exception:errors.append(page)
+    # Read new files first. Recheck existing files daily, retaining the last validated version.
+    due=[u for u in links if u not in docs or docs[u]['checked'][:10]!=now[:10]]
+    for url in sorted(due,key=lambda u:(u in docs,docs.get(u,{}).get('checked','')))[:6]:
+        try:
+            result=analyse_deck(extract(url))
+            prior=docs.get(url,{})
+            same=next((v for v in docs.values() if v['digest']==result['digest']),None)
+            kind='CMD' if re.search(r'cmd|capital.market',links[url]+' '+url.split('/')[-1],re.I) else 'Kvartal' if re.search(r'q[1-4]|quarter|interim',links[url]+' '+url.split('/')[-1],re.I) else 'Investor'
+            changed=prior and prior['digest']!=result['digest']
+            found=(same or {}).get('found') or (now if old.get('initialized') and (url not in old.get('baseline',[]) or changed) else None)
+            docs[url]=dict(result,label=links[url],kind=kind,checked=now,found=found,revision=bool(changed or prior.get('revision')))
+        except Exception:errors.append(url)
+    return dict(docs=docs,checked=now,errors=errors[:10],initialized=True,baseline=old.get('baseline',list(links)),pending=max(0,len(due)-6))
+
+
 def update(previous,articles,now):
     reports=dict(previous.get('reports',{}))
     links=dict(SEEDS)
@@ -197,5 +268,7 @@ def update(previous,articles,now):
                 errors.pop(key,None)
                 break
             except Exception as e: errors[key]=str(e)[:110]
-    return dict(archiveAt=now,alternate=alternate,reports=reports,links=links,errors=errors,checked={k:v for k,v in checked.items() if v==today},attempt=now)
+    try: slides=decks(previous,articles,now)
+    except Exception: slides={**previous.get('decks',{}),'errors':DECK_ARCHIVES}
+    return dict(decks=slides,archiveAt=now,alternate=alternate,reports=reports,links=links,errors=errors,checked={k:v for k,v in checked.items() if v==today},attempt=now)
 
