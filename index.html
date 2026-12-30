@@ -311,10 +311,55 @@ td,th,.entry,details{border-color:var(--rule)}
 .invFields input{width:100%;display:block;min-width:0}
 .invFields label{min-width:0}
 @media(max-width:720px){#todayBrief{padding:12px 14px}.invFacts,.goalSeries{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}.fact{padding-left:7px}.fact b{font-size:13px}.invQuick{font-size:12px;gap:8px}.invHead{gap:2px}#todayBrief h2{font-size:18px}}
+#cashPath{background:#fff;border-radius:22px;margin:0 0 16px;padding:21px 23px;min-width:0;color:#14213b;box-shadow:0 3px 16px #152d5807;font-variant-numeric:tabular-nums}
+#cashPath h2{margin:3px 0;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.04em;line-height:1.15}
+#cashPath h3{font-size:16px;margin:18px 0 7px}
+#cashPath p{font-size:14px;line-height:1.45;margin:11px 0;color:#495673}
+#cashPath small{font-size:13px;line-height:1.25;display:block}
+.flowHead,.flowLine,#cashPath label,.rangeEnds{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.flowHead{flex-wrap:wrap}
+.flowHead small{color:#075bb7;font-weight:600}
+#flowSwitch{display:flex;gap:3px;background:#eff2f7;padding:3px;border-radius:14px;min-width:254px}
+#flowSwitch button,#resetFlow{border:none;min-height:44px;border-radius:11px;color:#34516b;background:transparent;font:600 14px system-ui;flex:1;padding:8px 10px}
+#flowSwitch button[aria-pressed=true]{background:#fff;color:#0759bf;box-shadow:0 1px 6px #192b4820}
+.flowMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.flowMetrics>div{background:#f3f6fa;display:flex;flex-direction:column;justify-content:space-between;gap:9px;padding:14px;border-radius:15px}
+.flowMetrics strong{font-size:clamp(21px,2.2vw,28px);line-height:1.1;letter-spacing:-.04em}
+.flowMetrics em{font:500 13px system-ui;letter-spacing:0}
+.flowMetrics>div:last-child{color:white;background:linear-gradient(125deg,#123975,#0760ba)}
+#cashPath .flowMetrics>div:last-child small{color:white}
+#cashPath details{border-top:1px solid #e7ebf3;margin:0;padding:0}
+#cashPath summary{font-weight:600;font-size:14px;color:#0659ba;padding:14px 0 0;min-height:44px}
+#cashPath label{font-size:14px;margin:12px 0 0;flex-wrap:wrap}
+#cashPath input[type=range]{width:100%;padding:0;min-height:44px;accent-color:#0763cf;margin:0}
+#resetFlow{background:#e9f2ff;color:#0958b4}
+.rangeEnds{font-size:12px;color:#48586b}
+.flowLine{padding:7px 0;border-bottom:1px solid #edf0f6;font-size:14px}
+.flowLine b{white-space:nowrap}
+@media(max-width:740px){
+ #cashPath{padding:16px 14px 10px;margin-bottom:12px}
+ .flowMetrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .flowMetrics>div{padding:12px 10px}
+ #flowSwitch{min-width:0;width:100%}
+ #cashPath small,.flowMetrics em{font-size:12px}
+ #daily a,#daily button,#benchTabs button,#channels button,#deskRanges button{min-height:44px}
+ #daily button,#daily a{font-size:12px}
+ #ticker small{flex-basis:auto;margin:0 6px 0 0}
+ #ticker{row-gap:3px}
+ #ticker .move+small{flex-basis:100%}
+ #todayBrief .invQuick{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ #todayBrief .invQuick a{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:10px;background:#edf4ff;padding:4px 6px;min-height:44px}
+ #todayBrief .invQuick a:nth-child(2){grid-column:1/-1;grid-row:1}
+ #todayBrief .invQuick a:nth-child(3){background:#0a60bf;color:white}
+ #cashPath input,#efficiency input,#fields input{font-size:16px}
+ #flowBridge{padding-bottom:6px}
+ #desk .fact{min-height:44px}
+ #cashPath,#wc,#capacity,#scenarios{scroll-margin-top:70px}
+}
 </style><main><div id="rail"><a href="#home" id="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="brandGradient" x2=".8" y2="1"><stop stop-color="#4bc0ff"/><stop offset=".55" stop-color="#0670ff"/><stop offset="1" stop-color="#2339c8"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#brandGradient)"/><g stroke="white" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M10 27a13 13 0 1 1 20 0" opacity=".6"/><path d="M14 24a8 8 0 1 1 12 0"/><path d="M20 20 31 9"/></g><circle cx="20" cy="20" r="3" fill="white"/></svg>Børsradar</a><button id="more" aria-expanded="false" aria-controls="sections"><span id="moreLabel">Meny</span><svg viewBox="0 0 24 24"><path d="M5 8h14M5 16h14"/></svg></button><nav id="sections" aria-label="Hovedmeny"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><a href="#industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Marked</a><a href="#stock"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17l6-6 4 3 7-8M15 6h6v6"/></svg>Aksjen</a><a href="#value"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/></svg>Verdsettelse</a><a href="#data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12l3 3 5-6"/></svg>Kilder</a></nav></div><div id="dock" role="navigation" aria-label="Snarveier"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><button id="allPages" aria-expanded="false" aria-controls="sections"><svg viewBox="0 0 24 24"><path d="M4 12h.1m7.9 0h.1m7.9 0h.1" stroke-width="3.5"/></svg>Mer</button></div>
 <div id="titlebar"><div><small id="dayline">KOA · Oslo Børs</small><h1>Kongsberg Automotive</h1></div><a id="ticker" href="#kurs">Henter kurs …</a></div>
 <header id="mast"><a href="#kilder" id="stamp">Kontrollerer kilder …</a></header><div class="page" id="home"><section id="desk" aria-label="Aksjonæroversikt">
-<div id="daily"></div><div id="todayBrief"></div><div id="briefGrid"><div id="glance" role="group" aria-label="Prioriterte saker"></div><div id="dueNow"></div><a id="peerLink" href="#relative">KOA mot bilbransjen · Se graf ›</a></div><div id="financial"><div id="deck"><div id="readMetric" aria-live="polite">Henter kvartalstall …</div><div id="quarterPlot"><div id="drawing" role="img"></div><div id="points" role="group" aria-label="Velg kvartal"></div></div></div><div id="periodLabel"></div><div id="deskStats" role="group" aria-label="Velg nøkkeltall for grafen"></div></div>
+<div id="daily"></div><div id="todayBrief"></div><div id="briefGrid"><div id="glance" role="group" aria-label="Prioriterte saker"></div><div id="dueNow"></div><a id="peerLink" href="#relative">KOA mot bilbransjen · Se graf ›</a></div><section id="cashPath" hidden></section><div id="financial"><div id="deck"><div id="readMetric" aria-live="polite">Henter kvartalstall …</div><div id="quarterPlot"><div id="drawing" role="img"></div><div id="points" role="group" aria-label="Velg kvartal"></div></div></div><div id="periodLabel"></div><div id="deskStats" role="group" aria-label="Velg nøkkeltall for grafen"></div></div>
 <a id="wcTop" href="#wc">Henter arbeidskapital …</a><a id="slideTop" href="#slides">CMD og investorpresentasjoner ›</a><div id="work"><div id="stream" tabindex="-1"><div class="streamtop"><h2 id="deskHeading">Siste nytt</h2><div class="filters" id="deskRanges"><button data-h="0" disabled>Siden sist</button><button data-h="24">24 t</button><button data-h="168" aria-pressed="true">7 dager</button><button data-h="720">30 dager</button></div></div>
 <div id="channels"></div><div id="feedStream"></div><div id="watch"></div></div><div><div id="focus"></div><div id="agendaMini"></div></div></div></section></div><div hidden class="page" id="news"><section id="caseWeek"></section><section id="hendelser"><div class="row"><div><small>AKSJONÆROVERSIKT</small><h2>Dette bør du få med deg</h2></div><div id="ranges"><button>24 timer</button><button class="active">7 dager</button><button>30 dager</button></div></div><div id="eventsummary"></div><div id="eventitems" aria-live="polite"></div><small id="eventstatus"></small><small>Automatisk utvalg fra selskapet, shortregisteret og nyhetskilder. Meldinger uten klokkeslett regnes fra midnatt norsk tid. Shortendringer dateres når de oppdages.</small></section><div class="pair"><section id="radar"><h2>Investorens radar</h2><p>Vurderinger per 16.12.2026. Åpne temaene for kontrollpunkter og relaterte treff.</p><div id="topics"></div></section>
 <section id="meldinger"><h2>Børsmeldinger og nyheter</h2><p><a href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL/company-information">Alle meldinger hos Euronext ↗</a></p>
@@ -893,7 +938,7 @@ function payoutPanel(f,keys){
  const d=distribution(f,keys),k=keys.at(-1),box=$('capacity')
  if(!d||!Number.isFinite(d.amount)){box.innerHTML='<h2>Utbytterom</h2><p>Ufullstendig grunnlag for å teste kontantdekning eller lånevilkår.</p>';return}
  const row=(t,n)=>'<div class="split">'+t+'<b>'+fmt(n)+' mill. €</b></div>'
- box.innerHTML='<h2>Utbytte dekket av kontantstrøm</h2><strong class="invBig">'+fmt(d.amount)+' mill. €</strong><p>Forenklet scenario med fire kvartaler til og med '+periodName(k)+' og ett års avdrag etter den nye avtalen. Dette er ingen utbytteprognose. Utbetaling kan også finansieres fra tilgjengelige midler.</p>'+
+ box.innerHTML='<h2>Historisk kontantstrøm · med avdrag</h2><strong class="invBig">'+fmt(d.amount)+' mill. €</strong><p>Forenklet scenario med fire kvartaler til og med '+periodName(k)+' og ett års avdrag etter den nye avtalen. Dette er ingen utbytteprognose. Utbetaling kan også finansieres fra tilgjengelige midler.</p>'+
  row('Nettoresultat',d.net)+row('50 % av positivt resultat',d.policy)+row('Kontantstrøm fra drift',d.operating)+row('Investeringer',-d.invested)+row('Betalte renter og øvrige finansposter',-d.interest)+row('Leieavdrag',-d.leases)+row('Modellert årlig låneavdrag',-10)+row('Igjen etter avdrag',d.after)+
  '<p>Modellen bruker det laveste av resultatrammen, kontanter etter avdrag og to beregnede sikkerhetsmarginer, med null som gulv. Beløpene bygger på avrundede kvartalstall. Salg av eiendeler, renteinntekter og valutaeffekter er utelatt.</p>'+
  '<details><summary>Gjeld, likviditet og forutsetninger</summary><p>Netto rentebærende gjeld '+fmt(d.debt)+' mill. €, rapportert gjeldsgrad '+fmt(d.ratio)+'× og likviditetsreserve '+fmt(d.liquidity)+' mill. €. Vi tester 30 % avstand til bankgrensene med minimum 32,5 mill. € i likviditet og maksimal modellert gjeldsgrad på '+fmt(d.ceiling*.7,3)+'×.</p>'+
@@ -920,6 +965,74 @@ function goalPanel(fin,keys){
  }
  $('targets').innerHTML='<h2>Ledelsens mål mot faktiske tall</h2><p>Målene gjelder dokumentet de ble publisert i. Nyere mål kan ha erstattet dem.</p>'+lines.join('')+'<h3>Rentebesparelse · 3,5 mill. € årlig</h3><p>KOAs anslag ved gjeldsnivået da bankavtalen ble inngått. '+(k<'2027Q1'?'Første hele kvartal etter refinansieringen er Q1 2027.':'Kontroller effekten i rentenoten. Gjeldsnivå og markedsrenter påvirker sammenligningen.')+' Samlet finansutbetaling inkluderer andre poster og isolerer ikke besparelsen.</p>'+link(loanURL,'Bankavtalen')+' · <a href="#slides">Alle presentasjoner ›</a>'
 }
+const cashChoice={index:1,release:null,share:50}
+function cashEstimate(plan,index,release,share,fx){
+ const f=plan?.flow,c=plan?.cases?.[index]
+ if(!f?.cases?.[index]||!c||![fx,release,share,c.ebit,f.opening,f.residual,f.tax,f.netFinance,f.premium,f.ytdProfit,f.ytdOperating,f.ytdPaid,f.spend?.capex,f.spend?.financePaid,f.spend?.leasePaid].every(Number.isFinite)||fx<=0||share<0||share>50||release>f.opening)return null
+ const per=fx/(951.423131-18.225314)
+ const closing=f.opening-release,operating=c.ebit+f.residual+release
+ const spent=f.spend.capex+f.spend.financePaid+f.spend.leasePaid+f.premium
+ const qCash=operating-spent,full=f.ytdOperating-f.ytdPaid+qCash
+ const pretax=c.ebit-f.netFinance-f.premium
+ const profit=f.ytdProfit+pretax-Math.max(0,pretax)*f.tax
+ const target=Math.max(0,profit)*share/100
+ return {closing,operating,qCash,full,profit,target,policy:target*per,covered:Math.max(0,Math.min(target,full))*per,threshold:release-full,required:release-full+target,per}
+}
+function flowCard(data){
+ const fin=data.financials,plans=fin.projections||{},records=fin.reports,box=$('cashPath')
+ const last=Object.keys(records).sort().at(-1)
+ const prior=Object.keys(plans).sort().reverse().find(k=>plans[k].flow&&records[k]?.capital)
+ if(prior){
+  const actual=records[prior],estimate=plans[prior].flow.cases[1]
+  $('scenarios').insertAdjacentHTML('beforeend','<h3>Kontantstrøm · '+periodName(prior)+'</h3><p>Avvik fra lagret basis i mill. €. Arbeidskapital '+signed(actual.capital.nwc[0]-estimate.closing)+', kontantstrøm fra drift '+signed(actual.values.ocf[0]-estimate.operating)+'. '+link(actual.url,'Rapport')+'</p>')
+ }
+ const key=Object.keys(plans).find(k=>last&&quarterNo(k)===quarterNo(last)+1)
+ const plan=plans[key],flow=plan?.flow
+ if(!plan||!flow){box.hidden=true;return}
+ box.hidden=false
+ const fx=data.sources.Valuta,rate=fx?.status==='ok'?fx.rates?.['EUR/NOK']:null
+ const available=!!cashEstimate(plan,1,flow.cases[1].release,50,rate)
+ const intro=periodName(key)+' · scenario'
+ const tag=available?'Arbeidskapital og utbytte':'Arbeidskapital og kontantstrøm'
+ const oldOpen=box.querySelector('details')?.open
+ const fixed=plan.base.map(x=>link(records[x]?.url||'',periodName(x))).join(' · ')
+ const items=flow.cases.map((c,i)=>'<button type="button" data-case="'+i+'">'+['Lav','Basis','Høy'][i]+'</button>').join('')
+ box.innerHTML='<div class="flowHead"><div><small>'+intro+'</small><h2>'+tag+'</h2></div><div role="group" aria-label="Velg scenario" id="flowSwitch">'+items+'</div></div>'+
+ '<div id="flowNumbers" aria-live="polite"></div><details '+(oldOpen?'open':'')+'><summary>'+(available?'Prøv egen kapitalfrigjøring og utbytteandel':'Se beregningen')+'</summary>'+
+ (available?'<label for="releaseRange">Frigjort arbeidskapital <b id="releaseValue"></b></label><input id="releaseRange" type="range" min="-15" max="35" step="0.1"><div class="rangeEnds"><span>Binder 15 mill. €</span><span>Frigjør 35 mill. €</span></div><label for="payRange">Andel av årsresultatet <b id="payValue"></b></label><input id="payRange" type="range" min="0" max="50" step="5"><button type="button" id="resetFlow">Tilbake til basis</button><div id="flowBridge"></div>':'')+
+ '<h3>Forutsetninger</h3><p>Basis gjentar prosentvis endring i arbeidskapital fra samme periode året før, fra '+fmt(flow.priorStart)+' til '+fmt(flow.priorEnd)+' mill. €. Lav og høy flytter frigjøringen like langt under og over basis. Ett års sesongmønster gir stor usikkerhet.</p>'+
+ '<p>Kontantstrøm fra drift = anslått EBIT + frigjort kapital + '+fmt(flow.residual)+' mill. €. Siste ledd er medianen av driftskontantstrøm minus EBIT pluss økning i arbeidskapital de tre siste kvartalene. Valuta, skatt og avsetninger kan gi store avvik.</p>'+
+ (available?'<p>Årsresultatet bygger på rapportert resultat til september og anslått EBIT for Q4, fratrukket '+fmt(flow.netFinance)+' mill. € i netto finanskostnader og '+fmt(flow.premium)+' mill. € i innløsningspremie. Vi antar hele premien kostnadsført og betalt i Q4, 20 % skatt på positivt kvartalsresultat og ingen skattefordel ved tap. Andre refinansieringskostnader er ukjente.</p>'+
+ '<p>Utbytte i NOK før skatt. '+fmt(rate,4)+' NOK/EUR fra ECB, kontrollert '+time(fx.updated)+'. Vi bruker 933,2 mill. aksjer etter fradrag for egne aksjer ved utgangen av 2025. '+link('https://live.euronext.com/sites/default/files/company_press_releases/attachments_oslo/2026/03/26/669342_KA_annual_report_2025.pdf#page=142','Aksjetall')+'</p>'+
+ '<p>KOAs langsiktige mål er inntil 50 % av årsresultatet over en konjunktursyklus. Fri egenkapital, likviditet og lånevilkår må vurderes før vedtak. Modellen tester bare hva årets kontantstrøm dekker. '+link(policyURL,'Utbyttepolitikk')+' · '+link(loanURL,'Refinansiering')+'</p>':'<p>Utbytte per aksje vises bare med komplett årsgrunnlag og tilgjengelig valutakurs.</p>')+
+ '<p>Lagring '+time(flow.created)+' · '+fixed+'</p><a href="#scenarios">Salg, EBIT og treffsikkerhet ›</a></details>'
+ const metric=(label,n,unit,digits=1)=>'<div><small>'+label+'</small><strong>'+fmt(n,digits)+' <em>'+unit+'</em></strong></div>'
+ const row=(t,n)=>'<div class="flowLine"><span>'+t+'</span><b>'+fmt(n)+'</b></div>'
+ function refresh(){
+  const i=cashChoice.index,base=flow.cases[i],release=available?(cashChoice.release??base.release):base.release
+  const result=cashEstimate(plan,i,release,cashChoice.share,rate)
+  for(const button of $('flowSwitch').children)button.setAttribute('aria-pressed',String(Number(button.dataset.case)===i))
+  const title=release>=0?'Frigjør ':'Binder '
+  const figures=metric('Netto arbeidskapital',result?.closing??base.closing,'mill. €')+metric('Kontantstrøm fra drift',result?.operating??base.operating,'mill. €')
+  $('flowNumbers').innerHTML='<p>'+title+'<b>'+fmt(Math.abs(release))+' mill. €</b> mot '+periodName(last)+' · EBIT '+fmt(plan.cases[i].ebit)+' mill. €'+(cashChoice.release!==null?' · Eget valg':'')+'</p><div class="flowMetrics">'+figures+(result?metric(cashChoice.share+' % av årsresultatet',result.policy,'kr/aksje',3)+metric('Dekket av årets kontantstrøm',result.covered,'kr/aksje',3):'')+'</div>'+
+   (result?'<p class="flowNote">'+(result.full<0?'Året mangler '+fmt(-result.full)+' mill. € før utbytte. En utbetaling vil kreve andre midler.':result.full<result.target?'Årets kontantstrøm dekker deler av valgt utbetaling.':'Årets kontantstrøm dekker valgt beløp i modellen.')+' Utbytte er ikke vedtatt.</p>':'')
+  if(!result)return
+  $('releaseRange').value=release
+  $('releaseValue').textContent=fmt(release)+' mill. €'
+  $('payRange').value=cashChoice.share
+  $('payValue').textContent=cashChoice.share+' %'
+  $('flowBridge').innerHTML='<h3>Fra drift til utbytte · mill. €</h3>'+row('Kontantstrøm fra drift i Q4',result.operating)+row('Investeringer',-flow.spend.capex)+row('Renter og øvrige finansutbetalinger',-flow.spend.financePaid)+row('Leieavdrag',-flow.spend.leasePaid)+row('Innløsningspremie',-flow.premium)+row('Igjen i Q4',result.qCash)+row('Igjen januar–september',flow.ytdOperating-flow.ytdPaid)+row('Igjen i hele året',result.full)+row('Estimert årsresultat',result.profit)+row('Ønsket utbetaling',result.target)+
+   '<p>Med valgt EBIT må KOA frigjøre '+fmt(result.required)+' mill. € i Q4 for å dekke valgt utbetaling fra årets kontantstrøm. Én million euro ekstra tilsvarer '+fmt(result.per,3)+' kr per aksje før begrensninger.</p><p>Vi bruker samme investeringer, finansutbetalinger og leieavdrag som i Q4 i fjor. Låneopptak, ordinære låneavdrag, renteinntekter, eiendelssalg og valutaeffekter inngår ikke. <a href="#capacity">Se separat test med ett års avdrag ›</a></p>'
+ }
+ for(const b of $('flowSwitch').children)b.onclick=()=>{cashChoice.index=Number(b.dataset.case);cashChoice.release=null;refresh()}
+ if(available){
+  $('releaseRange').oninput=e=>{cashChoice.release=Number(e.target.value);refresh()}
+  $('payRange').oninput=e=>{cashChoice.share=Number(e.target.value);refresh()}
+  $('resetFlow').onclick=()=>{Object.assign(cashChoice,{index:1,release:null,share:50});refresh()}
+ }
+ refresh()
+}
+
 function investorDetail(fin){
  const keys=Object.keys(fin.reports).sort(),k=keys.at(-1)
  if(!k)return
@@ -960,7 +1073,7 @@ function dailyBrief(data,now){
   selected.push({tone,content:card(tone,tone==='up'?'Bedring':'Svekkelse',name+' '+signed(diff)+unit,'#rapport')})
  }
  const c=r.capital,plan=Object.entries(fin.projections||{}).find(([p])=>quarterNo(p)===quarterNo(k)+1)
- const d=distribution(f,Object.keys(f).sort())
+ 
  const watch=c?'Kapitalbinding '+signed(c.nwc[0]-c.nwc[1])+' mill. €':'Sjekk balansen'
  const bad=Object.keys(fin.errors||{}).length||fin.decks?.errors?.length||sourceHealth(data.sources,data.attempt,now).issues.length
  const label=official.length?official.length+(official.length===1?' offisiell sak':' offisielle saker'):'Ingen offisielle treff'
@@ -977,7 +1090,7 @@ function dailyBrief(data,now){
  }).join('')
  $('caseWeek').innerHTML='<h2>Siste sju dager</h2><p>'+label+' · '+(direct.length-official.length)+' øvrige KOA-saker · '+(week.length-direct.length)+' bransjesaker. '+(bad?'Datagrunnlaget kan være ufullstendig. ':'')+'Viser inntil fire prioriterte saker fra primærkilder.</p>'+weekly+items+'<a href="#hendelser">Se nyheter og kilder ›</a>'
  const head=selected.map(x=>x.content).join('')+card('watch','Følg opp',watch,'#wc')+card('info','Siste uke · '+label,move||'Se meldinger og usikkerhet','#caseWeek')
- $('todayBrief').innerHTML='<div class="invHead"><h2>KOA på 30 sekunder</h2><small>'+periodName(k)+' mot året før · '+link(r.url,'Rapport')+'</small></div><div class="invFacts">'+head+'</div><div class="invQuick"><a href="#targets">Ledelsens mål ›</a><a href="#scenarios">'+(plan?periodName(plan[0])+' · EBIT basis '+fmt(plan[1].cases[1].ebit)+' mill. €':'Scenarioer')+' ›</a><a href="#capacity">'+(d?.amount===0?'Utbyttetest · 0 € etter avdrag':'Utbyttetest')+' ›</a></div>'
+ $('todayBrief').innerHTML='<div class="invHead"><h2>KOA på 30 sekunder</h2><small>'+periodName(k)+' mot året før · '+link(r.url,'Rapport')+'</small></div><div class="invFacts">'+head+'</div><div class="invQuick"><a href="#targets">Ledelsens mål ›</a><a href="#scenarios">'+(plan?periodName(plan[0])+' · EBIT basis '+fmt(plan[1].cases[1].ebit)+' mill. €':'Scenarioer')+' ›</a><a href="'+(plan?.[1].flow?'#cashPath':'#capacity')+'">'+(plan?.[1].flow?(plan[1].flow.tax!=null?'Kontantstrøm og utbytte':'Kontantstrøm'):'Utbyttetest')+' ›</a></div>'
 }
 
 function workingCapital(f){
@@ -1072,6 +1185,7 @@ function comparison(data){
 function render(data){
  workingCapital(data.financials.reports)
  investorDetail(data.financials)
+ flowCard(data)
 comparison(data)
 marketFeed(data.sources)
 marketQuote=data.sources['Euronext MiFID II']
