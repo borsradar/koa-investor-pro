@@ -786,3 +786,13 @@ if market.get('quote',{} ) and market['quote'].get('notice'):
     out['autoEurope']=benchmarks(old.get('autoEurope',{}),datetime.datetime.now(UTC))
 
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
+def cboe_links():
+    url='https://www.cboe.com/markets/eu/equities/transparency-data/'
+    with urllib.request.urlopen(url,timeout=12) as r:
+        page=r.read(6000000).decode('utf8','replace')
+    print('Cboe data links',len(page),[u for u in re.findall(r'<script[^>]*src="([^"]+)',page) if 'transparen' in u or 'europe' in u][-6:])
+    for term in ('eqt_posttrade','eqt_pretrade','delayed_data','transparency_data','CEUX','postTrade'):
+        i=page.find(term)
+        if i>=0: print('Cboe feed',page[i-60:i+120])
+try: cboe_links()
+except Exception as e: print('Cboe feed',str(e)[:90])
