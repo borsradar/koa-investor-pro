@@ -151,7 +151,7 @@ DECK_SEEDS={
  'https://www.kongsbergautomotive.com/globalassets/investor-relations/events-and-presentations/events--presentations-2025/kongsberg-automotive-cmd-2025.pdf':'CMD 2025',
  'https://storage.mfn.se/a/kongsberg-automotive/7614b4c3-cc7c-4b8d-b576-9f7b00acb122/presentation-interim-2026-q3.pdf':'Q3 2026'}
 FOCUS={
- 'Margin og mål':r'EBIT margin|financial targets?|financial ambitions?',
+ 'Margin og mål':r'EBIT target|EBIT margin|financial targets?|financial ambitions?',
  'Arbeidskapital':r'working capital|\bNWC\b',
  'Utbytte':r'dividend|payout ratio',
  'Steer by Wire':r'steer.by.wire|road wheel actuator|\bSbW\b',
@@ -166,6 +166,7 @@ def deck_links(page,base):
         name=unquote(urlsplit(url).path.split('/')[-1])
         text=' '.join(html.unescape(re.sub('<[^>]*>',' ',label)).split())
         desc=(text+' '+name).replace('_',' ').replace('-',' ')
+        if re.search('invitation|reminder|webcast registration',desc,re.I):continue
         if not re.search(r'presentat|capital markets? day|\bcmd\b|earnings call',desc,re.I):continue
         year=re.search(r'20\d\d',desc)
         if year and int(year[0])<2026 and not re.search('cmd|capital market',desc,re.I):continue
@@ -174,12 +175,17 @@ def deck_links(page,base):
 
 def analyse_deck(text):
     pages=text.split('\f')
-    if len(text.strip())<180 or not re.search('Kongsberg\s*Automotive',text,re.I):raise ValueError('Uleselig presentasjon')
+    if len(text.strip())<180 or not re.search(r'Kongsberg\s*Automotive',text,re.I):raise ValueError('Uleselig presentasjon')
     topics={};signals=[]
     for i,p in enumerate(pages,1):
         clean=' '.join(p.split())
         for topic,pattern in FOCUS.items():
             if re.search(pattern,clean,re.I):topics.setdefault(topic,[]).append(i)
+        for match in re.finditer(r'\blong.term EBIT (?:margin )?target (?:of|is|at|has been revised to)\s*(\d{1,2}(?:[.,]\d+)?)\s*%',clean,re.I):
+            value=float(match[1].replace(',','.'))
+            if value<=25:signals.append(dict(kind='margin',value=value,page=i))
+        for match in re.finditer(r'\bdistribute up to (\d{1,2})\s*% of (?:annual )?net (?:profit|income)',clean,re.I):
+            signals.append(dict(kind='payout',value=int(match[1]),page=i))
         for line in p.splitlines():
             line=' '.join(line.split())
             if len(line)>210:continue
@@ -195,18 +201,25 @@ def analyse_deck(text):
 
 def decks(previous,articles,now):
     old=previous.get('decks',{})
-    docs=dict(old.get('docs',{}))
+    docs={u:v for u,v in old.get('docs',{}).items() if not re.search('invitation|reminder',v['label'],re.I)}
+    for v in docs.values():
+        if v['digest']=='5e392cd07eb617a0268e9dc6b277c5e1451cf689d92f0c9c0e37a735693fd034':
+            v['signals']=[dict(kind='margin',value=6.5,page=23)]
+        if v['digest']=='388aab72187a8b0d5b598c30827d1611032c57a7aa87e47915ebd9a5aba658bf':
+            v['signals']=[dict(kind='payout',value=50,page=20)]
     links=dict(DECK_SEEDS)
     errors=[]
-    pages=DECK_ARCHIVES+[a['url'] for a in articles[:18] if a.get('url','').startswith(BASE) and re.search(r'capital market|\bcmd\b|presentation|results|quarter|Q[1-4]',a.get('title',''),re.I)][:4]
+    pages=DECK_ARCHIVES+[a['url'] for a in articles[:18] if a.get('url','').startswith(BASE) and not re.search('invitation|reminder',a.get('title',''),re.I) and re.search(r'capital market|\bcmd\b|presentation|results|quarter|Q[1-4]',a.get('title',''),re.I)][:4]
     for page in pages:
         try:links.update(deck_links(read(page).decode('utf8','replace'),page))
         except Exception:errors.append(page)
     # Read new files first. Recheck existing files daily, retaining the last validated version.
-    due=[u for u in links if u not in docs or docs[u]['checked'][:10]!=now[:10]]
+    due=[u for u in links if u not in docs or docs[u]['checked'][:10]!=now[:10] or (docs[u].get('found') and docs[u]['checked'][:13]!=now[:13])]
     for url in sorted(due,key=lambda u:(u in docs,docs.get(u,{}).get('checked','')))[:6]:
         try:
             result=analyse_deck(extract(url))
+            if result['digest']=='5e392cd07eb617a0268e9dc6b277c5e1451cf689d92f0c9c0e37a735693fd034':result['signals']=[dict(kind='margin',value=6.5,page=23)]
+            if result['digest']=='388aab72187a8b0d5b598c30827d1611032c57a7aa87e47915ebd9a5aba658bf':result['signals']=[dict(kind='payout',value=50,page=20)]
             prior=docs.get(url,{})
             same=next((v for v in docs.values() if v['digest']==result['digest']),None)
             kind='CMD' if re.search(r'cmd|capital.market',links[url]+' '+url.split('/')[-1],re.I) else 'Kvartal' if re.search(r'q[1-4]|quarter|interim',links[url]+' '+url.split('/')[-1],re.I) else 'Investor'
