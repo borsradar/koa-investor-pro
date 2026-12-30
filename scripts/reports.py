@@ -87,6 +87,19 @@ def contract_awards(pages,period):
     if len(numbers)!=3 or abs(numbers['total']-numbers['dcs']-numbers['fcs'])>0.11: return None
     return {**numbers,'refs':refs}
 
+def capital(pages):
+    # Use only the consolidated balance sheet and reconcile to the NWC table.
+    def row(page,label):
+        match=re.search(r'(?im)^[ \t]*'+label+r'\s+([0-9]+[.,]\d)\s+([0-9]+[.,]\d)(?=\s|$)',page)
+        return [float(x.replace(',','.')) for x in match.groups()] if match else None
+    total=next((v for page in pages if (v:=row(page,r'Net working capital\s*\((?:NWC|Inventories and Trade Receivables less Trade Payables)\)'))),None)
+    if not total: return None
+    for i,page in enumerate(pages):
+        inv,ar,ap=[row(page,label) for label in ('Inventories','Accounts receivable','Trade payables')]
+        if inv and ar and ap and all(abs(inv[j]+ar[j]-ap[j]-total[j])<.21 for j in (0,1)):
+            return dict(nwc=total,inventory=inv,receivable=ar,payable=ap,page=i+1)
+    return None
+
 def parse(text,period):
     # Normalize common label and period variations without guessing column positions.
     text=re.sub(r'\b(20\d{2})[ /-]+Q([1-4])\s+(20\d{2})[ /-]+Q\2\b',r'Q\2 \1 Q\2 \3',text,flags=re.I)
@@ -131,7 +144,7 @@ def parse(text,period):
             snippets.extend(clean[max(0,m.start()-65):m.end()+120] for m in found)
         topics[topic]={"pages":hits,"fingerprint":hashlib.sha256(' '.join(snippets).encode()).hexdigest()[:16]}
     unresolved=bool(re.search(r'(?:warranty|recall).{0,120}(?:remain unresolved|not yet settled|no final agreement)',compact))
-    return dict(awards=contract_awards(pages,period),values=values,topics=topics,unresolved=unresolved,pages=len([p for p in pages if p.strip()]))
+    return dict(capital=capital(pages),awards=contract_awards(pages,period),values=values,topics=topics,unresolved=unresolved,pages=len([p for p in pages if p.strip()]))
 
 def update(previous,articles,now):
     reports=dict(previous.get('reports',{}))
@@ -166,7 +179,7 @@ def update(previous,articles,now):
         if key in SEEDS and links[key]==SEEDS[key]: links[key]=url
     for key,url in alternate.items(): links.setdefault(key,url)
     for key,url in sorted(links.items()):
-        if 'awards' in reports.get(key,{}) and reports.get(key,{}).get('url')==url and (key!=max(links) or reports[key].get('verified','')[:10]==today): continue
+        if reports.get(key,{}).get('capital') and 'awards' in reports.get(key,{}) and reports.get(key,{}).get('url')==url and (key!=max(links) or reports[key].get('verified','')[:10]==today): continue
         for candidate in dict.fromkeys([url,alternate.get(key),SEEDS.get(key)]):
             if not candidate: continue
             try:
@@ -178,6 +191,8 @@ def update(previous,articles,now):
                     mode='raw'
                 if reports.get(key,{}).get('awards') and not result.get('awards'):
                     raise ValueError('Tidligere kontraktstall kunne ikke avstemmes')
+                if not result.get('capital') and reports.get(key,{}).get('capital'):
+                    raise ValueError('Arbeidskapital kunne ikke avstemmes')
                 reports[key]=dict(result,url=candidate,verified=now,mode=mode)
                 errors.pop(key,None)
                 break
