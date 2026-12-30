@@ -258,7 +258,25 @@ if(typeof sourceHealth==='function'){
   check($('cashPath').textContent.includes('142,8') && $('flowSwitch').children.length===3)
   $('flowSwitch').children[2].click()
   check($('flowNumbers').textContent.includes('0,124'))
-  $('cashPath').querySelector('details').open=true
+  $('cashOptions').open=true
+  const bank=cashRoom(base,101.8,{limit:3.75,reserve:0,countLine:true})
+  check(bank.floor===32.5 && bank.limit===2.625 && Math.abs(bank.room-65.5)<.01)
+  check(bank.dividend.toFixed(3)==='0.108' && Math.abs(bank.afterLiquidity-131.073)<.01)
+  check(!cashRoom(base,NaN,loanState))
+  $('loanOptions').open=true
+  $('countLine').click()
+  check($('loanSummary').textContent.includes('0,376'))
+  $('cashReserve').value='60'
+  $('cashReserve').dispatchEvent(new Event('input'))
+  check($('loanSummary').textContent.includes('0,063'))
+  $('cashReserve').value='0'
+  $('cashReserve').dispatchEvent(new Event('input'))
+  $('countLine').click()
+  $('bankStep').value='3'
+  $('bankStep').dispatchEvent(new Event('change'))
+  check($('loanMath').textContent.includes('2,100'))
+  $('bankStep').value='3.75'
+  $('bankStep').dispatchEvent(new Event('change'))
   $('payRange').value='0'
   $('payRange').dispatchEvent(new Event('input'))
   check($('flowNumbers').textContent.includes('0,000'))
