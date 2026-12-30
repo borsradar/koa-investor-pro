@@ -276,11 +276,19 @@ td,th,.entry,details{border-color:var(--rule)}
  #ticker .move{font-size:13px}
  #daily button,#daily a{padding:10px 4px;font-size:12px}
 }
+#wcTop{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:white;border-radius:20px;padding:18px 22px;font-size:14px;color:#45546a;font-weight:500;text-decoration:none;margin:14px 0}
+#wcTop strong{display:block;color:#161f32;font-size:26px;letter-spacing:-.8px}
+#wcTop>span:last-child{color:#075eb6}
+.wcBars{display:flex;align-items:end;gap:10px;font-size:11px}
+.wcBars i{display:block;background:#bcd8fc;border-radius:4px 4px 0 0;width:26px}
+.wcBars span:last-child i{background:#0866d5}
+#wc .split{padding:8px 0;border-bottom:1px solid #edf0f6}
+@media(max-width:620px){#wcTop{padding:14px;font-size:13px;gap:10px}.wcBars{gap:5px}.wcBars i{width:18px}#wcTop>span:last-child br{display:none}#wcTop>span:last-child br:after{content:" "}}
 </style><main><div id="rail"><a href="#home" id="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="brandGradient" x2=".8" y2="1"><stop stop-color="#4bc0ff"/><stop offset=".55" stop-color="#0670ff"/><stop offset="1" stop-color="#2339c8"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#brandGradient)"/><g stroke="white" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M10 27a13 13 0 1 1 20 0" opacity=".6"/><path d="M14 24a8 8 0 1 1 12 0"/><path d="M20 20 31 9"/></g><circle cx="20" cy="20" r="3" fill="white"/></svg>Børsradar</a><button id="more" aria-expanded="false" aria-controls="sections"><span id="moreLabel">Meny</span><svg viewBox="0 0 24 24"><path d="M5 8h14M5 16h14"/></svg></button><nav id="sections" aria-label="Hovedmeny"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><a href="#industry"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Marked</a><a href="#stock"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17l6-6 4 3 7-8M15 6h6v6"/></svg>Aksjen</a><a href="#value"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/></svg>Verdsettelse</a><a href="#data"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12l3 3 5-6"/></svg>Kilder</a></nav></div><div id="dock" role="navigation" aria-label="Snarveier"><a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Oversikt</a><a href="#news"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8M8 12h5M8 16h8"/></svg>Nyheter</a><a href="#business"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 14l2 2 5-5"/></svg>Kontrakter</a><a href="#results"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16V9M12 16V3M18 16v-5"/></svg>Regnskap</a><button id="allPages" aria-expanded="false" aria-controls="sections"><svg viewBox="0 0 24 24"><path d="M4 12h.1m7.9 0h.1m7.9 0h.1" stroke-width="3.5"/></svg>Mer</button></div>
 <div id="titlebar"><div><small id="dayline">KOA · Oslo Børs</small><h1>Kongsberg Automotive</h1></div><a id="ticker" href="#kurs">Henter kurs …</a></div>
 <header id="mast"><a href="#kilder" id="stamp">Kontrollerer kilder …</a></header><div class="page" id="home"><section id="desk" aria-label="Aksjonæroversikt">
 <div id="daily"></div><div id="briefGrid"><div id="glance" role="group" aria-label="Prioriterte saker"></div><div id="dueNow"></div><a id="peerLink" href="#relative">KOA mot bilbransjen · Se graf ›</a></div><div id="financial"><div id="deck"><div id="readMetric" aria-live="polite">Henter kvartalstall …</div><div id="quarterPlot"><div id="drawing" role="img"></div><div id="points" role="group" aria-label="Velg kvartal"></div></div></div><div id="periodLabel"></div><div id="deskStats" role="group" aria-label="Velg nøkkeltall for grafen"></div></div>
-<div id="work"><div id="stream" tabindex="-1"><div class="streamtop"><h2 id="deskHeading">Siste nytt</h2><div class="filters" id="deskRanges"><button data-h="0" disabled>Siden sist</button><button data-h="24">24 t</button><button data-h="168" aria-pressed="true">7 dager</button><button data-h="720">30 dager</button></div></div>
+<a id="wcTop" href="#wc">Henter arbeidskapital …</a><div id="work"><div id="stream" tabindex="-1"><div class="streamtop"><h2 id="deskHeading">Siste nytt</h2><div class="filters" id="deskRanges"><button data-h="0" disabled>Siden sist</button><button data-h="24">24 t</button><button data-h="168" aria-pressed="true">7 dager</button><button data-h="720">30 dager</button></div></div>
 <div id="channels"></div><div id="feedStream"></div><div id="watch"></div></div><div><div id="focus"></div><div id="agendaMini"></div></div></div></section></div><div hidden class="page" id="news"><section id="hendelser"><div class="row"><div><small>AKSJONÆROVERSIKT</small><h2>Dette bør du få med deg</h2></div><div id="ranges"><button>24 timer</button><button class="active">7 dager</button><button>30 dager</button></div></div><div id="eventsummary"></div><div id="eventitems" aria-live="polite"></div><small id="eventstatus"></small><small>Automatisk utvalg fra selskapet, shortregisteret og nyhetskilder. Meldinger uten klokkeslett regnes fra midnatt norsk tid. Shortendringer dateres når de oppdages.</small></section><div class="pair"><section id="radar"><h2>Investorens radar</h2><p>Vurderinger per 16.12.2026. Åpne temaene for kontrollpunkter og relaterte treff.</p><div id="topics"></div></section>
 <section id="meldinger"><h2>Børsmeldinger og nyheter</h2><p><a href="https://live.euronext.com/en/product/equities/NO0003033102-XOSL/company-information">Alle meldinger hos Euronext ↗</a></p>
 <div id="tabs"><button class="active">Selskap</button> <button>Nyheter</button> <button>Bransje</button></div><input id="search" type="search" placeholder="Søk i overskrifter" aria-label="Søk i overskrifter"><small id="feednote"></small><div id="feed">Henter …</div></section></div>
@@ -297,7 +305,7 @@ td,th,.entry,details{border-color:var(--rule)}
 <tr><td>Kjølevæskeslanger</td><td>Autonomt kjøretøy</td><td>Ny</td><td>24</td></tr>
 <tr><td>ABC-koblinger</td><td>Mellomtung lastebil</td><td>Ny</td><td>20</td></tr>
 <tr><td>Girvelger</td><td>Personbil</td><td>Forlengelse</td><td>15</td></tr></table></div>
-<p>Av disse er 44 mill. euro nye avtaler og 49 mill. forlengelser. Fordelingen for de resterende 49 mill. fremgår ikke av utvalget. Avtalen på 24 mill. gjelder kjølesystemet i et autonomt kjøretøy, og gir ingen bekreftelse på en styringskontrakt.</p><a href="https://storage.mfn.se/a1265111-e50a-41fe-92e1-3d7f1dd24f41/koa-q3-2026-ec-presentation.pdf#page=9">KOAs presentasjon, side 9 ↗</a></details></section></div><div hidden class="page" id="results"><div class="grid"><article id="salesbox">Inntekter · Q3 26<div class="big">185,2 <small>MEUR</small></div><strong>+13,7 %</strong> <small>mot Q3 25</small></article><article id="ebitbox">EBIT · Q3 26<div class="big">9,0 <small>MEUR</small></div><strong>4,8 %</strong> <small>rapportert margin</small></article><article>Offentlig short<div class="big" id="pct">—</div><a href="#short">Se posisjoner ↓</a></article><article>EUR / NOK<div class="big" id="eur">—</div><small id="fx">ECB</small></article></div>
+<p>Av disse er 44 mill. euro nye avtaler og 49 mill. forlengelser. Fordelingen for de resterende 49 mill. fremgår ikke av utvalget. Avtalen på 24 mill. gjelder kjølesystemet i et autonomt kjøretøy, og gir ingen bekreftelse på en styringskontrakt.</p><a href="https://storage.mfn.se/a1265111-e50a-41fe-92e1-3d7f1dd24f41/koa-q3-2026-ec-presentation.pdf#page=9">KOAs presentasjon, side 9 ↗</a></details></section></div><div hidden class="page" id="results"><section id="wc"></section><div class="grid"><article id="salesbox">Inntekter · Q3 26<div class="big">185,2 <small>MEUR</small></div><strong>+13,7 %</strong> <small>mot Q3 25</small></article><article id="ebitbox">EBIT · Q3 26<div class="big">9,0 <small>MEUR</small></div><strong>4,8 %</strong> <small>rapportert margin</small></article><article>Offentlig short<div class="big" id="pct">—</div><a href="#short">Se posisjoner ↓</a></article><article>EUR / NOK<div class="big" id="eur">—</div><small id="fx">ECB</small></article></div>
 <div hidden id="awardtop"></div><div class="hero"><section><div class="row"><h2>Kvartalsutvikling</h2><div id="metrics"><button class="active">EBIT</button><button>Margin</button><button>ROCE</button></div></div><div id="plot"></div><small id="legend"></small></section><section id="brief"><div class="row"><h2>Investorbrief</h2><small>Redaksjonell vurdering · 16.12.2026</small></div>
 <b>Bedre drift, men svakere kontantstrøm i tredje kvartal</b>
 <p>EBIT økte med 4,1 mill. euro fra året før. Netto kontantstrøm falt samtidig fra 6,6 til 2,2 mill. euro. Se særlig etter kontantutbetalinger knyttet til garantier og kostnadene ved omstillingen i Frankrike i neste rapport.</p>
@@ -702,18 +710,76 @@ function listing(i){
  return i>=6?'https://www.borsaitaliana.it/borsa/azioni/scheda/'+basketIDs[i]+'-MTAA.html':'https://live.euronext.com/en/product/equities/'+basketIDs[i]+(i?'-XPAR':'-XOSL')
 }
 let spanChoice='Dag'
-function relativeSeries(rows){
+const deIds=['DE0005439004','DE000SHA0100','DE000DTR0CK8','DE0005190003','DE0007100000','DE0007664039']
+const deNames=['Continental','Schaeffler','Daimler Truck','BMW','Mercedes-Benz','Volkswagen Vz']
+function marketRows(b){
+ const all=basketIDs.concat(deIds),rows=[]
+ const valid=x=>Number.isFinite(x)&&x>0
+ for(const key of [...new Set([...Object.keys(b.rows||{}),...Object.keys(b.extra||{})])].sort()){
+  if(!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(key))continue
+  const full=b.rows?.[key],partial=b.extra?.[key],alt=b.alt?.[key]||{}
+  if(full&&(!Array.isArray(full)||full.length!==basketIDs.length||!full.every(valid)))continue
+  const used=[]
+  const values=all.map((id,i)=>{
+   const x=full?.[i]??partial?.[id]
+   if(valid(x))return x
+   if(i&&valid(alt[id])){used.push(i);return alt[id]}
+   return null
+  })
+  if(values[0]&&sector.filter(i=>values[i]).length>=8&&suppliers.filter(i=>values[i]).length>=3)rows.push([key,values,used])
+ }
+ return rows
+}
+function commonSample(input){
+ const first=input[0],last=input.at(-1)
+ if(!last)return null
+ const available=i=>first[1][i]&&last[1][i]
+ const members=sector.concat([12,13,14,15,16,17]).filter(available)
+ const parts=suppliers.concat([12,13]).filter(available)
+ if(parts.length<3||members.length<8)return null
+ const rows=input.filter(r=>members.every(i=>r[1][i]))
+ return {rows,members,parts,alt:rows.some(r=>r[2].some(i=>members.includes(i)))}
+}
+function relativeSeries(rows,parts=suppliers,members=sector){
  const base=rows[0][1]
  return rows.map(([date,p])=>{
-  const ret=p.map((v,i)=>100*(v/base[i]-1))
+  const ret=p.map((v,i)=>v&&base[i]?100*(v/base[i]-1):null)
   const mean=members=>members.reduce((a,i)=>a+ret[i],0)/members.length
-  return {date,ret,lines:[ret[0],mean(suppliers),mean(sector)]}
+  return {date,ret,lines:[ret[0],mean(parts),mean(members)]}
  })
 }
+function workingCapital(f){
+ const all=Object.keys(f).sort(),key=all.at(-1),rows=all.filter(k=>f[k].capital).slice(-8)
+ const box=$('wc'),summary=$('wcTop')
+ if(!rows.length){summary.textContent=box.textContent='Arbeidskapital · Venter på avstemte rapporttall';return}
+ const last=rows.at(-1),c=f[last].capital
+ const prev=rows.at(-2),prior=f[prev]?.capital
+ const ordinal=k=>4*Number(k.slice(0,4))+Number(k.at(-1))
+ const adjacent=prev&&ordinal(last)-ordinal(prev)===1
+ const sign=v=>(v>.049?'+':'')+fmt(v,1)
+ const unit=' mill. €'
+ const ratio=k=>25*f[k].capital.nwc[0]/f[k].values.revenue[0]
+ const change=adjacent?c.nwc[0]-prior.nwc[0]:null
+ const yearEnd=f[(Number(last.slice(0,4))-1)+'Q4']?.capital
+ const stale=key!==last?' · '+periodName(key)+' mangler avstemming':''
+ const trend=adjacent?sign(change)+unit+' fra '+periodName(prev):'Ingen sammenlignbar forrige periode'
+ const title='Netto arbeidskapital · '+periodName(last)+stale
+ const max=Math.max(1,...rows.map(k=>f[k].capital.nwc[0]))
+ summary.innerHTML='<span>'+title+'<strong>'+fmt(c.nwc[0])+unit+'</strong>'+trend+'</span><span class="wcBars">'+rows.slice(-4).map(k=>'<span><i style="height:'+Math.max(2,48*f[k].capital.nwc[0]/max)+'px"></i>'+k.slice(4)+'</span>').join('')+'</span><span>'+fmt(ratio(last))+' % av årstakt <br>Se hva som binder kapital ›</span>'
+ const drivers=[['Varelager','inventory',1],['Kundefordringer','receivable',1],['Leverandørgjeld','payable',-1]]
+ box.innerHTML='<h2>'+title+'</h2><p><b>'+fmt(c.nwc[0])+unit+'</b> · '+trend+' · '+sign(c.nwc[0]-c.nwc[1])+unit+' fra samme kvartal i fjor.</p>'+
+ (adjacent?'<h3>Endring i kapitalbinding fra '+periodName(prev)+'</h3>'+drivers.map(([label,id,factor])=>'<div class="split">'+label+'<b>'+sign(factor*(c[id][0]-prior[id][0]))+unit+'</b></div>').join(''):'')+
+ '<p>'+(yearEnd?'Siden årsskiftet er endringen '+sign(c.nwc[0]-yearEnd.nwc[0])+unit+'. ':'')+'Økt leverandørgjeld reduserer kapitalbindingen. Balanseendringen kan avvike fra virkningen på kontantstrømmen.</p>'+
+ '<div class="scroll"><table><thead><tr><th>Mill. €</th><th>Lager</th><th>Kunder</th><th>Leverandører</th><th>Netto</th><th>Andel</th></tr></thead><tbody>'+rows.reverse().map(k=>{
+ const v=f[k].capital
+ return '<tr><td>'+link(f[k].url+'#page='+v.page,periodName(k))+'</td>'+[v.inventory,v.receivable,v.payable].map(a=>'<td>'+fmt(a[0])+'</td>').join('')+'<td><b>'+fmt(v.nwc[0])+'</b></td><td>'+fmt(ratio(k))+' %</td></tr>'
+ }).join('')+'</tbody></table></div><p>Varelager + kundefordringer − leverandørgjeld. Andelen er beregnet mot kvartalets omsetning × 4 for alle perioder. Avrunding og andre perioder i rapportene kan gi avvik.</p>'
+}
+
 function comparison(data){
  const b=data.autoEurope,root=$('relative')
  const valid=b?.ids?.join()===basketIDs.join()&&data.sources['Euronext MiFID II']?.quote?.notice
- const rows=Object.entries(valid?b.rows||{}:{}).filter(([d,p])=>/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(d)&&Array.isArray(p)&&p.length===basketIDs.length&&p.every(x=>Number.isFinite(x)&&x>0)).sort(([a],[b])=>a.localeCompare(b))
+ const rows=valid?marketRows(b):[]
  if(rows.length<2){$('peerLink').textContent='KOA mot bilbransjen · Venter på felles kurser ›';root.textContent='Venter på to felles kurstidspunkter fra Oslo, Paris og Milano.';return}
  const last=rows.at(-1)[0],day=last.slice(0,10)
  const short=d=>d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4)+' kl. '+d.slice(11)
@@ -724,18 +790,30 @@ function comparison(data){
   const start=daily.findLastIndex(r=>r[0].slice(0,10)<=cutoff)
   if(start>=0)periods[label]=daily.slice(start)
  }
+ const broad=rows.filter(r=>r[1].slice(12).filter(Boolean).length>=4)
+ if(broad.length>=2){
+  const recent=broad.filter(r=>r[0].slice(0,10)===broad.at(-1)[0].slice(0,10))
+  const ext=recent.length>1?recent:broad.slice(-2)
+  const both=commonSample(ext)
+  if(both&&both.members.filter(i=>i>=12).length>=4)periods.Utvidet=ext
+ }
  periods.Alt=daily.length>6?daily:rows
  if(!(periods[spanChoice]?.length>1))spanChoice='Alt'
- const seq=relativeSeries(periods[spanChoice]),end=seq.at(-1)
- const palette=['#0068d9','#7444b9','#08796d'],labels=['KOA','Bildeler · 5','Bransje · 11']
+ const sample=commonSample(periods[spanChoice])
+ if(!sample){root.textContent=$('peerLink').textContent='For få sammenlignbare aksjer i perioden';return}
+ const {members,parts}=sample
+ const origin=(sample.alt?'Euronext + Cboe Europe':'Euronext')+' · Minst 15 min forsinket'
+ const seq=relativeSeries(sample.rows,parts,members),end=seq.at(-1)
+ const palette=['#0068d9','#7444b9','#08796d'],labels=['KOA','Bildeler · '+parts.length,'Bransje · '+members.length]
  const delta=n=>(n>0?'+':'')+fmt(n,2)
  const limit=Math.max(.1,...seq.flatMap(r=>r.lines.map(Math.abs)))*1.1
  const x=i=>3+94*i/(seq.length-1),y=v=>50-44*v/limit
  const graph=palette.map((c,j)=>'<polyline fill="none" stroke="'+c+'" stroke-width="'+(j?2:3)+'" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="'+seq.map((r,i)=>x(i)+','+y(r.lines[j])).join(' ')+'"/>').reverse().join('')
  const gap=end.lines[0]-end.lines[1]
- const behind=sector.filter(i=>end.ret[0]-end.ret[i]>1e-8).length
- const group=(name,indices)=>'<h4>'+name+'</h4>'+indices.slice().sort((a,b)=>end.ret[b]-end.ret[a]).map(i=>'<div class="split"><a target="_blank" rel="noopener noreferrer" href="'+listing(i)+'">'+basketNames[i]+' ↗</a><b>'+delta(end.ret[i])+' %</b></div>').join('')
+ const behind=members.filter(i=>end.ret[0]-end.ret[i]>1e-8).length
+ const group=(name,indices)=>'<h4>'+name+'</h4>'+indices.slice().sort((a,b)=>end.ret[b]-end.ret[a]).map(i=>'<div class="split"><a target="_blank" rel="noopener noreferrer" href="'+(i<12?listing(i):'https://live.deutsche-boerse.com/search?query='+deIds[i-12])+'">'+(basketNames[i]||deNames[i-12])+' ↗</a><b>'+delta(end.ret[i])+' %</b></div>').join('')
  const opened=root.querySelector('details')?.open??true
+ const endDate=end.date
  const lead=end.lines[0]-end.lines[2]
  const spread=Math.abs(lead)<.005?'KOA er på nivå med bransjeutvalget':'KOA er '+fmt(Math.abs(lead),2)+' prosentpoeng '+(lead>0?'foran':'bak')+' bransjeutvalget'
  const stamp=d=>d.slice(8,10)+'.'+d.slice(5,7)+'. '+d.slice(11)
@@ -743,20 +821,24 @@ function comparison(data){
  '<span class="peerGrid">'+labels.map((a,i)=>'<span style="color:'+palette[i]+'">'+a+'<b>'+delta(end.lines[i])+' %</b></span>').join('')+'</span>'+
  '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H100" stroke="#b7c4d7" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'+graph+'</svg>'+
  '<span class="spread">'+spread+'</span>'+
- '<span class="peerFoot">Siste felles målinger · '+stamp(seq[0].date)+' – '+stamp(last)+'</span>'+
- '<span class="peerFoot">Euronext · Forsinket'+(b.errors?.length?' · Mangler nyere felles kurser':'')+'</span>'
+ '<span class="peerFoot">Siste felles målinger · '+stamp(seq[0].date)+' – '+stamp(endDate)+'</span>'+
+ '<span class="peerFoot">'+origin+(members.length<11?' · Redusert utvalg':'')+'</span>'+
+ (periods.Utvidet&&spanChoice!=='Utvidet'?'<span class="peerFoot" style="color:#075eb6">Velg Utvidet i grafen · '+commonSample(periods.Utvidet).members.length+' aksjer inkl. Tyskland ›</span>':'')
 
- root.innerHTML='<div class="row"><b>KOA mot bilbransjen</b><div id="benchTabs">'+Object.keys(periods).filter(k=>periods[k].length>1).map(k=>'<button aria-pressed="'+(spanChoice===k)+'">'+k+'</button>').join('')+'</div></div><small>'+short(seq[0].date)+' – '+short(last)+' · Oslo-tid · Euronext</small>'+
+ root.innerHTML='<div class="row"><b>KOA mot bilbransjen</b><div id="benchTabs">'+Object.keys(periods).filter(k=>periods[k].length>1).map(k=>'<button aria-pressed="'+(spanChoice===k)+'">'+k+'</button>').join('')+'</div></div><small>'+short(seq[0].date)+' – '+short(endDate)+' · Oslo-tid · '+origin+'</small>'+
  '<div class="returns">'+labels.map((a,i)=>'<div style="color:'+palette[i]+'">'+a+'<b>'+delta(end.lines[i])+' %</b></div>').join('')+'</div>'+
  '<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Prosentvis kursendring fra samme starttidspunkt"><path d="M0 50H100" stroke="#9ba9bf" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'+graph+'</svg>'+
  '<p>KOA ligger <b>'+fmt(Math.abs(gap),2)+' prosentpoeng '+(gap>=0?'foran':'bak')+'</b> bildelindeksen og '+fmt(Math.abs(end.lines[0]-end.lines[2]),2)+' prosentpoeng '+(end.lines[0]>=end.lines[2]?'foran':'bak')+' bransjeutvalget.</p>'+
- (b.errors?.length?'<p class="warn">Ufullstendig oppdatering. Viser siste felles målinger.</p>':'')+
- '<details '+(opened?'open':'')+'><summary>KOA slo '+behind+' av '+sector.length+' aksjer · Se utvalget</summary>'+group('Bildeler',suppliers)+group('Dekk',tyres)+group('Kjøretøy',maker)+
- '<p>Børsradars egne likevektede kursindekser starter på 100. Grafen viser endringen i prosent. Bildeler gir hver av de fem komponentleverandørene 20 % vekt. Bransje omfatter alle elleve, med ca. 9,1 % hver. Utvalget er begrenset til Paris og Milano og dekker også andre kjøretøysegmenter enn KOAs. KOA inngår ikke i indeksene.</p><p>Dag starter ved forrige handelsdags siste felles måling når den finnes. Siste handel innen 30 minutter før hvert målepunkt. Punktene har lik avstand i grafen. Inntil fem målinger per dag frem til 16.25. Lengre perioder bruker siste felles måling per dag. Lokal valuta (NOK og EUR), uten justering for utbytte, valuta eller aksjesplitt. Manuell kurs påvirker ikke grafen.</p></details>'
+ (b.errors?.length?'<p class="warn">En kilde ga ikke komplett svar. Se tidspunkt og antall aksjer ovenfor.</p>':'')+
+ (periods.Utvidet?'<p>Velg <b>Utvidet</b> for siste felles periode med tyske aksjer. Tidspunktet kan avvike fra dagsgrafen.</p>':'<p>Utvidet sammenligning vises når minst fire tyske aksjer har kurser på to målepunkter.</p>')+
+ '<p><a href="https://live.euronext.com/en/product/indices/NLIX00007665-XAMS" target="_blank" rel="noopener">Euronext Europe Automobiles &amp; Parts GR ↗</a> · Ekstern indeks med reinvestert bruttoutbytte. <a href="https://www.cboe.com/markets/eu/equities/transparency-data/" target="_blank" rel="noopener">Cboe Europe ↗</a></p>'+
+ '<details '+(opened?'open':'')+'><summary>KOA slo '+behind+' av '+members.length+' aksjer · Se utvalget</summary>'+group('Bildeler',parts)+group('Dekk',tyres.filter(i=>members.includes(i)))+group('Kjøretøy',maker.concat([14,15,16,17]).filter(i=>members.includes(i)))+
+ '<p>Børsradars egne likevektede kursindekser starter på 100. Grafen viser endringen i prosent. Bildeler er en del av bransjeutvalget. Vi bruker de samme selskapene gjennom valgt periode og viser bare punkter med dekning for hele utvalget. Minst åtte aksjer, hvorav tre leverandører. Sammensetningen kan variere mellom perioder. Cboe Europe supplerer Paris og Milano med alternative handler og inntil seks tyske selskaper. Kursene kan variere mellom handelsplasser. KOA inngår ikke i indeksene.</p><p>Dag starter ved forrige handelsdags siste felles måling når den finnes. Siste handel innen 30 minutter før hvert målepunkt. Punktene har lik avstand i grafen. Målepunkter omtrent hvert kvarter frem til 16.25 når data finnes. Lengre perioder bruker siste felles måling per dag. Lokal valuta (NOK og EUR), uten justering for utbytte, valuta eller aksjesplitt. Manuell kurs påvirker ikke grafen.</p></details>'
  for(const btn of $('benchTabs').children)btn.onclick=()=>{spanChoice=btn.textContent;comparison(data)}
 }
 
 function render(data){
+ workingCapital(data.financials.reports)
 comparison(data)
 marketFeed(data.sources)
 marketQuote=data.sources['Euronext MiFID II']
@@ -1074,9 +1156,9 @@ function prepareMetrics(f,keys,k){
 function priceMove(b,q){
  if(!q?.quote?.notice||q.status!=='ok'||b?.ids?.join()!==basketIDs.join()||!Number.isFinite(Date.parse(q.quote.at))||!(q.quote.price>0))return ''
  const date=new Date(q.quote.at).toLocaleDateString('sv-SE',{timeZone:'Europe/Oslo'})
- const base=Object.keys(b.rows||{}).filter(k=>k.slice(0,10)<date&&k.endsWith(' 16:25')).sort().at(-1)
+ const base=[...Object.keys(b.rows||{}),...Object.keys(b.extra||{}).filter(k=>b.extra[k][basketIDs[0]])].filter(k=>k.slice(0,10)<date&&k.endsWith(' 16:25')).sort().at(-1)
  if(!base||!Number.isFinite(Date.parse(base.slice(0,10))))return ''
- const price=b.rows?.[base]?.[0]
+ const price=b.rows?.[base]?.[0]??b.extra?.[base]?.[basketIDs[0]]
  if(!Number.isFinite(price)||price<=0||Date.parse(date)-Date.parse(base.slice(0,10))>5*86400000)return ''
  const change=100*(q.quote.price/price-1)
  const flat=Math.abs(change)<.005
