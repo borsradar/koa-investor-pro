@@ -746,58 +746,73 @@ def basket_file(loc,span,asof):
                 local=t.astimezone(OSLO)
                 minute=local.hour*60+local.minute
                 if not 540<=minute<=985: continue
-                bucket=next(m for m in (599,719,839,959,985) if minute<=m)
-                end=local.replace(hour=bucket//60,minute=bucket%60,second=59,microsecond=0)
-                if end>asof.astimezone(OSLO)-datetime.timedelta(minutes=15) or bucket-minute>30: continue
-                key=end.strftime('%Y-%m-%d %H:%M')
-                items=ticks.setdefault(key,{})
-                if isin not in items or (t,pub)>=items[isin][:2]: items[isin]=(t,pub,float(price))
+                for bucket in MARKS:
+                    if not 0<=bucket-minute<=30:continue
+                    end=local.replace(hour=bucket//60,minute=bucket%60,second=59,microsecond=999999)
+                    if end>asof.astimezone(OSLO)-datetime.timedelta(minutes=15):continue
+                    key=end.strftime('%Y-%m-%d %H:%M')
+                    items=ticks.setdefault(key,{})
+                    if isin not in items or (t,pub)>=items[isin][:2]: items[isin]=(t,pub,float(price))
     if not ticks: raise ValueError('empty '+loc)
     return ticks
 
+MARKS=(*range(554,985,15),985)
+GERMAN=['DE0005439004','DE000SHA0100','DE000DTR0CK8','DE0005190003','DE0007100000','DE0007664039']
+def cboe(asof):
+    url='https://www-api.cboe.com/europe/equities/transparency_data/get_file_map?category=eqt&venue=CEUX&trade_type=posttrade'
+    try:
+        doc=urllib.request.urlopen(url,timeout=12).read(4000000).decode()
+        print('Cboe files',doc[:250])
+    finally:
+        js=urllib.request.urlopen('https://www.cboe.com/_next/static/chunks/09.rc49dzomsb.js',timeout=10).read().decode()
+        for term in ['BATE','CEUX','Post-Trade','posttrade','Equities','pretrade','trade_type:']:
+            i=js.find(term)
+            if i>=0: print('Cboe options',js[i-70:i+120])
+    return {}
+
 def benchmarks(previous,asof):
     local=asof.astimezone(OSLO)
-    rows=dict(previous.get('rows',{})) if previous.get('ids')==BASKET else {}
-    if previous.get('checked') and previous.get('ids')==BASKET:
+    if previous.get('ids')!=BASKET: previous={}
+    rows=dict(previous.get('rows',{}))
+    if previous.get('checked'):
         elapsed=(asof-datetime.datetime.fromisoformat(previous['checked'])).total_seconds()
-        if elapsed<3600 or (rows and (local.weekday()>=5 or local.hour<10 or max(rows)>=local.strftime('%Y-%m-%d 16:25'))): return previous
+        if elapsed<300 or (rows and (local.weekday()>=5 or (local.hour,local.minute)<(9,30) or max(rows)>=local.strftime('%Y-%m-%d 16:25'))): return previous
     errors=[]
-    spans=['CURRENT_TRADING_DAY']
-    if len(rows)<2: spans.append('PREVIOUS_TRADING_DAY')
-    for span in spans:
+    from concurrent.futures import ThreadPoolExecutor
+    extra=dict(previous.get('extra',{}))
+    alt=dict(previous.get('alt',{}))
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        jobs={loc:pool.submit(basket_file,loc,'CURRENT_TRADING_DAY',asof) for loc in ['OSL','PAR','MIL']}
         try:
-            oslo=basket_file('OSL',span,asof)
-            paris=basket_file('PAR',span,asof)
-            milan=basket_file('MIL',span,asof)
-            common=0
-            for key in oslo.keys() & paris.keys() & milan.keys():
-                items={**oslo[key],**paris[key],**milan[key]}
-                if all(i in items for i in BASKET):
-                    rows[key]=[items[i][2] for i in BASKET]
-                    common+=1
-            if not common: errors.append('no overlap '+str([len(oslo),len(paris),len(milan),sorted(set(BASKET[6:])-set().union(*milan.values()))]))
-        except Exception as e:
-            errors.append(str(e)[:95])
-            if getattr(e,'code',0) in (403,429): break
-    return dict(ids=BASKET,checked=asof.isoformat(),rows={k:rows[k] for k in sorted(rows)[-1400:]},errors=errors)
+            more=cboe(asof)
+            for key,items in more.items():
+                alt.setdefault(key,{}).update(items)
+        except Exception as e: errors.append('Cboe '+str(e)[:65])
+        merged={}
+        for loc,job in jobs.items():
+            try:
+                data=job.result()
+            except Exception as e:
+                errors.append(loc+' '+str(e)[:65])
+                if getattr(e,'code',0) in (403,429):continue
+                try: data=basket_file(loc,'SINCE_PREVIOUS_TRADING_DAY',asof)
+                except Exception:continue
+            for key,ticks in data.items():
+                merged.setdefault(key,{}).update({i:t[2] for i,t in ticks.items()})
+    for key,items in merged.items():
+        if key in rows: continue
+        extra.setdefault(key,{}).update(items)
+        if all(i in extra[key] for i in BASKET):
+            rows[key]=[extra[key][i] for i in BASKET]
+            del extra[key]
+    # Keep the last observation of each older trading day.
+    days={k[:10]:k for k in sorted(rows)}
+    keep=set(sorted(rows)[-1100:])|set(sorted(days.values())[-320:])
+    return dict(ids=BASKET,checked=asof.isoformat(),rows={k:rows[k] for k in sorted(keep)},
+        extra={k:extra[k] for k in sorted(extra)[-100:]},alt={k:alt[k] for k in sorted(alt)[-350:]},errors=errors)
 
 if market.get('quote',{} ) and market['quote'].get('notice'):
     out['benchmarks']=old.get('benchmarks',{})
     out['autoEurope']=benchmarks(old.get('autoEurope',{}),datetime.datetime.now(UTC))
 
 P.write_text(json.dumps(out,ensure_ascii=False,indent=2))
-def cboe_files():
-    page=urllib.request.urlopen('https://www.cboe.com/markets/eu/equities/transparency-data/',timeout=15).read(3000000).decode()
-    files=re.findall(r'<script[^>]*src="([^"]+)',page)
-    print('Cboe files',files[-6:])
-    for term in ['eqt_pretrade','BATE','transparency-data','delayed_data']:
-        print('Cboe labels',term,page.count(term),page[page.rfind(term)-55:page.rfind(term)+105])
-    for path in files[-6:]:
-        u=urllib.parse.urljoin('https://www.cboe.com/',path)
-        if urllib.parse.urlsplit(u).hostname not in ('www.cboe.com','cdn.cboe.com') or not u.endswith('.js'): continue
-        txt=urllib.request.urlopen(u,timeout=12).read(6000000).decode()
-        for term in ['eqt_pretrade','eqt_posttrade','delayed_data','transparency_data','transparency-data/','CEUX']:
-            i=txt.find(term)
-            if i>=0: print('Cboe listing',path[-40:],txt[i-100:i+140])
-try: cboe_files()
-except Exception as e: print('Cboe',str(e)[:90])
