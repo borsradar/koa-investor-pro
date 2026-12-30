@@ -263,6 +263,9 @@ if(typeof sourceHealth==='function'){
   check(bank.floor===32.5 && bank.limit===2.625 && Math.abs(bank.room-65.5)<.01)
   check(bank.dividend.toFixed(3)==='0.108' && Math.abs(bank.afterLiquidity-131.073)<.01)
   check(!cashRoom(base,NaN,loanState))
+  check($('loanSummary').textContent.includes('0,914'))
+  $('flowSwitch').children[1].click()
+  check($('loanSummary').textContent.includes('0,108'))
   $('loanOptions').open=true
   $('countLine').click()
   check($('loanSummary').textContent.includes('0,376'))
@@ -277,6 +280,7 @@ if(typeof sourceHealth==='function'){
   check($('loanMath').textContent.includes('2,100'))
   $('bankStep').value='3.75'
   $('bankStep').dispatchEvent(new Event('change'))
+  $('flowSwitch').children[2].click()
   $('payRange').value='0'
   $('payRange').dispatchEvent(new Event('input'))
   check($('flowNumbers').textContent.includes('0,000'))
@@ -304,5 +308,5 @@ with tempfile.TemporaryDirectory() as folder:
         dom = subprocess.check_output([chrome, '--headless', '--disable-gpu',
             '--disable-background-networking', '--user-data-dir='+folder+'/profile',
             f'--window-size={width},900', '--dump-dom', path.as_uri()], timeout=45, text=True)
-        assert __import__('re').search(r'<title>1{8,}</title>',dom), dom[:220]
+        assert __import__('re').search(r'<title>1{8,}</title>',dom), dom[:500]
         print(width, 'OK')
