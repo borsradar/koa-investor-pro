@@ -928,6 +928,22 @@ function investorDetail(fin){
  payoutPanel(fin.reports,keys)
  goalPanel(fin,keys)
 }
+function weekMarket(data,now){
+ const b=data.autoEurope
+ if(!data.sources['Euronext MiFID II']?.quote?.notice||b?.ids?.join()!==basketIDs.join())return null
+ const rows=marketRows(b)
+ const local=t=>new Date(t).toLocaleString('sv-SE',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})
+ const cutoff=local(now-7*86400000),until=local(now)
+ const points=rows.filter(([stamp])=>stamp>=cutoff&&stamp<=until)
+ if(points.length<2||points[0][0].slice(0,10)===points.at(-1)[0].slice(0,10))return null
+ const m=commonSample(points)
+ if(!m)return null
+ const [koa,,market]=relativeSeries(m.rows,m.parts,m.members).at(-1).lines
+ const lead=koa-market
+ const date=t=>t.slice(8,10)+'.'+t.slice(5,7)+'. kl. '+t.slice(11)
+ return {lead,koa,market,n:m.members.length,period:date(points[0][0])+' – '+date(points.at(-1)[0]),source:m.alt?'Euronext og Cboe Europe':'Euronext'}
+}
+
 function dailyBrief(data,now){
  const fin=data.financials,f=fin.reports,k=Object.keys(f).sort().at(-1),r=f[k]
  if(!r)return
@@ -948,13 +964,19 @@ function dailyBrief(data,now){
  const watch=c?'Kapitalbinding '+signed(c.nwc[0]-c.nwc[1])+' mill. €':'Sjekk balansen'
  const bad=Object.keys(fin.errors||{}).length||fin.decks?.errors?.length||sourceHealth(data.sources,data.attempt,now).issues.length
  const label=official.length?official.length+(official.length===1?' offisiell sak':' offisielle saker'):'Ingen offisielle treff'
+ const market=weekMarket(data,now)
+ const move=market?(Math.abs(market.lead)<.005?'På nivå med bransjen':fmt(Math.abs(market.lead),2)+' pp. '+(market.lead>0?'foran':'bak')+' bransjen'):''
+ const weekly=market?'<p><b>Kursutvikling · '+move+'</b><br>KOA '+signed(market.koa)+' % mot '+signed(market.market)+' % for '+market.n+' aksjer. Måleperiode '+market.period+'.</p><small>'+market.source+' · Minst 15 min forsinket · <a href="#relative">Se sammenligning ›</a></small>':'<p>For få sammenlignbare kursdager siste uke.</p>'
  const items=official.slice(0,4).map(g=>{
   const a=g.items.find(x=>['Børs','Selskap','Rapport','Presentasjon','Short'].includes(x.kind))
   const desc=describeStory({...g,items:[a]})
+  if(/completes new bank financing with DNB and Danske Bank/i.test(a.title)&&a.date.startsWith('2026-12-2')){
+   desc.why='Gjennomføringen reduserer usikkerheten rundt refinansiering. Forventet rentebesparelse og faktiske rentekostnader må følges hver for seg.'
+  }
   return '<article><small>'+esc(time(a.date))+' · '+esc(a.kind)+'</small><h3>'+link(a.url,desc.heading)+'</h3><p>'+esc(desc.why||'Økonomisk effekt er uavklart.')+'</p></article>'
  }).join('')
- $('caseWeek').innerHTML='<h2>Siste sju dager</h2><p>'+label+' · '+(direct.length-official.length)+' øvrige KOA-saker · '+(week.length-direct.length)+' bransjesaker. '+(bad?'Datagrunnlaget kan være ufullstendig. ':'')+'Nyheter har uavklart økonomisk effekt til den kan tallfestes.</p>'+items+'<a href="#news">Se nyheter og kilder ›</a>'
- const head=selected.map(x=>x.content).join('')+card('watch','Følg opp',watch,'#wc')+card('info','Uavklart effekt · 7 dager',label,'#caseWeek')
+ $('caseWeek').innerHTML='<h2>Siste sju dager</h2><p>'+label+' · '+(direct.length-official.length)+' øvrige KOA-saker · '+(week.length-direct.length)+' bransjesaker. '+(bad?'Datagrunnlaget kan være ufullstendig. ':'')+'Viser inntil fire prioriterte saker fra primærkilder.</p>'+weekly+items+'<a href="#hendelser">Se nyheter og kilder ›</a>'
+ const head=selected.map(x=>x.content).join('')+card('watch','Følg opp',watch,'#wc')+card('info','Siste uke · '+label,move||'Se meldinger og usikkerhet','#caseWeek')
  $('todayBrief').innerHTML='<div class="invHead"><h2>KOA på 30 sekunder</h2><small>'+periodName(k)+' mot året før · '+link(r.url,'Rapport')+'</small></div><div class="invFacts">'+head+'</div><div class="invQuick"><a href="#targets">Ledelsens mål ›</a><a href="#scenarios">'+(plan?periodName(plan[0])+' · EBIT basis '+fmt(plan[1].cases[1].ebit)+' mill. €':'Scenarioer')+' ›</a><a href="#capacity">'+(d?.amount===0?'Utbyttetest · 0 € etter avdrag':'Utbyttetest')+' ›</a></div>'
 }
 
