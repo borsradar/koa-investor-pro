@@ -802,7 +802,7 @@ def benchmarks(previous,asof):
     rows=dict(previous.get('rows',{}))
     if previous.get('checked'):
         elapsed=(asof-datetime.datetime.fromisoformat(previous['checked'])).total_seconds()
-        if elapsed<300 or (rows and (local.weekday()>=5 or (local.hour,local.minute)<(9,30) or max(rows)>=local.strftime('%Y-%m-%d 16:25'))): return previous
+        if elapsed<45 or (rows and (local.weekday()>=5 or (local.hour,local.minute)<(9,30) or max(rows)>=local.strftime('%Y-%m-%d 16:25'))): return previous
     errors=[]
     from concurrent.futures import ThreadPoolExecutor
     extra=dict(previous.get('extra',{}))
