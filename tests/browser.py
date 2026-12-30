@@ -192,6 +192,32 @@ if(typeof sourceHealth==='function'){
  $('dayNow').click()
  check(deskPeriod===24 && channel==='all')
 }
+{
+ const sample={'2026-12-22 15:59':Array(12).fill(10),'2026-12-22 16:25':Array(12).fill(11)}
+ const alt=Object.fromEntries(Object.keys(sample).map(d=>[d,Object.fromEntries(deIds.map(id=>[id,10]))]))
+ const wide=commonSample(marketRows({rows:sample,alt}))
+ check(wide.alt && wide.parts.length===7 && wide.members.length===17)
+ check(Math.abs(relativeSeries(wide.rows,wide.parts,wide.members)[1].lines[2]-110/17)<.00001)
+ const extra={'2026-12-23 10:14':Object.fromEntries(basketIDs.slice(0,10).map(id=>[id,12]))}
+ const reduced=commonSample(marketRows({rows:sample,extra}))
+ check(reduced.members.length===9 && !reduced.alt)
+ check(!marketRows({extra:{'2026-12-23 10:14':{[basketIDs[0]]:10}}}).length)
+ const reports=data.financials.reports
+ if(reports['2026Q3']?.capital){
+  workingCapital(Object.fromEntries(Object.entries(reports).filter(([k])=>k<='2026Q3')))
+  check($('wcTop').textContent.includes('153,8') && $('wc').textContent.includes('+6,7') && $('wc').textContent.includes('+28,7'))
+  workingCapital(reports)
+ }
+}
+{
+ const url='https://example.org/cmd.pdf'
+ const d={kind:'CMD',label:'Test CMD',topics:{},found:new Date().toISOString(),digest:'abc123',signals:[{kind:'margin',value:6.5,page:3}]}
+ const items=slides({...data.financials,decks:{docs:{[url]:d,[url+'?copy']:d}}})
+ check(items.length===1 && items[0].kind==='Presentasjon')
+ check($('slides').textContent.includes('6,5') && $('slides').innerHTML.includes('#page=3'))
+ check(slides({...data.financials,decks:{docs:{[url]:{...d,found:null}}}}).length===0)
+ slides(data.financials)
+}
 document.title=tests.map(Number).join('')
 """
 fixture = json.dumps(data).replace('<', r'\u003c')
