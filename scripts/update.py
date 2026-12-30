@@ -759,16 +759,42 @@ def basket_file(loc,span,asof):
 MARKS=(*range(554,985,15),985)
 GERMAN=['DE0005439004','DE000SHA0100','DE000DTR0CK8','DE0005190003','DE0007100000','DE0007664039']
 def cboe(asof):
-    url='https://www-api.cboe.com/europe/equities/transparency_data/get_file_map?category=eqt&venue=CEUX&trade_type=posttrade'
-    try:
-        doc=urllib.request.urlopen(url,timeout=12).read(4000000).decode()
-        print('Cboe files',doc[:250])
-    finally:
-        js=urllib.request.urlopen('https://www.cboe.com/_next/static/chunks/09.rc49dzomsb.js',timeout=10).read().decode()
-        for term in ['BATE','CEUX','Post-Trade','posttrade','Equities','pretrade','trade_type:']:
-            i=js.find(term)
-            if i>=0: print('Cboe options',js[i-70:i+120])
-    return {}
+    local=asof.astimezone(OSLO)-datetime.timedelta(minutes=15)
+    minute=local.hour*60+local.minute
+    mark=max((m for m in MARKS if m<minute),default=None)
+    if not mark or minute>1030:return {}
+    end=local.replace(hour=mark//60,minute=mark%60,second=59,microsecond=999999).astimezone(UTC)
+    start=end-datetime.timedelta(minutes=30)
+    url='https://www-api.cboe.com/europe/equities/transparency_data/get_file_map?category=equities&venue=dxe&trade_type=trade'
+    doc=json.loads(urllib.request.urlopen(url,timeout=12).read(4000000))
+    print('Cboe map',str(doc)[:290])
+    links={}
+    for u in re.findall(r'https://cdn\.cboe\.com/data/europe/equities/[a-zA-Z0-9_./-]+\.csv',str(doc)):
+        if 'pretrade' in u:continue
+        m=re.search(r'(\d{8}_\d{4})\.csv$',u)
+        if not m:continue
+        t=datetime.datetime.strptime(m[1],'%Y%m%d_%H%M').replace(tzinfo=UTC)
+        if start<=t<=end:links[t]=u
+    if not links:raise ValueError('ingen minuttfiler')
+    result={}
+    ids=set(BASKET[1:]+GERMAN)
+    for t in sorted(links,reverse=True)[:6]:
+        with urllib.request.urlopen(links[t],timeout=8) as response:
+            lines=response.read(8000000).decode('utf-8-sig').splitlines()
+        if t==max(links):print('Cboe format',len(lines),[len(r) for r in list(csv.reader(lines[:2]))],links[t].split('/')[-1])
+        for row in csv.reader(lines):
+            if len(row)<11 or row[1] not in ids or row[3:5]!=['EUR','MONE'] or row[6]!='CEUX': continue
+            if re.search('CANC|AMND|BENC|NPFT|TNCP|XFPH|RFPT',','.join(row[11:])):continue
+            try:
+                stamp=lambda x:datetime.datetime.fromisoformat(x).replace(tzinfo=UTC)
+                trade,pub=stamp(row[0]),stamp(row[8])
+                price=float(row[2])
+            except ValueError:continue
+            if not (start<=trade<=end and trade<=pub<=asof-datetime.timedelta(minutes=15) and 0<price<100000):continue
+            if row[1] not in result or trade>result[row[1]][0]:result[row[1]]=(trade,price)
+    if not result:raise ValueError('ingen avstemte handler')
+    print('Cboe tickers',sorted(result))
+    return {end.astimezone(OSLO).strftime('%Y-%m-%d %H:%M'):{k:v[1] for k,v in result.items()}}
 
 def benchmarks(previous,asof):
     local=asof.astimezone(OSLO)
