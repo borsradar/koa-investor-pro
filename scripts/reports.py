@@ -116,6 +116,34 @@ def cash_details(pages,q):
         if len(found)==3:return found
     return None
 
+def cash_projection(reports,plan,key,now):
+    from statistics import median
+    if key in reports or 'flow' in plan:return
+    ks=plan['base']
+    rs=[reports[k] for k in ks]
+    if len(rs)!=4 or not all(r.get('capital') and r.get('cashDetails') for r in rs):return
+    nwc=[r['capital']['nwc'][0] for r in rs]
+    prior=rs[-1]['capital']['nwc'][1]
+    if min(prior,*nwc)<=0:return
+    # Estimate non-EBIT operating effects excluding movements in the trade balance.
+    residual=median(rs[i]['values']['ocf'][0]+nwc[i]-nwc[i-1]-rs[i]['values']['ebit'][0] for i in range(1,4))
+    seasonal=nwc[-1]*(1-nwc[0]/prior)
+    spread=abs(seasonal) or 0.03*nwc[-1]
+    flow={'created':now,'opening':nwc[-1],'priorStart':prior,'priorEnd':nwc[0],
+          'residual':round(residual,3),'cases':[]}
+    if key.endswith('Q4'):
+        flow.update(ytdProfit=rs[-1]['values']['net'][2],ytdOperating=rs[-1]['values']['ocf'][2],
+            ytdPaid=round(sum(sum(r['cashDetails'][x] for x in ('capex','financePaid','leasePaid')) for r in rs[1:]),3),
+            spend=rs[0]['cashDetails'],premium=3.7 if key=='2026Q4' else 0)
+        if key=='2026Q4':
+            # Nine months: net financial cost 5.5, pretax income 21.0, income tax 4.2 (Q3, p.11).
+            flow.update(netFinance=5.5/3,tax=4.2/21)
+    for c,release in zip(plan['cases'],[seasonal-spread,seasonal,seasonal+spread]):
+        release=round(release,1)
+        flow['cases'].append(dict(release=release,closing=round(nwc[-1]-release,1),operating=round(c['ebit']+residual+release,1)))
+    plan['flow']=flow
+
+
 def projections(previous,reports,now):
     # Save once, before the next result is available. Never refit a published estimate.
     archive=dict(previous.get('projections',{}))
@@ -124,7 +152,9 @@ def projections(previous,reports,now):
     nums=[int(k[:4])*4+int(k[-1])-1 for k in ks]
     if nums!=list(range(nums[0],nums[0]+4)):return archive
     key=str(int(ks[0][:4])+1)+ks[0][4:]
-    if key in archive:return archive
+    if key in archive:
+        cash_projection(reports,archive[key],key,now)
+        return archive
     values=[reports[k]['values'] for k in ks]
     pairs=[v['revenue'][:2] for v in values[1:]]
     if not all(len(p)==2 and min(p)>0 for p in pairs):return archive
@@ -137,6 +167,7 @@ def projections(previous,reports,now):
         sales=values[0]['revenue'][0]*rate
         cases.append(dict(sales=round(sales,1),margin=round(m,2),ebit=round(sales*m/100,1)))
     archive[key]=dict(created=now,base=ks,cases=cases)
+    cash_projection(reports,archive[key],key,now)
     return archive
 
 
