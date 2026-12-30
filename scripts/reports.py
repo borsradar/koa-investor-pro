@@ -100,6 +100,46 @@ def capital(pages):
             return dict(nwc=total,inventory=inv,receivable=ar,payable=ap,page=i+1)
     return None
 
+def cash_details(pages,q):
+    labels={'capex':r'Investments\s*(?:1|¹)?','financePaid':'Interest paid and other financial items','leasePaid':'Repayment of lease liabilities'}
+    for page in pages:
+        if not re.search('financing activities',page,re.I):continue
+        found={}
+        for line in page.splitlines():
+            line=' '.join(line.split())
+            for name,pattern in labels.items():
+                if not re.match(pattern+r'\s+[(\d-]',line,re.I):continue
+                nums=re.findall(r'\(?-?\d+[.,]\d+\)?',line)
+                if len(nums)!=(4 if q==4 else 5):continue
+                vals=[float(x.strip('()').replace(',','.'))*(-1 if '(' in x else 1) for x in nums]
+                if vals[0]<=0:found[name]=-vals[0]
+        if len(found)==3:return found
+    return None
+
+def projections(previous,reports,now):
+    # Save once, before the next result is available. Never refit a published estimate.
+    archive=dict(previous.get('projections',{}))
+    ks=sorted(reports)[-4:]
+    if len(ks)!=4:return archive
+    nums=[int(k[:4])*4+int(k[-1])-1 for k in ks]
+    if nums!=list(range(nums[0],nums[0]+4)):return archive
+    key=str(int(ks[0][:4])+1)+ks[0][4:]
+    if key in archive:return archive
+    values=[reports[k]['values'] for k in ks]
+    pairs=[v['revenue'][:2] for v in values[1:]]
+    if not all(len(p)==2 and min(p)>0 for p in pairs):return archive
+    growth=[a/b for a,b in pairs]
+    margins=[v['margin'][0] for v in values[1:]]
+    central=sum(a for a,b in pairs)/sum(b for a,b in pairs)
+    margin=100*sum(v['ebit'][0] for v in values[1:])/sum(a for a,b in pairs)
+    cases=[]
+    for rate,m in [(min(growth),min(*margins,margin)),(central,margin),(max(growth),max(*margins,margin))]:
+        sales=values[0]['revenue'][0]*rate
+        cases.append(dict(sales=round(sales,1),margin=round(m,2),ebit=round(sales*m/100,1)))
+    archive[key]=dict(created=now,base=ks,cases=cases)
+    return archive
+
+
 def parse(text,period):
     # Normalize common label and period variations without guessing column positions.
     text=re.sub(r'\b(20\d{2})[ /-]+Q([1-4])\s+(20\d{2})[ /-]+Q\2\b',r'Q\2 \1 Q\2 \3',text,flags=re.I)
@@ -144,7 +184,7 @@ def parse(text,period):
             snippets.extend(clean[max(0,m.start()-65):m.end()+120] for m in found)
         topics[topic]={"pages":hits,"fingerprint":hashlib.sha256(' '.join(snippets).encode()).hexdigest()[:16]}
     unresolved=bool(re.search(r'(?:warranty|recall).{0,120}(?:remain unresolved|not yet settled|no final agreement)',compact))
-    return dict(capital=capital(pages),awards=contract_awards(pages,period),values=values,topics=topics,unresolved=unresolved,pages=len([p for p in pages if p.strip()]))
+    return dict(cashDetails=cash_details(pages,q),capital=capital(pages),awards=contract_awards(pages,period),values=values,topics=topics,unresolved=unresolved,pages=len([p for p in pages if p.strip()]))
 
 DECK_ARCHIVES=[BASE.split('/media-news')[0]+'/investor-relations/'+p+'/' for p in ('other-reports-and-presentations','events--presentations','financial-reports')]
 DECK_SEEDS={
@@ -263,7 +303,7 @@ def update(previous,articles,now):
         if key in SEEDS and links[key]==SEEDS[key]: links[key]=url
     for key,url in alternate.items(): links.setdefault(key,url)
     for key,url in sorted(links.items()):
-        if reports.get(key,{}).get('capital') and 'awards' in reports.get(key,{}) and reports.get(key,{}).get('url')==url and (key!=max(links) or reports[key].get('verified','')[:10]==today): continue
+        if reports.get(key,{}).get('cashDetails') and reports.get(key,{}).get('capital') and 'awards' in reports.get(key,{}) and reports.get(key,{}).get('url')==url and (key!=max(links) or reports[key].get('verified','')[:10]==today): continue
         for candidate in dict.fromkeys([url,alternate.get(key),SEEDS.get(key)]):
             if not candidate: continue
             try:
@@ -283,5 +323,7 @@ def update(previous,articles,now):
             except Exception as e: errors[key]=str(e)[:110]
     try: slides=decks(previous,articles,now)
     except Exception: slides={**previous.get('decks',{}),'errors':DECK_ARCHIVES}
-    return dict(decks=slides,archiveAt=now,alternate=alternate,reports=reports,links=links,errors=errors,checked={k:v for k,v in checked.items() if v==today},attempt=now)
+    try: archive=projections(previous,reports,now)
+    except (ValueError,TypeError,KeyError,IndexError,ZeroDivisionError):archive=previous.get('projections',{})
+    return dict(projections=archive,decks=slides,archiveAt=now,alternate=alternate,reports=reports,links=links,errors=errors,checked={k:v for k,v in checked.items() if v==today},attempt=now)
 
